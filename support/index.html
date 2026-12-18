@@ -4,152 +4,752 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
 <title>3 Sisters Support</title>
+<meta name="description" content="Support, common questions, and prayer time calculation details for 3 Sisters on iPhone. In English and Arabic.">
+<link rel="canonical" href="https://3sisters.app/support/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --text: #1d1d1f;
-    --secondary: #6e6e73;
-    --background: #ffffff;
-    --link: #0066cc;
+    --bg: #faf6f0;
+    --bg-deep: #f2ebe0;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #ffffff;
+    --surface-glass: rgba(255, 252, 247, 0.80);
+    --text: #1c1b19;
+    --secondary: #5c5852;
+    --tertiary: #78726a;
+    --border: rgba(28, 27, 25, 0.08);
+    --border-strong: rgba(28, 27, 25, 0.14);
+    --accent: #4967c4;
+    --accent-soft: rgba(73, 103, 196, 0.11);
+    --shadow-sm: 0 2px 10px rgba(28, 27, 25, 0.04), 0 1px 2px rgba(28, 27, 25, 0.03);
+    --radius-xl: 30px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
   }
+
   @media (prefers-color-scheme: dark) {
     :root {
-      --text: #f5f5f7;
-      --secondary: #a1a1a6;
-      --background: #000000;
-      --link: #2997ff;
+      --bg: #0e0d0c;
+      --bg-deep: #171513;
+      --surface: rgba(28, 26, 24, 0.86);
+      --surface-solid: #1b1917;
+      --surface-glass: rgba(24, 22, 20, 0.80);
+      --text: #f5f2ec;
+      --secondary: #aba59d;
+      --tertiary: #8d877f;
+      --border: rgba(255, 247, 236, 0.09);
+      --border-strong: rgba(255, 247, 236, 0.16);
+      --accent: #99b5fe;
+      --accent-soft: rgba(153, 181, 254, 0.14);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
     }
   }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --border: rgba(28, 27, 25, 0.24);
+      --border-strong: rgba(28, 27, 25, 0.38);
+      --secondary: #3f3c38;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --border: rgba(255, 247, 236, 0.26);
+        --border-strong: rgba(255, 247, 236, 0.42);
+        --secondary: #cec9c1;
+      }
+    }
+  }
+
+  * { box-sizing: border-box; }
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
   body {
-    margin: 0 auto;
-    max-width: 40em;
-    padding: 24px 20px 48px;
-    font-family: -apple-system, system-ui, sans-serif;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
     font-size: 17px;
-    line-height: 1.5;
+    line-height: 1.62;
     color: var(--text);
-    background: var(--background);
+    background: var(--bg);
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
-  h1 {
-    font-size: 1.75em;
-    line-height: 1.2;
-    margin: 0.5em 0 0.25em;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -120px -80px auto;
+    height: 420px;
+    background:
+      radial-gradient(circle at 24% 28%, rgba(255, 185, 150, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 76% 24%, rgba(255, 209, 102, 0.20) 0%, transparent 48%),
+      radial-gradient(circle at 52% 62%, rgba(181, 224, 176, 0.18) 0%, transparent 50%);
+    filter: blur(44px);
+    pointer-events: none;
+    z-index: -1;
   }
-  h2 {
-    font-size: 1.25em;
-    line-height: 1.3;
-    margin: 1.75em 0 0.5em;
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background:
+        radial-gradient(circle at 24% 28%, rgba(255, 185, 150, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 76% 24%, rgba(255, 209, 102, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 52% 62%, rgba(181, 224, 176, 0.08) 0%, transparent 50%);
+    }
   }
-  h3 {
-    font-size: 1.05em;
-    line-height: 1.3;
-    margin: 1.5em 0 0.4em;
+
+  /* One language at a time: English by default, Arabic at #ar (and stays Arabic on #ar-* anchors). */
+  @supports selector(:has(a)) {
+    #ar { display: none; }
+    body:has(#ar:target, #ar :target) #ar { display: block; }
+    body:has(#ar:target, #ar :target) #en { display: none; }
   }
-  p {
-    margin: 0 0 1em;
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
-  ul {
-    margin: 0 0 1em;
-    padding-inline-start: 1.25em;
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
   }
-  li {
-    margin: 0 0 0.35em;
+  bdi { white-space: nowrap; }
+
+  /* Floating Liquid-Glass Top Bar */
+  .topbar-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 40;
+    padding-inline: clamp(14px, 3vw, 24px);
+    pointer-events: none;
   }
-  h1 + p {
+  .topbar {
+    pointer-events: auto;
+    margin: 0 auto;
+    max-width: 860px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px 7px 16px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+  [dir="rtl"] .topbar {
+    padding: 7px 16px 7px 10px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+    min-height: 44px;
+    flex: none;
+  }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 13px;
+    border-radius: var(--radius-pill);
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .topnav a:hover { color: var(--text); background: var(--border); }
+  .topnav a[aria-current="page"] {
+    color: var(--text);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 15px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    flex: none;
+  }
+  .lang-switch:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .page-wrap {
+    margin: 0 auto;
+    max-width: 860px;
+    padding: clamp(32px, 5vw, 52px) clamp(18px, 4vw, 28px) 64px;
+  }
+
+  h1, h2, h3, p, ul { margin: 0; }
+  h1, h2, h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  [dir="ltr"] h1, [dir="ltr"] h2 { letter-spacing: -0.02em; }
+  [dir="ltr"] h1 { line-height: 1.12; }
+  [dir="ltr"] h2 { line-height: 1.2; }
+  [dir="ltr"] h3 { line-height: 1.3; letter-spacing: -0.01em; }
+  [dir="rtl"] h1 { line-height: 1.3; }
+  [dir="rtl"] h2 { line-height: 1.35; }
+  [dir="rtl"] h3 { line-height: 1.42; }
+
+  h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); }
+  h2 { font-size: clamp(1.45rem, 1.25rem + 0.9vw, 1.85rem); scroll-margin-top: 88px; }
+  h3 { font-size: 1.125rem; }
+
+  .page-head {
+    margin-bottom: 28px;
+  }
+  .page-head .lead {
+    margin-top: 12px;
+    font-size: 1.125rem;
     color: var(--secondary);
   }
-  a {
-    color: var(--link);
+  .jump-row {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .jump-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .jump-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .card {
+    padding: clamp(22px, 3.5vw, 34px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .intro-card p + p { margin-top: 14px; }
+  .intro-card p { color: var(--secondary); }
+
+  .section-block {
+    margin-top: 40px;
+  }
+  .section-block > h2 {
+    margin-bottom: 16px;
+    padding-inline: 6px;
+  }
+
+  /* Grouped Q&A list ("two colors and one container") */
+  .qa-list {
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .qa-item {
+    padding: clamp(18px, 2.8vw, 24px) clamp(20px, 3.2vw, 30px);
+  }
+  .qa-item + .qa-item {
+    border-top: 1px solid var(--border);
+  }
+  .qa-q {
+    font-weight: 650;
+    color: var(--text);
+    font-size: 1.03rem;
+    line-height: 1.42;
+  }
+  .qa-a {
+    margin-top: 7px;
+    color: var(--secondary);
+    font-size: 0.98rem;
+  }
+
+  /* Prayer Calculation Guide subsections */
+  .guide-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .guide-card {
+    padding: clamp(22px, 3.2vw, 30px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .guide-card h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .guide-card p {
+    color: var(--secondary);
+    font-size: 0.98rem;
+  }
+  .guide-card p + p,
+  .guide-card ul + p,
+  .guide-card p + ul {
+    margin-top: 12px;
+  }
+  .guide-card ul {
+    padding-inline-start: 1.25em;
+    color: var(--secondary);
+    font-size: 0.97rem;
+  }
+  .guide-card li + li {
+    margin-top: 6px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-size: 0.92rem;
+    color: var(--secondary);
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .topnav a, .jump-pill, .lang-switch { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .topnav { display: none; }
+    .topbar { padding: 6px 8px 6px 12px; }
+    [dir="rtl"] .topbar { padding: 6px 12px 6px 8px; }
   }
 </style>
 </head>
 <body>
-<h1>3 Sisters Support</h1>
-<p>Questions, ideas, or something that doesn't work? Write to <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>.</p>
-<p>In the app, Settings → Help &amp; About → Make a Suggestion or Report an Issue prepares the email for you. It holds the versions of the app and the system, your device's model, the app's language, and which syncs are on, and you see every line before sending. Report an Issue is also the place to tell us about a wrong translation.</p>
-<p>Tips &amp; Gestures, in the same place, shows how Tasks, Calendar, Journal, quick-add, filters, search, and widgets work.</p>
 
-<h2 id="common-questions">Common Questions</h2>
-<p><strong>Where is my data, and how do I keep it?</strong></p>
-<p>On your iPhone and, while Sync with iCloud is on (Settings → General → iCloud), in your own iCloud, which brings it to a new iPhone or iPad.</p>
-<p><strong>Why does an alert arrive twice?</strong></p>
-<p>An event from another calendar can ring from the Calendar app and from 3 Sisters, which rings it only while its calendar's Alerts switch is on in Settings → Calendars: to hear it once, turn that switch off, or turn off the Calendar app's notifications in the Settings app. A synced reminder rings from Reminders, and from 3 Sisters only once you set an alert on its task. Alerts and alarms arrive on every device where they're turned on. To keep one device quiet, turn off notifications and alarms for 3 Sisters in that device's Settings app.</p>
-<p><strong>Why didn't an alarm ring?</strong></p>
-<p>Alarms don't ring while Require Face ID is on for 3 Sisters. To keep your alarms ringing, turn it off: touch and hold 3 Sisters on the Home Screen, then choose Don't Require Face ID.</p>
-<p><strong>How do I stop a snoozed alarm?</strong></p>
-<p>Tap Stop on its Live Activity. If you swiped that away, complete the task, or turn off the event's alert. You can also wait: the alarm rings again within 10 minutes, and you can stop it then. A prayer's snoozed alarm ends when you set that prayer's alert to None, which also silences its later alarms until you turn the alert back on.</p>
-<p><strong>I don't see my Google or Outlook calendar.</strong></p>
-<p>Add the account in the Settings app → Apps → Calendar → Calendar Accounts, then turn on Other Calendars in 3 Sisters: Settings → Calendars.</p>
-<p><strong>Why do today and tomorrow show the same Hijri date after sunset?</strong></p>
-<p>In the Islamic calendar, a new day begins at Maghrib (sunset), not midnight. Between Maghrib and midnight, today shows the new Hijri date with a dusk glow and crescent while tomorrow shows its daytime date, so you can tell tonight's date apart from tomorrow's until midnight passes.</p>
-<p><strong>What does 3 Sisters Pro add?</strong></p>
-<p>3 Sisters is free to use, with no ads: Tasks, Calendar, Journal, iCloud sync, prayer alarms, Faith Tools, the Stats page's Tasks Completed and Journal Streak, and the widgets. 3 Sisters Pro — a yearly or monthly subscription, or a one-time purchase — adds alarms for your tasks and events, your other calendars' events too, on supported devices; Completion Rate, Words Written, and Calendar Breakdown in Stats, in the app and in widgets; three more app icons; and voice memos up to 3 hours. Every plan holds every Pro feature.</p>
-<p><strong>How do I cancel 3 Sisters Pro?</strong></p>
-<p>In 3 Sisters, open Settings → 3 Sisters Pro → Manage Subscription, or in the Settings app, tap your name, then Subscriptions. It stays on until the end of the period you've paid for, and to avoid a charge after a free trial, cancel at least 24 hours before the trial ends. The lifetime purchase has nothing to cancel.</p>
-<p><strong>How do I get 3 Sisters Pro on a new iPhone?</strong></p>
-<p>It belongs to the App Store account you bought it with, and on an iPhone signed in to that account it usually appears by itself. If it doesn't, open Settings → 3 Sisters Pro and tap Restore Purchases.</p>
-<p><strong>Can my family use 3 Sisters Pro?</strong></p>
-<p>Yes. 3 Sisters Pro works with Family Sharing: the people in your family group get it on their own devices while you share your purchases with them. If it doesn't appear for someone, they open Settings → 3 Sisters Pro and tap Restore Purchases.</p>
-<p><strong>What happens when 3 Sisters Pro ends?</strong></p>
-<p>Nothing you made is lost: your tasks, events, and entries are unchanged, an alarm you set keeps ringing, and a long voice memo plays whole. Settings that need 3 Sisters Pro go back to their free choices: the app icon becomes Classic, and new voice memos stop at 15 minutes. When you have 3 Sisters Pro again, you can choose them again.</p>
-<p><strong>How do I get a refund?</strong></p>
-<p>3 Sisters Pro is bought through Apple, so refunds are Apple's: ask at reportaproblem.apple.com.</p>
+<!-- ====================================================================== -->
+<!-- ENGLISH                                                                -->
+<!-- ====================================================================== -->
+<main id="en" lang="en" dir="ltr">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="Site navigation">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Support</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+      <a class="lang-switch" href="#ar" lang="ar" hreflang="ar">العربية</a>
+    </header>
+  </div>
 
-<h2 id="prayer-times">How Times Are Calculated</h2>
-<h3>By Eye</h3>
-<p>The five prayers follow the sun, and for centuries each was read from the sky. Fajr begins at the dawn whose light spreads along the horizon. Dhuhr begins once the sun has passed its highest point. Asr begins when a thing's shadow is as long as the thing itself plus its shadow at noon, or twice as long as the thing plus its shadow at noon in the Hanafi school. Maghrib begins at sunset, and Isha when twilight has left the sky.</p>
-<p>From the late 1200s, mosques kept a timekeeper, the muwaqqit, who worked the times out from the sun and the stars. Ibn al-Shatir, timekeeper of the Umayyad Mosque in Damascus, built its sundial in 1371/72. Sources: Wikipedia's articles on salah times, the muwaqqit, and Ibn al-Shatir, and Moonsighting.com's account of its method.</p>
-<h3>By Calculation</h3>
-<p>Today the same signs are computed for a place and a date. How dark the sky is depends on how far the sun is below the horizon, and that distance is measured as an angle: at 0° the sun is on the horizon, and at about 18° the last of its light has left the sky.</p>
-<ul>
-<li>Fajr begins before sunrise, when the sun is still a set angle below the horizon.</li>
-<li>Dhuhr begins just after the sun crosses its highest point.</li>
-<li>Asr begins when a shadow reaches its length.</li>
-<li>Maghrib begins at sunset.</li>
-<li>Isha begins when the sun has sunk to a set angle below the horizon, or, in some methods, a set time after Maghrib.</li>
-</ul>
-<p>Sunrise and sunset are the moments the sun's center is 0.833° below the horizon, which allows for the sun's width and for the way the air bends its light. Source: PrayTimes.org's calculation guide.</p>
-<h3>Why Times Differ</h3>
-<p>Two careful timetables for one city can disagree, for five reasons. Authorities start Fajr and Isha at different angles, from 14° to 20° among the methods below. Asr has two rules. Far from the equator, where summer twilight can last all night, the rules that stand in for Fajr and Isha differ. Some authorities set Isha a fixed time after Maghrib rather than at an angle. And some add a few minutes of caution to a prayer.</p>
-<p>The difference is real. For example, in London in December, Fajr at 15° comes about 20 minutes after Fajr at 18°. To match your mosque's timetable, choose its method in Settings → Faith Tools → Calculation Method, then move any prayer up to 30 minutes earlier or later in Settings → Faith Tools → Time Adjustments. Sources: PrayTimes.org's calculation guide and Sunrise-Sunset.org's account of why prayer times differ.</p>
-<h3>The Methods in 3 Sisters</h3>
-<p>A calculation method is an authority's choice of two angles, how far below the horizon the sun is when Fajr and Isha begin, or of the minutes from Maghrib to Isha:</p>
-<ul>
-<li>Muslim World League: Fajr at 18°, Isha at 17°.</li>
-<li>Egyptian General Authority of Survey: Fajr at 19.5°, Isha at 17.5°.</li>
-<li>University of Islamic Sciences, Karachi: Fajr and Isha at 18°.</li>
-<li>Umm al-Qura University, Makkah: Fajr at 18.5°, Isha 90 minutes after Maghrib.</li>
-<li>Dubai (UAE): Fajr and Isha at 18.2°, with 3-minute adjustments to Sunrise, Dhuhr, Asr, and Maghrib.</li>
-<li>Moonsighting Committee Worldwide: Fajr and Isha at 18°, with seasonal adjustments, and the one-seventh rule above 55° latitude.</li>
-<li>Islamic Society of North America (ISNA): Fajr and Isha at 15°.</li>
-<li>Kuwait: Fajr at 18°, Isha at 17.5°.</li>
-<li>Qatar: Fajr at 18°, Isha 90 minutes after Maghrib.</li>
-<li>Singapore: Fajr at 20°, Isha at 18°.</li>
-<li>Institute of Geophysics, University of Tehran: Fajr at 17.7°, Isha at 14°, and Maghrib when the sun is 4.5° below the horizon.</li>
-<li>Diyanet (Turkey): an approximation of the method Turkey's Diyanet uses, less accurate outside Turkey.</li>
-</ul>
-<p>Automatic, in Settings → Faith Tools → Calculation Method, uses the method for the region of the place in use, or the phone's region while that place has none: Moonsighting Committee Worldwide for the United States, Canada, and the United Kingdom; Egyptian General Authority of Survey for Egypt, Morocco, Tunisia, Libya, and Sudan; Umm al-Qura University, Makkah for Saudi Arabia, Bahrain, and Oman; Dubai (UAE) for the United Arab Emirates; Kuwait for Kuwait; Qatar for Qatar; University of Islamic Sciences, Karachi for Pakistan, Afghanistan, India, and Bangladesh; Diyanet (Turkey) for Turkey; Singapore for Singapore, Malaysia, Indonesia, and Brunei; Institute of Geophysics, University of Tehran for Iran; and Muslim World League anywhere else, Algeria included. So Automatic can change when you travel, while a method you choose stays the same everywhere. Source: adhan-swift's calculation guide.</p>
-<p>Asr has two rules for when it begins: Earlier (Shafi'i, Maliki, Hanbali) and Later (Hanafi). Automatic, in Settings → Faith Tools → Asr Method, follows the region Calculation Method's Automatic follows, the place in use, or the phone's region while that place has none: Later for Pakistan, Afghanistan, India, and Bangladesh, and Earlier everywhere else. Source: adhan-swift's calculation guide.</p>
-<p>Far from the equator, twilight can last all night in summer, so a rule stands in for Fajr and Isha: Settings → Faith Tools → High-latitude Rule, below Asr Method.</p>
-<ul>
-<li>Middle of the Night: Fajr is never earlier and Isha never later than the middle of the night.</li>
-<li>One-seventh of the Night: Fajr is never earlier than the start of the night's last seventh, and Isha never later than the end of its first seventh.</li>
-<li>Twilight Angle: Fajr and Isha each stay within a part of the night found by dividing its angle by 60, roughly a third.</li>
-</ul>
-<p>Automatic takes One-seventh of the Night north of 48° north, and Middle of the Night south of 48° south. Between them the sun sinks low enough every night, so Automatic needs no rule and reads None. Two methods begin Fajr at a deeper angle and need a rule a little sooner, Egyptian General Authority of Survey from 47° and Singapore from 46.5°, and there Automatic takes Middle of the Night. Moonsighting Committee Worldwide has a rule of its own and does not use this setting. Source: adhan-swift's calculation guide.</p>
-<p>Duha starts 16 minutes after sunrise: a quarter of an hour plus a minute, since sunrise is rounded to the minute, so Duha always starts at least a quarter of an hour after the true sunrise. Duha begins once the sun has risen a spear's length, which scholars put at about 15 to 20 minutes after sunrise. Sources: Darul Iftaa Leicester (about 15 to 20 minutes), IslamOnline (about 20 minutes), and the ihadis tables (15 minutes).</p>
-<p>Midnight and Last Third are times of the night after a day's Maghrib, which runs from that Maghrib to the next day's Fajr, adjustments included: Midnight is halfway between them, and Last Third is when the night's last third begins. Source: adhan-swift's calculation guide (its sunnah times).</p>
-<p>If your method is Umm al-Qura University, Makkah, Isha is 30 minutes later on every evening of Ramadan. The first is the evening whose Maghrib ends Sha'ban and begins 1 Ramadan, the first night of taraweeh, and the last is the evening that begins Ramadan's last day. The evening that begins Eid is not one of them. The Prayer Times sheet and Settings → Faith Tools → Time Adjustments say so on those days. Source: adhan-swift's calculation guide (its note on Umm al-Qura).</p>
-<p>Hijri dates follow the Umm al-Qura calendar. Where a mosque or a country announces a month a day or two apart from it, Settings → Faith Tools → Date Adjustment moves the date up to two days earlier or later to match that announcement. At Maghrib, today's Hijri date turns to the next day and wears a dusk glow and crescent until midnight. Settings → Faith Tools → Primary Calendar chooses the calendar the app shows first: with Hijri, dates, months, week numbers, and date pickers follow the Hijri calendar, the Gregorian date stands beside it on Calendar, and everything you saved keeps its day. Source: the Umm al-Qura calendar.</p>
-<h3>Qibla by the Sun</h3>
-<p>Twice a year the sun passes straight over the Kaaba: on May 27 or 28 at 12:18 PM Makkah time (09:18 UTC), and on July 15 or 16 at 12:27 PM Makkah time (09:27 UTC). Wherever the sun is up at that moment, across most of Africa, Europe, and Asia but not in most of the Americas, the shadow of anything upright points straight away from the Qibla, so the Qibla lies from the shadow's tip toward its base. The shadow is good within about 5 minutes and a day or two either side.</p>
-<p>Twice a year the sun is opposite the Kaaba, on the far side of the Earth: on November 28 or 29 at 21:09 UTC, and on January 12 to 14 at about 21:30 UTC. Then shadows point toward the Qibla, which serves the places where the first two moments fall at night. On any other day, a shadow at your own noon, just before Dhuhr, runs only north and south: it points north where the sun is to the south, as in Europe, and south where the sun is to the north, as in New Zealand. The Prayer Times sheet gives the Qibla's bearing, such as "Qibla 119° from north". Sources: Wikipedia's article on Qibla observation by shadows and Robert van Gent's Qibla pages at Utrecht University.</p>
+  <div class="page-wrap">
+    <div class="page-head">
+      <h1>3 Sisters Support</h1>
+      <p class="lead">Questions, ideas, or something that doesn't work? Write to <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>.</p>
+      <div class="jump-row">
+        <a class="jump-pill" href="#common-questions">Common Questions</a>
+        <a class="jump-pill" href="#prayer-times">How Times Are Calculated</a>
+      </div>
+    </div>
 
-<p><a href="../privacy/">Privacy Policy</a></p>
+    <div class="card intro-card">
+      <p>In the app, Settings → Help &amp; About → Make a Suggestion or Report an Issue prepares the email for you. It holds the versions of the app and the system, your device's model, the app's language, and which syncs are on, and you see every line before sending. Report an Issue is also the place to tell us about a wrong translation.</p>
+      <p>Tips &amp; Gestures, in the same place, shows how Tasks, Calendar, Journal, quick-add, filters, search, and widgets work.</p>
+    </div>
+
+    <section class="section-block">
+      <h2 id="common-questions">Common Questions</h2>
+      <div class="qa-list">
+        <div class="qa-item">
+          <p class="qa-q">Where is my data, and how do I keep it?</p>
+          <p class="qa-a">On your iPhone and, while Sync with iCloud is on (Settings → General → iCloud), in your own iCloud, which brings it to a new iPhone or iPad.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Why does an alert arrive twice?</p>
+          <p class="qa-a">An event from another calendar can ring from the Calendar app and from 3 Sisters, which rings it only while its calendar's Alerts switch is on in Settings → Calendars: to hear it once, turn that switch off, or turn off the Calendar app's notifications in the Settings app. A synced reminder rings from Reminders, and from 3 Sisters only once you set an alert on its task. Alerts and alarms arrive on every device where they're turned on. To keep one device quiet, turn off notifications and alarms for 3 Sisters in that device's Settings app.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Why didn't an alarm ring?</p>
+          <p class="qa-a">Alarms don't ring while Require Face ID is on for 3 Sisters. To keep your alarms ringing, turn it off: touch and hold 3 Sisters on the Home Screen, then choose Don't Require Face ID.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">How do I stop a snoozed alarm?</p>
+          <p class="qa-a">Tap Stop on its Live Activity. If you swiped that away, complete the task, or turn off the event's alert. You can also wait: the alarm rings again within 10 minutes, and you can stop it then. A prayer's snoozed alarm ends when you set that prayer's alert to None, which also silences its later alarms until you turn the alert back on.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">I don't see my Google or Outlook calendar.</p>
+          <p class="qa-a">Add the account in the Settings app → Apps → Calendar → Calendar Accounts, then turn on Other Calendars in 3 Sisters: Settings → Calendars.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Why do today and tomorrow show the same Hijri date after sunset?</p>
+          <p class="qa-a">In the Islamic calendar, a new day begins at Maghrib (sunset), not midnight. Between Maghrib and midnight, today shows the new Hijri date with a dusk glow and crescent while tomorrow shows its daytime date, so you can tell tonight's date apart from tomorrow's until midnight passes.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">What does 3 Sisters Pro add?</p>
+          <p class="qa-a">3 Sisters is free to use, with no ads: Tasks, Calendar, Journal, iCloud sync, prayer alarms, Faith Tools, the Stats page's Tasks Completed and Journal Streak, and the widgets. 3 Sisters Pro — a yearly or monthly subscription, or a one-time purchase — adds alarms for your tasks and events, your other calendars' events too, on supported devices; Completion Rate, Words Written, and Calendar Breakdown in Stats, in the app and in widgets; three more app icons; and voice memos up to 3 hours. Every plan holds every Pro feature.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">How do I cancel 3 Sisters Pro?</p>
+          <p class="qa-a">In 3 Sisters, open Settings → 3 Sisters Pro → Manage Subscription, or in the Settings app, tap your name, then Subscriptions. It stays on until the end of the period you've paid for, and to avoid a charge after a free trial, cancel at least 24 hours before the trial ends. The lifetime purchase has nothing to cancel.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">How do I get 3 Sisters Pro on a new iPhone?</p>
+          <p class="qa-a">It belongs to the App Store account you bought it with, and on an iPhone signed in to that account it usually appears by itself. If it doesn't, open Settings → 3 Sisters Pro and tap Restore Purchases.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Can my family use 3 Sisters Pro?</p>
+          <p class="qa-a">Yes. 3 Sisters Pro works with Family Sharing: the people in your family group get it on their own devices while you share your purchases with them. If it doesn't appear for someone, they open Settings → 3 Sisters Pro and tap Restore Purchases.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">What happens when 3 Sisters Pro ends?</p>
+          <p class="qa-a">Nothing you made is lost: your tasks, events, and entries are unchanged, an alarm you set keeps ringing, and a long voice memo plays whole. Settings that need 3 Sisters Pro go back to their free choices: the app icon becomes Classic, and new voice memos stop at 15 minutes. When you have 3 Sisters Pro again, you can choose them again.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">How do I get a refund?</p>
+          <p class="qa-a">3 Sisters Pro is bought through Apple, so refunds are Apple's: ask at reportaproblem.apple.com.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 id="prayer-times">How Times Are Calculated</h2>
+      <div class="guide-stack">
+        <article class="guide-card">
+          <h3>By Eye</h3>
+          <p>The five prayers follow the sun, and for centuries each was read from the sky. Fajr begins at the dawn whose light spreads along the horizon. Dhuhr begins once the sun has passed its highest point. Asr begins when a thing's shadow is as long as the thing itself plus its shadow at noon, or twice as long as the thing plus its shadow at noon in the Hanafi school. Maghrib begins at sunset, and Isha when twilight has left the sky.</p>
+          <p>From the late 1200s, mosques kept a timekeeper, the muwaqqit, who worked the times out from the sun and the stars. Ibn al-Shatir, timekeeper of the Umayyad Mosque in Damascus, built its sundial in 1371/72. Sources: Wikipedia's articles on salah times, the muwaqqit, and Ibn al-Shatir, and Moonsighting.com's account of its method.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>By Calculation</h3>
+          <p>Today the same signs are computed for a place and a date. How dark the sky is depends on how far the sun is below the horizon, and that distance is measured as an angle: at 0° the sun is on the horizon, and at about 18° the last of its light has left the sky.</p>
+          <ul>
+            <li>Fajr begins before sunrise, when the sun is still a set angle below the horizon.</li>
+            <li>Dhuhr begins just after the sun crosses its highest point.</li>
+            <li>Asr begins when a shadow reaches its length.</li>
+            <li>Maghrib begins at sunset.</li>
+            <li>Isha begins when the sun has sunk to a set angle below the horizon, or, in some methods, a set time after Maghrib.</li>
+          </ul>
+          <p>Sunrise and sunset are the moments the sun's center is 0.833° below the horizon, which allows for the sun's width and for the way the air bends its light. Source: PrayTimes.org's calculation guide.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>Why Times Differ</h3>
+          <p>Two careful timetables for one city can disagree, for five reasons. Authorities start Fajr and Isha at different angles, from 14° to 20° among the methods below. Asr has two rules. Far from the equator, where summer twilight can last all night, the rules that stand in for Fajr and Isha differ. Some authorities set Isha a fixed time after Maghrib rather than at an angle. And some add a few minutes of caution to a prayer.</p>
+          <p>The difference is real. For example, in London in December, Fajr at 15° comes about 20 minutes after Fajr at 18°. To match your mosque's timetable, choose its method in Settings → Faith Tools → Calculation Method, then move any prayer up to 30 minutes earlier or later in Settings → Faith Tools → Time Adjustments. Sources: PrayTimes.org's calculation guide and Sunrise-Sunset.org's account of why prayer times differ.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>The Methods in 3 Sisters</h3>
+          <p>A calculation method is an authority's choice of two angles, how far below the horizon the sun is when Fajr and Isha begin, or of the minutes from Maghrib to Isha:</p>
+          <ul>
+            <li>Muslim World League: Fajr at 18°, Isha at 17°.</li>
+            <li>Egyptian General Authority of Survey: Fajr at 19.5°, Isha at 17.5°.</li>
+            <li>University of Islamic Sciences, Karachi: Fajr and Isha at 18°.</li>
+            <li>Umm al-Qura University, Makkah: Fajr at 18.5°, Isha 90 minutes after Maghrib.</li>
+            <li>Dubai (UAE): Fajr and Isha at 18.2°, with 3-minute adjustments to Sunrise, Dhuhr, Asr, and Maghrib.</li>
+            <li>Moonsighting Committee Worldwide: Fajr and Isha at 18°, with seasonal adjustments, and the one-seventh rule above 55° latitude.</li>
+            <li>Islamic Society of North America (ISNA): Fajr and Isha at 15°.</li>
+            <li>Kuwait: Fajr at 18°, Isha at 17.5°.</li>
+            <li>Qatar: Fajr at 18°, Isha 90 minutes after Maghrib.</li>
+            <li>Singapore: Fajr at 20°, Isha at 18°.</li>
+            <li>Institute of Geophysics, University of Tehran: Fajr at 17.7°, Isha at 14°, and Maghrib when the sun is 4.5° below the horizon.</li>
+            <li>Diyanet (Turkey): an approximation of the method Turkey's Diyanet uses, less accurate outside Turkey.</li>
+          </ul>
+          <p>Automatic, in Settings → Faith Tools → Calculation Method, uses the method for the region of the place in use, or the phone's region while that place has none: Moonsighting Committee Worldwide for the United States, Canada, and the United Kingdom; Egyptian General Authority of Survey for Egypt, Morocco, Tunisia, Libya, and Sudan; Umm al-Qura University, Makkah for Saudi Arabia, Bahrain, and Oman; Dubai (UAE) for the United Arab Emirates; Kuwait for Kuwait; Qatar for Qatar; University of Islamic Sciences, Karachi for Pakistan, Afghanistan, India, and Bangladesh; Diyanet (Turkey) for Turkey; Singapore for Singapore, Malaysia, Indonesia, and Brunei; Institute of Geophysics, University of Tehran for Iran; and Muslim World League anywhere else, Algeria included. So Automatic can change when you travel, while a method you choose stays the same everywhere. Source: adhan-swift's calculation guide.</p>
+          <p>Asr has two rules for when it begins: Earlier (Shafi'i, Maliki, Hanbali) and Later (Hanafi). Automatic, in Settings → Faith Tools → Asr Method, follows the region Calculation Method's Automatic follows, the place in use, or the phone's region while that place has none: Later for Pakistan, Afghanistan, India, and Bangladesh, and Earlier everywhere else. Source: adhan-swift's calculation guide.</p>
+          <p>Far from the equator, twilight can last all night in summer, so a rule stands in for Fajr and Isha: Settings → Faith Tools → High-latitude Rule, below Asr Method.</p>
+          <ul>
+            <li>Middle of the Night: Fajr is never earlier and Isha never later than the middle of the night.</li>
+            <li>One-seventh of the Night: Fajr is never earlier than the start of the night's last seventh, and Isha never later than the end of its first seventh.</li>
+            <li>Twilight Angle: Fajr and Isha each stay within a part of the night found by dividing its angle by 60, roughly a third.</li>
+          </ul>
+          <p>Automatic takes One-seventh of the Night north of 48° north, and Middle of the Night south of 48° south. Between them the sun sinks low enough every night, so Automatic needs no rule and reads None. Two methods begin Fajr at a deeper angle and need a rule a little sooner, Egyptian General Authority of Survey from 47° and Singapore from 46.5°, and there Automatic takes Middle of the Night. Moonsighting Committee Worldwide has a rule of its own and does not use this setting. Source: adhan-swift's calculation guide.</p>
+          <p>Duha starts 16 minutes after sunrise: a quarter of an hour plus a minute, since sunrise is rounded to the minute, so Duha always starts at least a quarter of an hour after the true sunrise. Duha begins once the sun has risen a spear's length, which scholars put at about 15 to 20 minutes after sunrise. Sources: Darul Iftaa Leicester (about 15 to 20 minutes), IslamOnline (about 20 minutes), and the ihadis tables (15 minutes).</p>
+          <p>Midnight and Last Third are times of the night after a day's Maghrib, which runs from that Maghrib to the next day's Fajr, adjustments included: Midnight is halfway between them, and Last Third is when the night's last third begins. Source: adhan-swift's calculation guide (its sunnah times).</p>
+          <p>If your method is Umm al-Qura University, Makkah, Isha is 30 minutes later on every evening of Ramadan. The first is the evening whose Maghrib ends Sha'ban and begins 1 Ramadan, the first night of taraweeh, and the last is the evening that begins Ramadan's last day. The evening that begins Eid is not one of them. The Prayer Times sheet and Settings → Faith Tools → Time Adjustments say so on those days. Source: adhan-swift's calculation guide (its note on Umm al-Qura).</p>
+          <p>Hijri dates follow the Umm al-Qura calendar. Where a mosque or a country announces a month a day or two apart from it, Settings → Faith Tools → Date Adjustment moves the date up to two days earlier or later to match that announcement. At Maghrib, today's Hijri date turns to the next day and wears a dusk glow and crescent until midnight. Settings → Faith Tools → Primary Calendar chooses the calendar the app shows first: with Hijri, dates, months, week numbers, and date pickers follow the Hijri calendar, the Gregorian date stands beside it on Calendar, and everything you saved keeps its day. Source: the Umm al-Qura calendar.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>Qibla by the Sun</h3>
+          <p>Twice a year the sun passes straight over the Kaaba: on May 27 or 28 at 12:18 PM Makkah time (09:18 UTC), and on July 15 or 16 at 12:27 PM Makkah time (09:27 UTC). Wherever the sun is up at that moment, across most of Africa, Europe, and Asia but not in most of the Americas, the shadow of anything upright points straight away from the Qibla, so the Qibla lies from the shadow's tip toward its base. The shadow is good within about 5 minutes and a day or two either side.</p>
+          <p>Twice a year the sun is opposite the Kaaba, on the far side of the Earth: on November 28 or 29 at 21:09 UTC, and on January 12 to 14 at about 21:30 UTC. Then shadows point toward the Qibla, which serves the places where the first two moments fall at night. On any other day, a shadow at your own noon, just before Dhuhr, runs only north and south: it points north where the sun is to the south, as in Europe, and south where the sun is to the north, as in New Zealand. The Prayer Times sheet gives the Qibla's bearing, such as "Qibla 119° from north". Sources: Wikipedia's article on Qibla observation by shadows and Robert van Gent's Qibla pages at Utrecht University.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <a class="brand" href="../">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>3 Sisters</bdi>
+      </a>
+      <nav aria-label="Footer navigation">
+        <a href="../">Back to 3 Sisters</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>
+        <a href="#ar" lang="ar" hreflang="ar">العربية</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- ARABIC (RTL)                                                           -->
+<!-- ====================================================================== -->
+<main id="ar" lang="ar" dir="rtl">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="../#ar">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>&#x200E;3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="التنقل في الموقع">
+        <a href="../#ar">الرئيسية</a>
+        <a href="#ar" aria-current="page">الدعم</a>
+        <a href="../privacy/#ar">الخصوصية</a>
+      </nav>
+      <a class="lang-switch" href="#en" lang="en" hreflang="en">English</a>
+    </header>
+  </div>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <h1>دعم <bdi>&#x200E;3 Sisters</bdi></h1>
+      <p class="lead">هل لديك سؤال أو اقتراح أو مشكلة في التطبيق؟ راسلنا على <a href="mailto:hello@3sisters.app"><bdi>hello@3sisters.app</bdi></a>.</p>
+      <div class="jump-row">
+        <a class="jump-pill" href="#ar-common-questions">الأسئلة الشائعة</a>
+        <a class="jump-pill" href="#ar-prayer-times">كيف تُحسب المواقيت</a>
+      </div>
+    </div>
+
+    <div class="card intro-card">
+      <p>من داخل التطبيق، يجهّز لك المسار الإعدادات ← المساعدة وحول التطبيق ← تقديم اقتراح أو الإبلاغ عن مشكلة رسالة البريد الإلكتروني، متضمّنةً إصدار التطبيق والنظام وطراز جهازك ولغة التطبيق والمزامنات المُفعَّلة، وترى كل سطر فيها قبل إرسالها. وخيار الإبلاغ عن مشكلة هو أيضًا المكان المناسب لإخبارنا بأي ترجمة غير دقيقة.</p>
+      <p>وفي المكان نفسه، تشرح صفحة النصائح والإيماءات كيفية عمل المهام والتقويم واليوميات والإضافة السريعة وعوامل التصفية والبحث والأدوات.</p>
+    </div>
+
+    <section class="section-block">
+      <h2 id="ar-common-questions">الأسئلة الشائعة</h2>
+      <div class="qa-list">
+        <div class="qa-item">
+          <p class="qa-q">أين تُحفظ بياناتي، وكيف أحتفظ بها؟</p>
+          <p class="qa-a">على جهاز iPhone لديك، وما دامت المزامنة مع iCloud مُفعَّلة (الإعدادات ← عام ← iCloud)، تُحفظ أيضًا في حسابك الخاص على iCloud، مما ينقلها إلى جهاز iPhone أو iPad جديد.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">لماذا يصلني التنبيه مرتين؟</p>
+          <p class="qa-a">قد يُنبهك حدثٌ من تقويم آخر من تطبيق التقويم ومن <bdi>&#x200E;3 Sisters</bdi> معًا؛ ولا يُنبهك <bdi>&#x200E;3 Sisters</bdi> إلا إذا كان مفتاح تنبيهات ذلك التقويم مُفعَّلًا في الإعدادات ← التقويمات. لسماعه مرة واحدة، أوقف ذلك المفتاح أو أوقف إشعارات تطبيق التقويم من تطبيق الإعدادات. أما التذكير المتزامن فيرنّ من تطبيق التذكيرات، ولا يرنّ من <bdi>&#x200E;3 Sisters</bdi> إلا إذا ضبطت له تنبيهًا داخل مهمته. كما تصل التنبيهات والمنبهات على كل جهاز فُعّلت فيه؛ ولإبقاء جهاز واحد صامتًا، أوقف الإشعارات والمنبهات لتطبيق <bdi>&#x200E;3 Sisters</bdi> من تطبيق الإعدادات في ذلك الجهاز.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">لماذا لم يرنّ المنبه؟</p>
+          <p class="qa-a">لا ترنّ المنبهات عندما يكون خيار طلب بصمة الوجه مُفعَّلًا لتطبيق <bdi>&#x200E;3 Sisters</bdi>. لإبقاء منبهاتك تعمل، أوقفه: اضغط مطولًا على أيقونة <bdi>&#x200E;3 Sisters</bdi> على الشاشة الرئيسية، ثم اختر عدم طلب بصمة الوجه.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">كيف أوقف منبهًا في وضع الغفوة؟</p>
+          <p class="qa-a">اضغط على إيقاف في الأنشطة المباشرة. وإن كنت قد أزلتها بالسحب، فأكمل المهمة أو أوقف تنبيه الحدث. يمكنك أيضًا الانتظار، إذ سيعاود المنبه الرنين خلال 10 دقائق ويمكنك إيقافه حينها. أما منبه الصلاة في وضع الغفوة فينتهي عند ضبط تنبيه تلك الصلاة على «بلا»، مما يُسكت منبهاتها اللاحقة أيضًا إلى أن تعيد تفعيل التنبيه.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">لا أرى تقويم Google أو Outlook الخاص بي.</p>
+          <p class="qa-a">أضف الحساب من تطبيق الإعدادات ← التطبيقات ← التقويم ← حسابات التقويم، ثم فعّل التقويمات الأخرى في <bdi>&#x200E;3 Sisters</bdi> من الإعدادات ← التقويمات.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">لماذا يظهر اليوم والغد بالتاريخ الهجري نفسه بعد الغروب؟</p>
+          <p class="qa-a">في التقويم الإسلامي يبدأ اليوم الجديد عند المغرب (غروب الشمس)، لا عند منتصف الليل. وبين المغرب ومنتصف الليل، يعرض اليوم التاريخ الهجري الجديد مع وهج الغسق والهلال بينما يعرض الغد تاريخه النهاري، لتميّز تاريخ الليلة عن تاريخ الغد بوضوح حتى منتصف الليل.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">ماذا يضيف <bdi>&#x200E;3 Sisters Pro</bdi>؟</p>
+          <p class="qa-a"><bdi>&#x200E;3 Sisters</bdi> مجاني للاستخدام وبلا إعلانات: المهام، والتقويم، واليوميات، ومزامنة iCloud، ومنبهات الصلاة، وأدوات الإيمان، والمهام المكتملة وسلسلة اليوميات في الإحصائيات، والأدوات. ويضيف <bdi>&#x200E;3 Sisters Pro</bdi> — باشتراك سنوي أو شهري أو بشراء لمرة واحدة — منبهات لمهامك وأحداثك، بما في ذلك أحداث تقويماتك الأخرى على الأجهزة المدعومة؛ ومعدل الإكمال والكلمات المكتوبة وتوزيع التقويمات في الإحصائيات داخل التطبيق وفي الأدوات؛ وثلاث أيقونات بديلة للتطبيق؛ ومذكرات صوتية حتى 3 ساعات. وتشمل كل خطة جميع ميزات Pro.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">كيف ألغي اشتراك <bdi>&#x200E;3 Sisters Pro</bdi>؟</p>
+          <p class="qa-a">في <bdi>&#x200E;3 Sisters</bdi>، افتح الإعدادات ← <bdi>&#x200E;3 Sisters Pro</bdi> ← إدارة الاشتراك، أو في تطبيق الإعدادات اضغط على اسمك ثم الاشتراكات. يبقى الاشتراك فعّالًا حتى نهاية الفترة المدفوعة، ولتجنّب الخصم بعد فترة تجريبية مجانية، ألغِه قبل 24 ساعة على الأقل من انتهاء الفترة التجريبية. أما الشراء مدى الحياة فلا يحتاج إلى إلغاء.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">كيف أستعيد <bdi>&#x200E;3 Sisters Pro</bdi> على جهاز iPhone جديد؟</p>
+          <p class="qa-a">يرتبط الاشتراك بحساب App Store الذي اشتريته به، ويظهر عادةً تلقائيًا على أي iPhone مسجَّل بهذا الحساب. وإن لم يظهر، افتح الإعدادات ← <bdi>&#x200E;3 Sisters Pro</bdi> واضغط على استعادة المشتريات.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">هل يمكن لعائلتي استخدام <bdi>&#x200E;3 Sisters Pro</bdi>؟</p>
+          <p class="qa-a">نعم. يدعم <bdi>&#x200E;3 Sisters Pro</bdi> المشاركة العائلية: يحصل أفراد مجموعتك العائلية عليه على أجهزتهم ما دمت تشارك مشترياتك معهم. وإن لم يظهر لأحدهم، فيمكنه فتح الإعدادات ← <bdi>&#x200E;3 Sisters Pro</bdi> والضغط على استعادة المشتريات.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">ماذا يحدث عند انتهاء <bdi>&#x200E;3 Sisters Pro</bdi>؟</p>
+          <p class="qa-a">لا يُفقد أي شيء أنشأته: تبقى مهامك وأحداثك وتدويناتك كما هي، ويستمر المنبه الذي ضبطته في الرنين، وتعمل المذكرة الصوتية الطويلة كاملةً. وتعود الإعدادات الخاصة بـ <bdi>&#x200E;3 Sisters Pro</bdi> فقط إلى خياراتها المجانية: تعود أيقونة التطبيق إلى الكلاسيكية، وتتوقف المذكرات الصوتية الجديدة عند 15 دقيقة. وعند عودتك إلى <bdi>&#x200E;3 Sisters Pro</bdi> يمكنك اختيارها مجددًا.</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">كيف أطلب استرداد المبلغ؟</p>
+          <p class="qa-a">يتم شراء <bdi>&#x200E;3 Sisters Pro</bdi> عبر Apple، ولذلك تتولى Apple طلبات الاسترداد عبر <bdi>reportaproblem.apple.com</bdi>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 id="ar-prayer-times">كيف تُحسب المواقيت</h2>
+      <div class="guide-stack">
+        <article class="guide-card">
+          <h3>بالرؤية البصرية</h3>
+          <p>تتبع الصلوات الخمس حركة الشمس، ولقرونٍ طويلة كانت تُقرأ مباشرةً من السماء. يبدأ الفجر عند طلوع الفجر الصادق المنتشر ضوؤه في الأفق، ويبدأ الظهر بعد زوال الشمس عن كبد السماء، ويبدأ العصر حين يصير ظل كل شيء مثله مضافًا إليه ظل الزوال (أو مثليه في المذهب الحنفي)، ويبدأ المغرب عند غروب الشمس، ويبدأ العشاء عند مغيب الشفق من السماء.</p>
+          <p>ومنذ أواخر القرن الثالث عشر الميلادي، كان في المساجد «المُوقِّت» الذي يحسب المواقيت من الشمس والنجوم؛ وقد صنع ابن الشاطر، مُوقِّت الجامع الأموي في دمشق، مزولته الشهيرة عام 1371/1372م. المصادر: مقالات ويكيبيديا حول أوقات الصلاة والمُوقِّت وابن الشاطر، وشرح <bdi>Moonsighting.com</bdi> لطريقته.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>بالحساب الفلكي</h3>
+          <p>اليوم تُحسب العلامات نفسها فلكيًا لكل مكان وتاريخ. وتعتمد درجة ظلمة السماء على انخفاض الشمس تحت الأفق، وتُقاس هذه المسافة بزاوية: عند 0° تكون الشمس على الأفق، وعند نحو 18° يكون آخر ضوئها قد غاب عن السماء.</p>
+          <ul>
+            <li>يبدأ الفجر قبل الشروق، حين تكون الشمس عند زاوية محددة تحت الأفق.</li>
+            <li>يبدأ الظهر بُعيد اجتياز الشمس أعلى نقطة لها في السماء.</li>
+            <li>يبدأ العصر حين يبلغ ظل الشيء الطول المقرر.</li>
+            <li>يبدأ المغرب عند غروب الشمس.</li>
+            <li>يبدأ العشاء حين تهبط الشمس إلى زاوية محددة تحت الأفق، أو بعد مدة ثابتة من المغرب في بعض الطرق.</li>
+          </ul>
+          <p>ويُحسب الشروق والغروب حين يكون مركز الشمس عند 0.833° تحت الأفق، مراعاةً لنصف قطر قرص الشمس وانكسار الضوء في الغلاف الجوي. المصدر: دليل الحساب في <bdi>PrayTimes.org</bdi>.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>لماذا تختلف المواقيت؟</h3>
+          <p>قد يختلف تقويمان دقيقان للمدينة نفسها لخمسة أسباب: تعتمد الهيئات زوايا مختلفة للفجر والعشاء تتراوح بين 14° و20°، وللعصر قاعدتان، وفي المناطق البعيدة عن خط الاستواء حيث يدوم شفق الصيف طوال الليل تختلف قواعد التقدير، وتحدّد بعض الهيئات العشاء بمدة ثابتة بعد المغرب لا بزاوية، وتضيف بعض التقاويم بضع دقائق احتياطًا.</p>
+          <p>وهذا الفرق ملموس؛ ففي لندن في ديسمبر مثلًا، يأتي الفجر على زاوية 15° بعد الفجر على زاوية 18° بنحو 20 دقيقة. ولمطابقة تقويم مسجدك، اختر طريقته في الإعدادات ← أدوات الإيمان ← طريقة الحساب، ثم عدّل أي صلاة حتى 30 دقيقة تقديمًا أو تأخيرًا في الإعدادات ← أدوات الإيمان ← تعديلات المواقيت. المصادر: دليل الحساب في <bdi>PrayTimes.org</bdi> وشرح <bdi>Sunrise-Sunset.org</bdi> لاختلاف مواقيت الصلاة.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>الطرق المتوفرة في <bdi>&#x200E;3 Sisters</bdi></h3>
+          <p>طريقة الحساب هي اختيار كل هيئة لزاويتين تحددان انخفاض الشمس تحت الأفق عند الفجر والعشاء، أو لعدد الدقائق بين المغرب والعشاء:</p>
+          <ul>
+            <li>رابطة العالم الإسلامي: الفجر عند 18°، والعشاء عند 17°.</li>
+            <li>الهيئة المصرية العامة للمساحة: الفجر عند 19.5°، والعشاء عند 17.5°.</li>
+            <li>جامعة العلوم الإسلامية، كراتشي: الفجر والعشاء عند 18°.</li>
+            <li>جامعة أم القرى، مكة المكرمة: الفجر عند 18.5°، والعشاء بعد المغرب بـ 90 دقيقة.</li>
+            <li>دبي (الإمارات): الفجر والعشاء عند 18.2°، مع تعديل 3 دقائق للشروق والظهر والعصر والمغرب.</li>
+            <li>لجنة رؤية الهلال العالمية: الفجر والعشاء عند 18°، مع تعديلات موسمية وقاعدة سُبع الليل فوق خط عرض 55°.</li>
+            <li>الجمعية الإسلامية لأمريكا الشمالية (ISNA): الفجر والعشاء عند 15°.</li>
+            <li>الكويت: الفجر عند 18°، والعشاء عند 17.5°.</li>
+            <li>قطر: الفجر عند 18°، والعشاء بعد المغرب بـ 90 دقيقة.</li>
+            <li>سنغافورة: الفجر عند 20°، والعشاء عند 18°.</li>
+            <li>معهد الجيوفيزياء، جامعة طهران: الفجر عند 17.7°، والعشاء عند 14°، والمغرب عند 4.5° تحت الأفق.</li>
+            <li>رئاسة الشؤون الدينية (تركيا): تقريب للطريقة المستخدمة في تركيا، وهو أقل دقة خارج تركيا.</li>
+          </ul>
+          <p>يختار الوضع التلقائي في الإعدادات ← أدوات الإيمان ← طريقة الحساب الطريقة المناسبة لمنطقة الموقع المستخدَم (أو منطقة الجهاز إن لم تتوفر): لجنة رؤية الهلال العالمية للولايات المتحدة وكندا والمملكة المتحدة؛ والهيئة المصرية العامة للمساحة لمصر والمغرب وتونس وليبيا والسودان؛ وجامعة أم القرى، مكة المكرمة للسعودية والبحرين وعُمان؛ ودبي (الإمارات) للإمارات؛ والكويت للكويت؛ وقطر لقطر؛ وجامعة العلوم الإسلامية، كراتشي لباكستان وأفغانستان والهند وبنغلاديش؛ ورئاسة الشؤون الدينية (تركيا) لتركيا؛ وسنغافورة لسنغافورة وماليزيا وإندونيسيا وبروناي؛ ومعهد الجيوفيزياء، جامعة طهران لإيران؛ ورابطة العالم الإسلامي في بقية الدول بما فيها الجزائر. وبذلك قد يتغير الوضع التلقائي عند السفر، بينما تبقى الطريقة التي تختارها بنفسك ثابتة في كل مكان. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
+          <p>وللعصر قاعدتان: مبكّر (الشافعي، المالكي، الحنبلي) ومتأخّر (الحنفي). ويتبع الوضع التلقائي في الإعدادات ← أدوات الإيمان ← طريقة حساب العصر المنطقة نفسها: متأخّر في باكستان وأفغانستان والهند وبنغلاديش، ومبكّر في سائر البلدان. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
+          <p>وبعيدًا عن خط الاستواء، قد يستمر الشفق طوال الليل صيفًا، فتُطبَّق قاعدة لتقدير الفجر والعشاء في الإعدادات ← أدوات الإيمان ← قاعدة خطوط العرض العليا، أسفل طريقة حساب العصر:</p>
+          <ul>
+            <li>نصف الليل: لا يتقدّم الفجر ولا يتأخّر العشاء عن منتصف الليل.</li>
+            <li>سُبع الليل: لا يتقدّم الفجر عن بداية السُبع الأخير من الليل، ولا يتأخّر العشاء عن نهاية السُبع الأول منه.</li>
+            <li>زاوية الشفق: يبقى كل من الفجر والعشاء ضمن جزء من الليل يُحسب بقسمة زاويته على 60، أي قرابة الثلث.</li>
+          </ul>
+          <p>يختار الوضع التلقائي سُبع الليل شمال خط عرض 48° شمالًا، ونصف الليل جنوب خط عرض 48° جنوبًا؛ وبينهما تنخفض الشمس بما يكفي كل ليلة فيبقى الإعداد بلا قاعدة. وتحتاج طريقتان تبدآن الفجر بزاوية أعمق إلى قاعدة أبكر قليلًا — الهيئة المصرية العامة للمساحة من 47° وسنغافورة من 46.5° — ويختار الوضع التلقائي لهما نصف الليل. أما لجنة رؤية الهلال العالمية فلها قاعدتها الخاصة ولا تعتمد على هذا الإعداد. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
+          <p>يبدأ وقت الضحى بعد الشروق بـ 16 دقيقة: ربع ساعة مضافًا إليها دقيقة لأن الشروق يُقرَّب لأقرب دقيقة، حتى يبدأ الضحى دائمًا بعد ربع ساعة على الأقل من الشروق الحقيقي؛ إذ يبدأ حين ترتفع الشمس قدر رمح، وقدّر العلماء ذلك بنحو 15 إلى 20 دقيقة بعد الشروق. المصادر: دار الإفتاء بليستر (نحو 15–20 دقيقة)، وإسلام أونلاين (نحو 20 دقيقة)، وجداول إحاديث (15 دقيقة).</p>
+          <p>أما منتصف الليل والثلث الأخير فهما من أوقات الليل الممتد من مغرب اليوم إلى فجر اليوم التالي (شاملًا التعديلات): منتصف الليل في منتصف المدة بينهما، والثلث الأخير عند بداية آخر ثلث من الليل. المصدر: دليل الحساب في <bdi>adhan-swift</bdi> (الأوقات السننية).</p>
+          <p>وإذا كانت طريقتك هي جامعة أم القرى، مكة المكرمة، يتأخّر العشاء 30 دقيقة في كل ليالي رمضان: أولها الليلة التي ينتهي بمغربها شعبان ويبدأ 1 رمضان (أول ليلة تراويح)، وآخرها الليلة التي يبدأ بها آخر يوم من رمضان، ولا تشمل ليلة العيد. وتوضح شاشة مواقيت الصلاة والإعدادات ← أدوات الإيمان ← تعديلات المواقيت ذلك في تلك الأيام. المصدر: دليل الحساب في <bdi>adhan-swift</bdi> (ملاحظة أم القرى).</p>
+          <p>وتتبع التواريخ الهجرية تقويم أم القرى. وعندما يختلف إعلان هلال الشهر في مسجدك أو بلدك بيوم أو يومين، يتيح الإعدادات ← أدوات الإيمان ← تعديل التاريخ تقديم التاريخ أو تأخيره حتى يومين للمطابقة. وعند المغرب، ينتقل التاريخ الهجري لليوم إلى اليوم التالي ويكتسي بوهج الغسق والهلال حتى منتصف الليل. ويحدد الإعدادات ← أدوات الإيمان ← التقويم الأساسي التقويم الذي يظهر أولًا في التطبيق: مع اختيار الهجري، تتبعه التواريخ والأشهر وأرقام الأسابيع ومنتقيات التاريخ، ويظهر الميلادي بجانبه في التقويم، مع بقاء كل ما حفظته في يومه الصحيح. المصدر: تقويم أم القرى.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3>تحديد القبلة بالشمس</h3>
+          <p>تتعامد الشمس على الكعبة مرتين في السنة: في 27 أو 28 مايو الساعة 12:18 ظهرًا بتوقيت مكة (09:18 بتوقيت غرينتش)، وفي 15 أو 16 يوليو الساعة 12:27 ظهرًا بتوقيت مكة (09:27 بتوقيت غرينتش). وحيثما كانت الشمس طالعةً في تلك اللحظة — في معظم أفريقيا وأوروبا وآسيا دون أغلب الأمريكتين — يشير ظل أي جسم قائم بعكس اتجاه القبلة تمامًا، فتكون القبلة من طرف الظل نحو قاعدته؛ وتبقى هذه الإشارة دقيقة خلال نحو 5 دقائق وفي اليومين المحيطين بالموعد.</p>
+          <p>وتكون الشمس في المقابل تمامًا على الجانب الآخر من الأرض مرتين في السنة: في 28 أو 29 نوفمبر الساعة 21:09 بتوقيت غرينتش، ومن 12 إلى 14 يناير قرابة 21:30 بتوقيت غرينتش؛ وعندها تشير الظلال نحو القبلة مباشرةً، مما يخدم المناطق التي يقع فيها التعامد الأول ليلًا. وفي أي يوم آخر، يتجه الظل عند زوال الشمس قبيل الظهر شمالًا وجنوبًا فقط: شمالًا حيث تكون الشمس جنوبًا (كأوروبا)، وجنوبًا حيث تكون الشمس شمالًا (كنيوزيلندا). وتعرض شاشة مواقيت الصلاة زاوية القبلة، مثل «القبلة 119° من الشمال». المصادر: مقالة ويكيبيديا حول تحديد القبلة بالظلال وصفحات روبرت فان خنت في جامعة أوتريخت.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <a class="brand" href="../#ar">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>&#x200E;3 Sisters</bdi>
+      </a>
+      <nav aria-label="روابط التذييل">
+        <a href="../#ar">العودة إلى <bdi>&#x200E;3 Sisters</bdi></a>
+        <a href="../privacy/#ar">سياسة الخصوصية</a>
+        <a href="mailto:hello@3sisters.app"><bdi>hello@3sisters.app</bdi></a>
+        <a href="#en" lang="en" hreflang="en">English</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
 </body>
 </html>

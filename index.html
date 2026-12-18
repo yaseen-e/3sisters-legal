@@ -1,0 +1,2468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<title>3 Sisters — Tasks, Calendar &amp; Journal for iPhone</title>
+<meta name="description" content="Tasks, Calendar, and Journal — three sisters in one calm daily planner for iPhone, with optional Faith Tools that follow the sun. Free to use, with no ads and no account. In English and Arabic.">
+<link rel="canonical" href="https://3sisters.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://3sisters.app/">
+<meta property="og:title" content="3 Sisters — Tasks, Calendar &amp; Journal for iPhone">
+<meta property="og:description" content="Tasks, Calendar, and Journal in one calm daily planner for iPhone, with optional Faith Tools that follow the sun. Free to use, with no ads and no account.">
+<meta property="og:image" content="https://3sisters.app/images/share.png">
+<style>
+  :root {
+    --bg: #faf6f0;
+    --bg-deep: #f2ebe0;
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-solid: #ffffff;
+    --surface-glass: rgba(255, 252, 247, 0.78);
+    --text: #1c1b19;
+    --secondary: #5c5852;
+    --tertiary: #78726a;
+    --border: rgba(28, 27, 25, 0.08);
+    --border-strong: rgba(28, 27, 25, 0.14);
+    --accent: #4967c4;
+    --accent-soft: rgba(73, 103, 196, 0.11);
+
+    /* Three Sisters palette (from AppIcon.swift & AppIconColors.swift) */
+    --peach: #ffb996;
+    --peach-ink: #b35a2e;
+    --peach-wash: linear-gradient(145deg, #fff4ed 0%, #ffe6d7 100%);
+    --amber: #ffd166;
+    --amber-ink: #8f6b02;
+    --amber-wash: linear-gradient(145deg, #fff9e8 0%, #ffefc2 100%);
+    --sage: #b5e0b0;
+    --sage-ink: #3f723b;
+    --sage-wash: linear-gradient(145deg, #f2fbf0 0%, #def2db 100%);
+
+    /* Maghrib shafaq dusk palette (from MaghribDuskSurface.swift) */
+    --dusk-bg: linear-gradient(160deg, #1d1433 0%, #371c45 48%, #632844 78%, #8f4726 100%);
+    --dusk-surface-light: linear-gradient(180deg, rgba(110, 87, 206, 0.16) 0%, rgba(194, 89, 143, 0.18) 52%, rgba(242, 153, 74, 0.24) 100%);
+    --dusk-hairline: linear-gradient(90deg, rgba(255, 184, 92, 0.88), rgba(255, 117, 150, 0.88), rgba(166, 148, 255, 0.88));
+    --crescent-light: #b85b05;
+    --crescent-dark: #ffc45c;
+
+    --shadow-sm: 0 2px 10px rgba(28, 27, 25, 0.04), 0 1px 2px rgba(28, 27, 25, 0.03);
+    --shadow-md: 0 16px 40px rgba(28, 27, 25, 0.07), 0 2px 8px rgba(28, 27, 25, 0.04);
+    --shadow-phone: 0 24px 48px rgba(28, 27, 25, 0.16), 0 6px 16px rgba(28, 27, 25, 0.08);
+
+    --radius-xl: 36px;
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-pill: 999px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0d0c;
+      --bg-deep: #171513;
+      --surface: rgba(28, 26, 24, 0.84);
+      --surface-solid: #1b1917;
+      --surface-glass: rgba(24, 22, 20, 0.78);
+      --text: #f5f2ec;
+      --secondary: #aba59d;
+      --tertiary: #8d877f;
+      --border: rgba(255, 247, 236, 0.09);
+      --border-strong: rgba(255, 247, 236, 0.16);
+      --accent: #99b5fe;
+      --accent-soft: rgba(153, 181, 254, 0.14);
+
+      --peach-ink: #ffb996;
+      --peach-wash: linear-gradient(145deg, rgba(255, 185, 150, 0.13) 0%, rgba(255, 152, 60, 0.06) 100%);
+      --amber-ink: #ffd166;
+      --amber-wash: linear-gradient(145deg, rgba(255, 209, 102, 0.13) 0%, rgba(181, 134, 41, 0.06) 100%);
+      --sage-ink: #b5e0b0;
+      --sage-wash: linear-gradient(145deg, rgba(181, 224, 176, 0.13) 0%, rgba(92, 145, 87, 0.06) 100%);
+
+      --dusk-surface-light: linear-gradient(180deg, rgba(44, 28, 76, 0.94) 0%, rgba(77, 34, 67, 0.94) 55%, rgba(110, 52, 38, 0.94) 100%);
+
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.42);
+      --shadow-phone: 0 28px 56px rgba(0, 0, 0, 0.56);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --border: rgba(28, 27, 25, 0.24);
+      --border-strong: rgba(28, 27, 25, 0.38);
+      --secondary: #3f3c38;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --border: rgba(255, 247, 236, 0.26);
+        --border-strong: rgba(255, 247, 236, 0.42);
+        --secondary: #cec9c1;
+      }
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.58;
+    color: var(--text);
+    background: var(--bg);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One language at a time: English by default, Arabic at #ar (and stays Arabic on any #ar-* anchor). */
+  @supports selector(:has(a)) {
+    #ar { display: none; }
+    body:has(#ar:target, #ar :target) #ar { display: block; }
+    body:has(#ar:target, #ar :target) #en { display: none; }
+  }
+
+  main {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  .wrap {
+    margin: 0 auto;
+    max-width: 1120px;
+    padding-inline: clamp(18px, 4vw, 32px);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  h1, h2, h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  [dir="ltr"] h1, [dir="ltr"] h2 { letter-spacing: -0.025em; }
+  [dir="ltr"] h1 { line-height: 1.07; }
+  [dir="ltr"] h2 { line-height: 1.13; }
+  [dir="rtl"] h1 { line-height: 1.28; }
+  [dir="rtl"] h2 { line-height: 1.32; }
+  [dir="rtl"] h3 { line-height: 1.4; }
+  bdi { white-space: nowrap; }
+
+  /* Floating Liquid-Glass Top Bar */
+  .topbar-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 40;
+    padding-inline: clamp(14px, 3vw, 24px);
+    pointer-events: none;
+  }
+  .topbar {
+    pointer-events: auto;
+    margin: 0 auto;
+    max-width: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 10px 8px 16px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+  [dir="rtl"] .topbar {
+    padding: 8px 16px 8px 10px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .brand svg { width: 28px; height: 28px; flex: none; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+    border-radius: var(--radius-pill);
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .topnav a:hover {
+    color: var(--text);
+    background: var(--border);
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .lang-switch:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* Scroll margin so anchored jumps clear the floating glass bar */
+  section[id], article[id] { scroll-margin-top: 86px; }
+
+  /* Ambient Venn Aura behind Hero */
+  .hero-section {
+    position: relative;
+    padding: clamp(44px, 6.5vw, 76px) 0 clamp(36px, 5vw, 64px);
+  }
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: -120px -80px auto;
+    height: 680px;
+    background:
+      radial-gradient(circle at 26% 32%, rgba(255, 185, 150, 0.34) 0%, transparent 46%),
+      radial-gradient(circle at 72% 28%, rgba(255, 209, 102, 0.30) 0%, transparent 46%),
+      radial-gradient(circle at 50% 62%, rgba(181, 224, 176, 0.30) 0%, transparent 48%);
+    filter: blur(42px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero-section::before {
+      background:
+        radial-gradient(circle at 26% 32%, rgba(255, 185, 150, 0.15) 0%, transparent 46%),
+        radial-gradient(circle at 72% 28%, rgba(255, 209, 102, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 50% 62%, rgba(181, 224, 176, 0.13) 0%, transparent 48%);
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(36px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--secondary);
+    box-shadow: var(--shadow-sm);
+  }
+  .eyebrow-dots {
+    display: inline-flex;
+    align-items: center;
+  }
+  .eyebrow-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid var(--surface-solid);
+  }
+  .eyebrow-dots i + i { margin-inline-start: -3px; }
+  .eyebrow-dots i:nth-child(1) { background: var(--peach); }
+  .eyebrow-dots i:nth-child(2) { background: var(--amber); }
+  .eyebrow-dots i:nth-child(3) { background: var(--sage); }
+
+  .hero-copy h1 {
+    margin-top: 20px;
+    font-size: clamp(2.35rem, 1.45rem + 3.8vw, 3.85rem);
+  }
+  .hero-lead {
+    margin-top: 20px;
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    color: var(--secondary);
+    line-height: 1.62;
+  }
+
+  /* Launch-day CTA slot (swap .store-pill for Apple's Download badge on launch day) */
+  .store-box {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+  }
+  .store-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: var(--shadow-md);
+  }
+  .store-pill svg { width: 19px; height: 19px; flex: none; }
+  .store-meta {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+    line-height: 1.45;
+  }
+  .store-meta strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Hero Venn Concept Sculpture */
+  .venn-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .venn-diagram {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 0.94;
+  }
+  .venn-diagram svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .venn-label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .venn-label:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+  .venn-label svg { width: 15px; height: 15px; flex: none; }
+  .venn-label.l-tasks { top: 15%; left: 2%; }
+  .venn-label.l-tasks svg { color: var(--peach-ink); }
+  .venn-label.l-calendar { top: 15%; right: 2%; }
+  .venn-label.l-calendar svg { color: var(--amber-ink); }
+  .venn-label.l-journal { bottom: 7%; left: 50%; transform: translateX(-50%); }
+  .venn-label.l-journal:hover { transform: translate(-50%, -2px); }
+  .venn-label.l-journal svg { color: var(--sage-ink); }
+
+  .venn-caption {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    max-width: 26em;
+  }
+
+  /* Section Headings */
+  .section-head {
+    max-width: 42em;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  .section-head.centered {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .section-head h2 {
+    margin-top: 14px;
+    font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.75rem);
+  }
+  .section-head p {
+    margin-top: 14px;
+    font-size: 1.0625rem;
+    color: var(--secondary);
+    line-height: 1.62;
+  }
+
+  /* Three Sisters Editorial Showcase Cards */
+  .sisters-section {
+    padding: clamp(24px, 4vw, 44px) 0 clamp(36px, 5.5vw, 68px);
+  }
+  .sister-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 2.8vw, 28px);
+  }
+  .sister-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 4.5vw, 52px);
+    align-items: center;
+    padding: clamp(26px, 4vw, 46px);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .sister-card.is-tasks { background: var(--peach-wash); }
+  .sister-card.is-calendar { background: var(--amber-wash); }
+  .sister-card.is-journal { background: var(--sage-wash); }
+
+  .sister-card.is-reversed .sister-visual { order: -1; }
+
+  .sister-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  [dir="rtl"] .sister-kicker { letter-spacing: 0; text-transform: none; font-size: 0.9375rem; }
+  .is-tasks .sister-kicker { color: var(--peach-ink); }
+  .is-calendar .sister-kicker { color: var(--amber-ink); }
+  .is-journal .sister-kicker { color: var(--sage-ink); }
+
+  .sister-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .is-tasks .sister-dot { background: var(--peach); box-shadow: 0 0 0 3px rgba(196, 111, 66, 0.22); }
+  .is-calendar .sister-dot { background: var(--amber); box-shadow: 0 0 0 3px rgba(167, 127, 4, 0.22); }
+  .is-journal .sister-dot { background: var(--sage); box-shadow: 0 0 0 3px rgba(92, 145, 87, 0.22); }
+
+  .sister-copy h3 {
+    margin-top: 12px;
+    font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+    line-height: 1.18;
+  }
+  [dir="rtl"] .sister-copy h3 { line-height: 1.35; }
+  .sister-copy > p {
+    margin-top: 14px;
+    color: var(--secondary);
+    font-size: 1.03rem;
+    max-width: 34em;
+  }
+
+  .sister-list {
+    margin-top: 22px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .sister-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 0.98rem;
+  }
+  .sister-list svg {
+    width: 19px;
+    height: 19px;
+    margin-top: 3px;
+    flex: none;
+  }
+  .is-tasks .sister-list svg { color: var(--peach-ink); }
+  .is-calendar .sister-list svg { color: var(--amber-ink); }
+  .is-journal .sister-list svg { color: var(--sage-ink); }
+
+  /* Subtle mini-UI detail pill inside sister cards */
+  .mini-demo {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    max-width: 420px;
+  }
+  .mini-demo-label {
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .mini-demo-label { text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+  .quickadd-line {
+    margin-top: 8px;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .qa-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-note {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: var(--secondary);
+  }
+
+  /* Journal Day-Context smooth interactive preview (zero JS, universal CSS grid transition) */
+  .day-peek {
+    position: relative;
+    margin-top: 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    max-width: 440px;
+    overflow: hidden;
+  }
+  .day-peek-head {
+    padding: 13px 16px 8px;
+  }
+  .day-peek-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .day-peek-date {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: var(--tertiary);
+  }
+  .day-peek-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+  .day-peek-summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 9px 16px 11px;
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: var(--accent);
+    user-select: none;
+    transition: background 0.18s ease;
+  }
+  .day-peek-summary:hover { background: var(--accent-soft); }
+  .day-peek-toggle:focus-visible + .day-peek-summary {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .day-peek-line {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .day-peek-dots {
+    display: inline-flex;
+    align-items: center;
+  }
+  .day-peek-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid var(--surface-solid);
+  }
+  .day-peek-dots i + i { margin-inline-start: -2px; }
+  .day-peek-dots .d-cal { background: var(--amber); }
+  .day-peek-dots .d-task { background: var(--peach); }
+  .day-peek-chev {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [dir="rtl"] .day-peek-chev { transform: rotate(180deg); }
+  .day-peek-toggle:checked + .day-peek-summary .day-peek-chev { transform: rotate(90deg); }
+
+  .day-peek-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.26s ease;
+  }
+  .day-peek-toggle:checked ~ .day-peek-drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .day-peek-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .day-peek-body {
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    transform: translateY(-6px);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .day-peek-toggle:checked ~ .day-peek-drawer .day-peek-body {
+    transform: translateY(0);
+  }
+  .day-peek-col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  [dir="rtl"] .day-peek-col h4 { letter-spacing: 0; text-transform: none; font-size: 0.78rem; }
+  .day-peek-col.is-ev h4 { color: var(--amber-ink); }
+  .day-peek-col.is-done h4 { color: var(--peach-ink); }
+  .day-peek-items {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.81rem;
+    color: var(--text);
+  }
+  .day-peek-items li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1.3;
+  }
+  .day-peek-bar {
+    width: 3px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--amber-ink);
+    flex: none;
+    align-self: center;
+  }
+  .day-peek-check {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    align-self: center;
+    color: var(--peach-ink);
+  }
+  .day-peek-items small {
+    color: var(--tertiary);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .day-peek-hint {
+    margin-top: 9px;
+    padding-inline: 4px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+    max-width: 440px;
+  }
+
+  .sister-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .phone-shot {
+    display: block;
+    width: 100%;
+    max-width: 264px;
+    height: auto;
+    filter: drop-shadow(0 24px 36px rgba(28, 27, 25, 0.17));
+  }
+  @media (prefers-color-scheme: dark) {
+    .phone-shot {
+      filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.58));
+    }
+  }
+
+  /* Together Bento Grid */
+  .together-section {
+    padding: clamp(24px, 4vw, 48px) 0 clamp(36px, 5.5vw, 68px);
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .bento-card {
+    padding: clamp(24px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bento-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .bento-icon svg { width: 20px; height: 20px; }
+  .bento-card h3 { font-size: 1.2rem; }
+  .bento-card p { color: var(--secondary); font-size: 0.96rem; }
+
+  /* Four App Icon Themes strip */
+  .icon-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .icon-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  .icon-swatch svg {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(28, 27, 25, 0.12), inset 0 0 0 0.5px rgba(28, 27, 25, 0.08);
+  }
+
+  /* Faith Tools Section — Celestial, Universal, Poetic */
+  .faith-section {
+    padding: clamp(28px, 4.5vw, 56px) 0;
+  }
+  .faith-shell {
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(ellipse 80% 50% at 85% 0%, rgba(255, 185, 150, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 15% 100%, rgba(120, 96, 210, 0.11), transparent 62%),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  @media (prefers-color-scheme: dark) {
+    .faith-shell {
+      background:
+        radial-gradient(ellipse 80% 50% at 85% 0%, rgba(255, 160, 90, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 15% 100%, rgba(130, 104, 224, 0.18), transparent 62%),
+        var(--surface);
+    }
+  }
+
+  .faith-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .faith-pill svg { width: 15px; height: 15px; color: var(--crescent-light); }
+  @media (prefers-color-scheme: dark) {
+    .faith-pill svg { color: var(--crescent-dark); }
+  }
+
+  .faith-features {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 52px);
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+
+  .faith-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(24px, 4.5vw, 52px);
+    align-items: center;
+  }
+  .faith-feature.is-glow {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+  .faith-feature.is-glow .faith-feature-copy { order: 2; }
+
+  .faith-feature-copy h3 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+    line-height: 1.22;
+  }
+  [dir="rtl"] .faith-feature-copy h3 { line-height: 1.38; }
+  .faith-feature-copy p {
+    margin-top: 12px;
+    color: var(--secondary);
+    font-size: 1rem;
+  }
+  .faith-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  [dir="rtl"] .faith-tag { letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
+
+  /* Infographic 1: Polished Seasonal Prayer-Anchored Shift */
+  .season-card {
+    padding: clamp(18px, 2.8vw, 26px);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .season-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .season-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .season-rule-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--peach);
+    border: 2px solid var(--peach-ink);
+  }
+  .season-shift-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .season-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .season-col {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .season-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .season-col-head h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .season-col-head span {
+    font-size: 0.78rem;
+    color: var(--tertiary);
+    font-weight: 600;
+  }
+
+  .ts-rail {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ts-rail::before {
+    content: "";
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-start: 11px;
+    width: 2px;
+    background: var(--border-strong);
+    border-radius: 2px;
+  }
+  .ts-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline-start: 28px;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary);
+    min-height: 24px;
+  }
+  .ts-row::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface-solid);
+    border: 2px solid var(--tertiary);
+  }
+  .ts-row.is-anchor {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .ts-row.is-anchor::before {
+    background: var(--amber);
+    border-color: var(--amber-ink);
+  }
+  .ts-time {
+    color: var(--tertiary);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ts-row.is-anchor .ts-time {
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .ts-gap {
+    position: relative;
+    margin-inline-start: 28px;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-deep);
+    color: var(--tertiary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .season-col.is-summer .ts-gap.is-stretched {
+    margin-block: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ts-task {
+    position: relative;
+    margin-block: 2px;
+    margin-inline-start: 22px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--peach-wash);
+    border: 1.5px dashed var(--peach-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ts-task::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--peach);
+    border: 2.5px solid var(--peach-ink);
+    box-shadow: 0 0 0 3px var(--surface-solid);
+  }
+  .ts-task-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ts-task b {
+    font-size: 0.875rem;
+    color: var(--text);
+  }
+  .ts-task strong {
+    font-size: 0.84rem;
+    color: var(--peach-ink);
+    white-space: nowrap;
+  }
+  .ts-task small {
+    font-size: 0.76rem;
+    color: var(--secondary);
+  }
+  .season-caption {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    text-align: center;
+  }
+
+  /* Infographic 2: Maghrib Glow (Shafaq Dusk Surface Preview) */
+  .glow-card {
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .glow-stage {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
+  }
+  .glow-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px 6px;
+    font-size: 0.76rem;
+    font-weight: 650;
+    color: var(--tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .glow-stage-bar { text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+
+  .cal-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 6px 14px 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 9px 6px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .cal-wd { font-size: 0.72rem; color: var(--tertiary); font-weight: 600; }
+  .cal-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cal-cell.is-today .cal-num {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cal-cell.is-today .cal-num { color: #0e0d0c; }
+  }
+  .cal-hijri {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Sunset divider between Before & After Maghrib */
+  .sunset-bridge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: var(--crescent-light);
+  }
+  @media (prefers-color-scheme: dark) {
+    .sunset-bridge { color: var(--crescent-dark); }
+  }
+  .sunset-bridge::before,
+  .sunset-bridge::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--dusk-hairline);
+    opacity: 0.55;
+  }
+  .sunset-bridge svg { width: 17px; height: 17px; flex: none; }
+
+  /* State 2: The Shafaq Dusk Surface Card (faithful to MaghribDuskSurface.swift) */
+  .glow-stage.is-maghrib {
+    position: relative;
+    background: var(--dusk-bg);
+    color: #fffaf3;
+    border: 1px solid rgba(255, 184, 92, 0.32);
+    box-shadow: 0 18px 40px rgba(42, 20, 66, 0.28), 0 0 0 1px rgba(166, 148, 255, 0.16) inset;
+  }
+  .glow-stage.is-maghrib::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 108%, rgba(255, 158, 72, 0.42) 0%, transparent 64%),
+      radial-gradient(ellipse 75% 55% at 22% 10%, rgba(124, 96, 232, 0.34) 0%, transparent 62%),
+      radial-gradient(ellipse 70% 55% at 84% 75%, rgba(235, 92, 134, 0.32) 0%, transparent 60%);
+    pointer-events: none;
+    animation: shafaq-breathe 9s ease-in-out infinite;
+  }
+  @keyframes shafaq-breathe {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+  .glow-stage.is-maghrib > * { position: relative; z-index: 1; }
+
+  .dusk-header {
+    position: relative;
+    padding: 16px 18px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dusk-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--dusk-hairline);
+  }
+  .dusk-header-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dusk-primary {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fffdf9;
+  }
+  .dusk-hijri-turned {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: #ffdca8;
+  }
+  .dusk-hijri-turned svg {
+    width: 14px;
+    height: 14px;
+    color: var(--crescent-dark);
+    flex: none;
+  }
+  .dusk-badge {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 250, 243, 0.12);
+    border: 1px solid rgba(255, 210, 148, 0.3);
+    font-size: 0.74rem;
+    font-weight: 650;
+    color: #ffe3b8;
+    white-space: nowrap;
+  }
+
+  .glow-stage.is-maghrib .cal-strip {
+    padding-top: 12px;
+    background: rgba(14, 11, 22, 0.38);
+  }
+  .glow-stage.is-maghrib .cal-wd { color: rgba(255, 245, 232, 0.68); }
+  .glow-stage.is-maghrib .cal-num { color: #fffaf3; }
+  .glow-stage.is-maghrib .cal-hijri { color: rgba(255, 245, 232, 0.78); }
+
+  .cal-cell.is-dusk-tile {
+    position: relative;
+    background: linear-gradient(180deg, rgba(84, 58, 148, 0.52) 0%, rgba(158, 66, 98, 0.44) 60%, rgba(214, 120, 56, 0.42) 100%);
+    border: 1px solid rgba(255, 194, 118, 0.62);
+    box-shadow: 0 6px 18px rgba(20, 10, 34, 0.35);
+  }
+  .cal-cell.is-dusk-tile .cal-num {
+    background: #99b5fe;
+    color: #13111c;
+  }
+  .cal-cell.is-dusk-tile .cal-hijri {
+    color: #ffdca8;
+    font-weight: 700;
+  }
+  .corner-crescent {
+    position: absolute;
+    top: -6px;
+    inset-inline-end: -5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #231637;
+    border: 1px solid rgba(255, 196, 92, 0.72);
+    display: grid;
+    place-items: center;
+    color: var(--crescent-dark);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+  }
+  .corner-crescent svg { width: 10px; height: 10px; }
+
+  /* Faith Tools 4-pillar strip */
+  .faith-pillars {
+    margin-top: clamp(28px, 4vw, 44px);
+    padding-top: clamp(24px, 3.5vw, 34px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pillar h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pillar p {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    line-height: 1.52;
+  }
+
+  /* Privacy & Pricing Twin Cards */
+  .trust-section {
+    padding: clamp(20px, 4vw, 44px) 0 clamp(48px, 7vw, 84px);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .trust-card {
+    padding: clamp(26px, 3.8vw, 40px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .trust-card h2 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+  .trust-card p {
+    color: var(--secondary);
+    font-size: 0.98rem;
+  }
+  .trust-card p strong {
+    color: var(--text);
+  }
+
+  .price-row {
+    margin-top: 4px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .price-chip {
+    padding: 12px 10px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-chip b {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .price-chip span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+  }
+
+  /* Footer */
+  footer {
+    padding: 28px 0 48px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.92rem;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer nav a:hover { color: var(--accent); text-decoration: underline; }
+  .trademarks {
+    margin-top: 12px;
+    font-size: 0.84rem;
+    color: var(--tertiary);
+    max-width: 62em;
+  }
+
+  /* Motion accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .glow-stage.is-maghrib::before { animation: none; }
+    .lang-switch, .venn-label, .topnav a, .day-peek-summary, .day-peek-chev, .day-peek-drawer, .day-peek-body { transition: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-grid,
+    .sister-card,
+    .faith-feature,
+    .faith-feature.is-glow,
+    .trust-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sister-card.is-reversed .sister-visual { order: 0; }
+    .faith-feature.is-glow .faith-feature-copy { order: 0; }
+    .faith-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phone-shot { max-width: 248px; }
+    .venn-stage { max-width: 440px; width: 100%; margin-inline: auto; }
+  }
+
+  @media (max-width: 660px) {
+    .topnav { display: none; }
+    .bento-grid,
+    .season-cols,
+    .faith-pillars,
+    .day-peek-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .price-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .price-chip b { font-size: 1rem; }
+    .topbar { padding: 6px 8px 6px 14px; }
+    [dir="rtl"] .topbar { padding: 6px 14px 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====================================================================== -->
+<!-- ENGLISH                                                                -->
+<!-- ====================================================================== -->
+<main id="en" lang="en" dir="ltr">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="#en">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#en-sisters">Three Sisters</a>
+        <a href="#en-faith">Faith Tools</a>
+        <a href="#en-trust">Privacy &amp; Pricing</a>
+      </nav>
+      <a class="lang-switch" href="#ar" lang="ar" hreflang="ar">العربية</a>
+    </header>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          iPhone · iOS 26+ · English &amp; Arabic
+        </span>
+        <h1>Tasks, calendar, and journal — finally at home together.</h1>
+        <p class="hero-lead">Most days get split across three separate apps. <bdi>3 Sisters</bdi> brings them under one calm roof: one page for what you need to do, one for your time, and one for your thoughts — designed to flow into one another.</p>
+        <!-- Launch day: replace .store-pill with Apple's Download on the App Store badge linked to the App Store page. -->
+        <div class="store-box">
+          <span class="store-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            Coming soon to the App Store
+          </span>
+          <p class="store-meta"><strong>Free to use</strong>, with no ads and no account.<br>Made for iPhone with iOS 26 or later.</p>
+        </div>
+      </div>
+
+      <figure class="venn-stage">
+        <div class="venn-diagram">
+          <svg viewBox="100 116 824 780" aria-hidden="true">
+            <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+            <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+            <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+          </svg>
+          <a class="venn-label l-tasks" href="#en-tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+            Tasks
+          </a>
+          <a class="venn-label l-calendar" href="#en-calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            Calendar
+          </a>
+          <a class="venn-label l-journal" href="#en-journal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
+            Journal
+          </a>
+        </div>
+        <figcaption class="venn-caption">Three overlapping circles, like inks on warm paper — separate enough to stay uncluttered, close enough to work as one.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Three Sisters -->
+  <section class="sisters-section" id="en-sisters">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Three Sisters</span>
+        <h2>One calm planner, three distinct spaces.</h2>
+        <p>Built natively for iOS 26+ with Liquid Glass bars and the system’s own controls, each page keeps a quiet focus on its own job — and hands off effortlessly to the other two.</p>
+      </div>
+
+      <div class="sister-stack">
+        <!-- Tasks -->
+        <article class="sister-card is-tasks" id="en-tasks">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>Sister 1 · Tasks</span>
+            <h3>Keep your tasks light and clear.</h3>
+            <p>Organize what needs doing in simple lists with priorities, notes, and due dates — then schedule any task straight onto your Calendar when you’re ready to give it time.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Quick-add in English:</strong> type naturally and watch dates, times, priorities, lists, and repeats set themselves.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Flexible repeats:</strong> regular schedules, or repeats that count from the day you actually finish.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Apple Reminders sync:</strong> turn on two-way sync if you want, or keep everything inside <bdi>3 Sisters</bdi>.</span>
+              </li>
+            </ul>
+            <div class="mini-demo" aria-label="Quick-add example in English">
+              <div class="mini-demo-label">Quick-add (English)</div>
+              <div class="quickadd-line">
+                <span>gym</span>
+                <span class="qa-chip">Every Mon</span>
+                <span class="qa-chip">7:00 AM</span>
+                <span class="qa-chip">#Health</span>
+              </div>
+              <p class="mini-note">Typed as “gym every mon 7am #Health” — tap × on any chip to keep plain words.</p>
+            </div>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/en-tasks.png" alt="The Tasks page on iPhone showing Inbox, Work, Home, and Errands lists with priorities, due dates, repeats, and scheduled badges." width="780" height="1616">
+          </div>
+        </article>
+
+        <!-- Calendar -->
+        <article class="sister-card is-calendar is-reversed" id="en-calendar">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>Sister 2 · Calendar</span>
+            <h3>See the free space between your plans.</h3>
+            <p>Instead of burying your day in empty gridlines, <strong>Timestream</strong> surfaces the open gaps between your events. Tap any gap to fill it — or switch to the classic hour grid whenever you prefer.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Day, 3 Days, Week, and Month:</strong> glide smoothly between zoomed-in focus and the wider picture.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Your calendars, editable right here:</strong> bring in iCloud, Google, Outlook, and other iPhone calendar accounts.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Tasks beside events:</strong> due tasks and scheduled tasks sit right on your day so nothing slips through.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/en-calendar.png" alt="The Calendar page on iPhone in 3 Days Timestream view showing events, due tasks, and free-time gap pills between them." width="780" height="1616">
+          </div>
+        </article>
+
+        <!-- Journal -->
+        <article class="sister-card is-journal" id="en-journal">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>Sister 3 · Journal</span>
+            <h3>A quiet page that remembers your whole day.</h3>
+            <p>Capture a voice note on a walk, jot down morning pages with checklists, or gather photos — and right beneath every entry’s date, peek at the events and completed tasks that shaped that day.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Connected to your day:</strong> tap the live day line inside any entry to see that day’s Calendar events and completed Tasks — while writing or revisiting months later.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Text, photos, and voice:</strong> headings, quotes, lists, checklists, photos, and voice memos up to 15 minutes free (3 hours with Pro).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>Easy to revisit:</strong> filter by tags (match All or Any), bookmark favorites, and group by day, week, month, or quarter.</span>
+              </li>
+            </ul>
+            <div class="day-peek">
+              <div class="day-peek-head">
+                <div class="day-peek-title">Long day. Grateful for a quiet evening.</div>
+                <div class="day-peek-date">Wed, Dec 16 · 9:30 PM</div>
+              </div>
+              <input class="day-peek-toggle" type="checkbox" id="en-day-peek" checked aria-label="Toggle day context preview">
+              <label class="day-peek-summary" for="en-day-peek">
+                <span class="day-peek-line">
+                  <span class="day-peek-dots" aria-hidden="true"><i class="d-cal"></i><i class="d-task"></i></span>
+                  3 Events · 3 Tasks Completed
+                </span>
+                <svg class="day-peek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </label>
+              <div class="day-peek-drawer">
+                <div class="day-peek-inner">
+                  <div class="day-peek-body">
+                    <div class="day-peek-col is-ev">
+                      <h4>Calendar</h4>
+                      <ul class="day-peek-items">
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Team sync <small>10:00 AM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Lunch with Omar <small>12:30 PM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Plan team offsite <small>3:00 PM</small></span></li>
+                      </ul>
+                    </div>
+                    <div class="day-peek-col is-done">
+                      <h4>Completed</h4>
+                      <ul class="day-peek-items">
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Stretch</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Reply to Sara</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Water plants</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="day-peek-hint">Interactive preview — click the line above to fold or unfold your day’s context.</p>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/en-journal.png" alt="The Journal page on iPhone showing entries with tags, a voice memo waveform, a checklist, photos, and a bookmark." width="780" height="1616">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where They Meet -->
+  <section class="together-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where They Meet</span>
+        <h2>Built to feel like one app, everywhere on iPhone.</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <h3>Search all three pages at once</h3>
+          <p>Pull down from the top of Tasks, Calendar, or Journal — or press Command-F on a keyboard — to find any task, event, or journal entry in one sweep.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          </span>
+          <h3>Always within reach</h3>
+          <p>Interactive Home Screen widgets (check off tasks without opening the app), Lock Screen widgets, Control Center and Action button controls, and Siri support.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+          </span>
+          <h3>Calm, honest Stats</h3>
+          <p>Review Tasks Completed and your Journal Streak over custom date ranges for free — with Completion Rate, Words Written, and Calendar Breakdown in Pro.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a4 4 0 0 0 4-4"/></svg>
+          </span>
+          <h3>Four icons that tint the whole app</h3>
+          <p>Classic comes free. With Pro, switch to Sunset, Ocean, or Graphite — and your tabs, accents, and widgets shift palette right along with the icon.</p>
+          <div class="icon-row" aria-label="Four app icon palettes: Classic, Sunset, Ocean, and Graphite">
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#FFB996" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#FFD166" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B5E0B0" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#FF983C" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B5B846" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#B5A368" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#B58629" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              Classic
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#FF8A65" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#FFC857" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#F7A1C4" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#FF6C22" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#F77E43" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#F7574E" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#F7441A" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              Sunset
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#8FD3F4" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#A0E7E5" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B4F8C8" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#5ABFDB" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#71E1B4" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#65CDBF" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#40BAAC" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              Ocean
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#6E6E73" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#A1A1A6" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#C7C7CC" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#45454B" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#7E7E85" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#56565C" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#36363C" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              Graphite
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faith Tools -->
+  <section class="faith-section" id="en-faith">
+    <div class="wrap">
+      <div class="faith-shell">
+        <div class="section-head">
+          <span class="faith-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+            Faith Tools · Optional &amp; Free
+          </span>
+          <h2>When your day follows the sun.</h2>
+          <p>Most planners only know fixed clock hours. <bdi>3 Sisters</bdi> is built for everyone — and includes an optional Faith Tools suite crafted for Muslim daily rhythms: Islamic prayer times, a sunset-to-sunset Hijri calendar, and schedules that move naturally with the seasons. Off by default until you turn it on, and free forever.</p>
+        </div>
+
+        <div class="faith-features">
+          <!-- Feature 1: Seasonal Shift -->
+          <div class="faith-feature">
+            <div class="faith-feature-copy">
+              <span class="faith-tag">Sun-Anchored Planning</span>
+              <h3>Set it once; let the seasons move it.</h3>
+              <p>Anchor a task or event before, at, or after any of the five daily prayers or Sunrise — such as 15 minutes after Asr, or 30 minutes before Fajr. As daylight stretches and shortens across the year, your schedule glides with the sun automatically.</p>
+              <p>No manual rescheduling every few weeks, and no juggling a separate prayer app alongside your calendar.</p>
+            </div>
+
+            <figure class="season-card">
+              <div class="season-banner">
+                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>Call Dad · 15m after Asr</span>
+                <span class="season-shift-badge">Shifts +1h 45m with the seasons</span>
+              </div>
+              <div class="season-cols">
+                <div class="season-col">
+                  <div class="season-col-head">
+                    <h4>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></svg>
+                      Winter
+                    </h4>
+                    <span>Short days</span>
+                  </div>
+                  <ol class="ts-rail">
+                    <li class="ts-row"><span>Dhuhr</span><span class="ts-time">12:05 PM</span></li>
+                    <li class="ts-gap">2h 40m</li>
+                    <li class="ts-row is-anchor"><span>Asr</span><span class="ts-time">2:45 PM</span></li>
+                    <li class="ts-task">
+                      <div class="ts-task-top"><b>Call Dad</b><strong>3:00 PM</strong></div>
+                      <small>15m after Asr</small>
+                    </li>
+                    <li class="ts-row"><span>Maghrib</span><span class="ts-time">5:00 PM</span></li>
+                    <li class="ts-row"><span>Isha</span><span class="ts-time">6:25 PM</span></li>
+                  </ol>
+                </div>
+
+                <div class="season-col is-summer">
+                  <div class="season-col-head">
+                    <h4>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                      Summer
+                    </h4>
+                    <span>Long days</span>
+                  </div>
+                  <ol class="ts-rail">
+                    <li class="ts-row"><span>Dhuhr</span><span class="ts-time">1:05 PM</span></li>
+                    <li class="ts-gap is-stretched">3h 25m</li>
+                    <li class="ts-row is-anchor"><span>Asr</span><span class="ts-time">4:30 PM</span></li>
+                    <li class="ts-task">
+                      <div class="ts-task-top"><b>Call Dad</b><strong>4:45 PM</strong></div>
+                      <small>15m after Asr</small>
+                    </li>
+                    <li class="ts-row"><span>Maghrib</span><span class="ts-time">8:05 PM</span></li>
+                    <li class="ts-row"><span>Isha</span><span class="ts-time">9:35 PM</span></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption class="season-caption">One repeating rule follows Asr automatically as sunset drifts earlier or later through the year.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Feature 2: The Maghrib Glow -->
+          <div class="faith-feature is-glow">
+            <div class="faith-feature-copy">
+              <span class="faith-tag">The Maghrib Glow</span>
+              <h3>A new lunar day, painted in twilight.</h3>
+              <p>In the Islamic calendar, a new day begins at Maghrib (sunset), not midnight — which leaves every calendar with a quiet puzzle: between sunset and midnight, tonight’s Hijri date matches tomorrow’s daytime date.</p>
+              <p>At the moment of sunset, <bdi>3 Sisters</bdi> gently turns today’s Hijri date forward inside a <em>shafaq</em> twilight wash — deep dusk violet meeting sunset rose and warm horizon amber — finished with a luminous hairline and golden crescent that linger calmly until midnight. Functional clarity turned into a small daily moment of beauty.</p>
+            </div>
+
+            <figure class="glow-card">
+              <!-- Daytime state -->
+              <div class="glow-stage">
+                <div class="glow-stage-bar">
+                  <span>Daytime · Before Sunset</span>
+                  <span>Thu, Dec 17 · Rajab 8</span>
+                </div>
+                <div class="cal-strip" aria-label="Calendar strip before sunset: Wednesday 16 is Rajab 7, Thursday 17 is Rajab 8, Friday 18 is Rajab 9">
+                  <div class="cal-cell">
+                    <span class="cal-wd">Wed</span>
+                    <span class="cal-num">16</span>
+                    <span class="cal-hijri">7</span>
+                  </div>
+                  <div class="cal-cell is-today">
+                    <span class="cal-wd">Thu</span>
+                    <span class="cal-num">17</span>
+                    <span class="cal-hijri">8</span>
+                  </div>
+                  <div class="cal-cell">
+                    <span class="cal-wd">Fri</span>
+                    <span class="cal-num">18</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sunset-bridge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V3M4.93 10.93l1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M16 18a4 4 0 0 0-8 0"/></svg>
+                Sunset · Maghrib turns the Hijri date
+              </div>
+
+              <!-- Evening Dusk Surface state -->
+              <div class="glow-stage is-maghrib">
+                <div class="dusk-header">
+                  <div class="dusk-header-dates">
+                    <span class="dusk-primary">Thu, Dec 17</span>
+                    <span class="dusk-hijri-turned">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+                      Rajab 9, 1448 AH
+                    </span>
+                  </div>
+                  <span class="dusk-badge">Maghrib → Midnight</span>
+                </div>
+                <div class="cal-strip" aria-label="Calendar strip after sunset: Thursday 17 wears the twilight glow and crescent with turned date Rajab 9, clearly distinct from Friday 18">
+                  <div class="cal-cell">
+                    <span class="cal-wd">Wed</span>
+                    <span class="cal-num">16</span>
+                    <span class="cal-hijri">7</span>
+                  </div>
+                  <div class="cal-cell is-dusk-tile">
+                    <span class="corner-crescent" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+                    </span>
+                    <span class="cal-wd">Thu</span>
+                    <span class="cal-num">17</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                  <div class="cal-cell">
+                    <span class="cal-wd">Fri</span>
+                    <span class="cal-num">18</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="season-caption">The Dusk Surface and crescent mark tonight’s turned Hijri date so it stands apart from tomorrow’s daytime date until midnight.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="faith-pillars">
+          <div class="pillar">
+            <h4>Hijri as Primary Calendar</h4>
+            <p>Show Hijri beside Gregorian, or make Hijri primary so months, week numbers, repeats, and date pickers follow it — with ±2 day moonsighting adjustment.</p>
+          </div>
+          <div class="pillar">
+            <h4>Calculated on your iPhone</h4>
+            <p>12 calculation methods (plus automatic regional selection), Earlier &amp; Hanafi Asr rules, high-latitude rules, ±30 min adjustments, and Qibla bearing.</p>
+          </div>
+          <div class="pillar">
+            <h4>Free prayer alarms</h4>
+            <p>Choose a notification or a full system alarm for any of the five prayers, at no cost.</p>
+          </div>
+          <div class="pillar">
+            <h4>Quiet until you want it</h4>
+            <p>Everything in Faith Tools stays strictly behind one toggle in Setup or Settings, keeping the app focused for every kind of planner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Pricing -->
+  <section class="trust-section" id="en-trust">
+    <div class="wrap">
+      <div class="trust-grid">
+        <article class="trust-card">
+          <span class="eyebrow">Private by Design</span>
+          <h2>Your life stays yours.</h2>
+          <p>Your tasks, events, journal entries, photos, and voice memos stay on your iPhone and in your own private iCloud. There is <strong>no account to make, no ads, and no tracking</strong>. We run no servers for your data and cannot read it.</p>
+          <p>To help improve the app, <bdi>3 Sisters</bdi> sends anonymous usage statistics (such as which pages are opened — never what you write). One switch turns that off, and you see it during setup before anything is sent.</p>
+          <p><a href="privacy/">Read the full Privacy Policy</a></p>
+        </article>
+
+        <article class="trust-card">
+          <span class="eyebrow">Free &amp; Fair</span>
+          <h2>Free to use, with an optional Pro.</h2>
+          <p><strong>Free forever, with no ads:</strong> Tasks, Calendar, Journal, iCloud sync, Faith Tools, prayer alarms, core Stats (Tasks Completed and Journal Streak), and widgets.</p>
+          <p><strong><bdi>3 Sisters Pro</bdi></strong> adds alarms for tasks and events (including your other calendars on supported devices), expanded Stats (Completion Rate, Words Written, Calendar Breakdown), three alternate icons with matching color palettes, and voice memos up to 3 hours.</p>
+          <div class="price-row" aria-label="US pricing for 3 Sisters Pro">
+            <div class="price-chip"><b>$1.99</b><span>per month</span></div>
+            <div class="price-chip"><b>$14.99</b><span>per year</span></div>
+            <div class="price-chip"><b>$39.99</b><span>once · lifetime</span></div>
+          </div>
+          <p>US prices shown; includes Family Sharing. If you ever stop paying, everything you created stays right where it is.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <span class="brand">
+          <svg viewBox="120 138 784 748" aria-hidden="true">
+            <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+            <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+            <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+          </svg>
+          <bdi>3 Sisters</bdi>
+        </span>
+        <nav aria-label="More about 3 Sisters">
+          <a href="support/">Support</a>
+          <a href="privacy/">Privacy Policy</a>
+          <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>
+          <a href="#ar" lang="ar" hreflang="ar">العربية</a>
+        </nav>
+      </div>
+      <p class="trademarks">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ====================================================================== -->
+<!-- ARABIC (RTL)                                                           -->
+<!-- ====================================================================== -->
+<main id="ar" lang="ar" dir="rtl">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="#ar">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>&#x200E;3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="الأقسام">
+        <a href="#ar-sisters">الأخوات الثلاث</a>
+        <a href="#ar-faith">أدوات الإيمان</a>
+        <a href="#ar-trust">الخصوصية والأسعار</a>
+      </nav>
+      <a class="lang-switch" href="#en" lang="en" hreflang="en">English</a>
+    </header>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>iPhone، نظام <bdi>iOS 26+</bdi>، العربية والإنجليزية</span>
+        </span>
+        <h1>المهام والتقويم واليوميات — أخيرًا معًا في بيت واحد.</h1>
+        <p class="hero-lead">غالبًا ما يتوزّع يومك بين ثلاثة تطبيقات متفرّقة. يجمع <bdi>&#x200E;3 Sisters</bdi> الأخوات الثلاث في مخطط يومي هادئ واحد لجهاز iPhone: صفحة لما عليك فعله، وصفحة لوقتك، وصفحة لأفكارك — تعمل معًا بانسجام طبيعي.</p>
+        <!-- Launch day: replace .store-pill with Apple's Arabic Download on the App Store badge linked to the App Store page. -->
+        <div class="store-box">
+          <span class="store-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            قريبًا على App Store
+          </span>
+          <p class="store-meta"><strong>مجاني للاستخدام</strong>، بلا إعلانات ولا حساب.<br>لأجهزة iPhone بنظام iOS 26 أو أحدث.</p>
+        </div>
+      </div>
+
+      <figure class="venn-stage">
+        <div class="venn-diagram">
+          <svg viewBox="100 116 824 780" aria-hidden="true">
+            <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+            <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+            <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+          </svg>
+          <a class="venn-label l-tasks" href="#ar-tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+            المهام
+          </a>
+          <a class="venn-label l-calendar" href="#ar-calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            التقويم
+          </a>
+          <a class="venn-label l-journal" href="#ar-journal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
+            اليوميات
+          </a>
+        </div>
+        <figcaption class="venn-caption">ثلاث دوائر متداخلة كالأحبار الدافئة على الورق — لكل أخت مساحتها الهادئة، وتلتقي كلها في يوم واحد.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Three Sisters -->
+  <section class="sisters-section" id="ar-sisters">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">الأخوات الثلاث</span>
+        <h2>مخطط هادئ واحد، بثلاث مساحات متكاملة.</h2>
+        <p>مصمَّم بالكامل لنظام <bdi>iOS 26+</bdi> بعناصر النظام الأصيلة وبواجهة عربية كاملة من اليمين إلى اليسار؛ لكل صفحة دور واضح، وتتصل ببعضها دون عناء.</p>
+      </div>
+
+      <div class="sister-stack">
+        <!-- Tasks -->
+        <article class="sister-card is-tasks" id="ar-tasks">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>الأخت الأولى · المهام</span>
+            <h3>مهام واضحة بلا ازدحام.</h3>
+            <p>نظّم ما عليك إنجازه في قوائم بسيطة مع الأولويات والملاحظات وتواريخ الاستحقاق — وجدول أي مهمة مباشرةً على التقويم لتخصيص وقت لها.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>تكرار مرن:</strong> جداول منتظمة (يومية أو أسبوعية أو شهرية)، أو تكرار يُحسب تلقائيًا من يوم إكمال المهمة.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>إيماءات سريعة:</strong> اسحب لتغيير موعد الاستحقاق، أو لجدولة المهمة على التقويم، أو اختر عدة مهام معًا.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>المزامنة مع تذكيرات Apple:</strong> اختيارية بالكامل — فعّلها إن أردت، أو أبقِ مهامك داخل <bdi>&#x200E;3 Sisters</bdi>.</span>
+              </li>
+            </ul>
+            <div class="mini-demo">
+              <div class="mini-demo-label">ملاحظة عن الإضافة السريعة</div>
+              <p class="mini-note">تدعم الإضافة السريعة في الواجهة العربية التواريخ الكاملة (<bdi>2026-12-25</bdi>) والأولوية (<bdi>p1</bdi>–<bdi>p3</bdi>) واسم القائمة (<bdi>#العمل</bdi>)، بينما تتوفر صيغ الكتابة الطبيعية مثل <bdi>every mon 7am</bdi> باللغة الإنجليزية فقط حاليًا.</p>
+            </div>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/ar-tasks.png" alt="صفحة المهام على iPhone: قوائم الوارد والعمل والمنزل ومشاوير مع الأولويات وتواريخ الاستحقاق والتكرار." width="780" height="1616">
+          </div>
+        </article>
+
+        <!-- Calendar -->
+        <article class="sister-card is-calendar is-reversed" id="ar-calendar">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>الأخت الثانية · التقويم</span>
+            <h3>شاهد المساحة الفارغة بين مواعيدك.</h3>
+            <p>بدلًا من إغراق يومك في شبكة ساعات فارغة، يكشف عرض <strong>تدفق الوقت</strong> الفجوات المتاحة بين أحداثك بوضوح. اضغط على أي فجوة لملئها — أو بدّل إلى شبكة الساعات التقليدية بلمسة واحدة.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>يوم، 3 أيام، أسبوع، أو شهر:</strong> تنقّل بسلاسة بين تفاصيل اليوم والصورة الأشمل.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>تقويماتك الحالية في مكانها:</strong> اعرض وعدّل تقويمات iCloud وGoogle وOutlook وغيرها من داخل التطبيق مباشرةً.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>مهامك بجانب أحداثك:</strong> تظهر المهام المستحقة والمجدولة ضمن يومك حتى لا يفوتك شيء.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/ar-calendar.png" alt="صفحة التقويم على iPhone بعرض ثلاثة أيام في تدفق الوقت، وفيها الأحداث والمهام والفجوات الزمنية بينها." width="780" height="1616">
+          </div>
+        </article>
+
+        <!-- Journal -->
+        <article class="sister-card is-journal" id="ar-journal">
+          <div class="sister-copy">
+            <span class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>الأخت الثالثة · اليوميات</span>
+            <h3>صفحة هادئة تتذكّر يومك كاملًا.</h3>
+            <p>سجّل خاطرة صوتية أثناء المشي، أو دوّن تأملاتك وصورك — وتحت تاريخ كل تدوينة مباشرةً، اطّلع على الأحداث والمهام المكتملة التي صنعت تفاصيل ذلك اليوم.</p>
+            <ul class="sister-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>مرتبطة بيومك:</strong> اضغط على سطر اليوم داخل أي تدوينة لعرض أحداث التقويم والمهام المكتملة في ذلك اليوم — أثناء الكتابة أو عند الرجوع إليها لاحقًا.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>نصوص وصور وصوت:</strong> عناوين واقتباسات وقوائم وصور، ومذكرات صوتية حتى 15 دقيقة مجانًا (وحتى 3 ساعات مع Pro).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><strong>سهولة الرجوع لما كتبت:</strong> وسوم (مطابقة الكل أو أي منها)، وإشارات مرجعية، وتجميع حسب اليوم أو الأسبوع أو الشهر أو ربع السنة.</span>
+              </li>
+            </ul>
+            <div class="day-peek">
+              <div class="day-peek-head">
+                <div class="day-peek-title">يوم طويل. ممتن لأمسية هادئة.</div>
+                <div class="day-peek-date">الأربعاء، 16 ديسمبر، 9:30 م</div>
+              </div>
+              <input class="day-peek-toggle" type="checkbox" id="ar-day-peek" checked aria-label="عرض أو إخفاء تفاصيل اليوم">
+              <label class="day-peek-summary" for="ar-day-peek">
+                <span class="day-peek-line">
+                  <span class="day-peek-dots" aria-hidden="true"><i class="d-cal"></i><i class="d-task"></i></span>
+                  3 أحداث، 3 مهام مكتملة
+                </span>
+                <svg class="day-peek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </label>
+              <div class="day-peek-drawer">
+                <div class="day-peek-inner">
+                  <div class="day-peek-body">
+                    <div class="day-peek-col is-ev">
+                      <h4>التقويم</h4>
+                      <ul class="day-peek-items">
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>اجتماع الفريق <small>10:00 ص</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>غداء مع عمر <small>12:30 م</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>التخطيط لرحلة الفريق <small>3:00 م</small></span></li>
+                      </ul>
+                    </div>
+                    <div class="day-peek-col is-done">
+                      <h4>المكتملة</h4>
+                      <ul class="day-peek-items">
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>تمارين الإطالة</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>الرد على سارة</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>سقي النباتات</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="day-peek-hint">معاينة تفاعلية — اضغط على السطر أعلاه لطيّ تفاصيل اليوم أو فتحها.</p>
+          </div>
+          <div class="sister-visual">
+            <img class="phone-shot" src="images/ar-journal.png" alt="صفحة اليوميات على iPhone: تدوينات بوسوم، ومذكرة صوتية، وقائمة اختيار، وصور، وإشارة مرجعية." width="780" height="1616">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where They Meet -->
+  <section class="together-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">حيث تلتقي الأخوات</span>
+        <h2>تجربة واحدة متماسكة في كل أنحاء iPhone.</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <h3>بحث واحد في الصفحات الثلاث</h3>
+          <p>اسحب للأسفل من أعلى المهام أو التقويم أو اليوميات — أو اضغط <bdi>Command-F</bdi> على لوحة المفاتيح — للبحث في مهامك وأحداثك وتدويناتك دفعة واحدة.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          </span>
+          <h3>في متناول يدك دائمًا</h3>
+          <p>أدوات تفاعلية للشاشة الرئيسية (أكمل مهامك دون فتح التطبيق)، وأدوات لشاشة القفل، وعناصر تحكم لمركز التحكم وزر الإجراءات، ودعم Siri.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+          </span>
+          <h3>إحصائيات هادئة وواضحة</h3>
+          <p>تابع المهام المكتملة وسلسلة اليوميات عبر نطاقات زمنية مخصصة مجانًا — ومع Pro تحصل على معدل الإكمال والكلمات المكتوبة وتوزيع التقويمات.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a4 4 0 0 0 4-4"/></svg>
+          </span>
+          <h3>أربع أيقونات تلوّن التطبيق بالكامل</h3>
+          <p>الأيقونة الكلاسيكية مجانية. ومع Pro يمكنك التبديل إلى الغروب أو المحيط أو الجرافيت، فتتبدّل ألوان التبويبات والأزرار والأدوات لتنسجم معها.</p>
+          <div class="icon-row" aria-label="أربع لوحات ألوان لأيقونة التطبيق: كلاسيكي، الغروب، المحيط، الجرافيت">
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#FFB996" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#FFD166" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B5E0B0" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#FF983C" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B5B846" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#B5A368" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#B58629" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              كلاسيكي
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#FF8A65" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#FFC857" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#F7A1C4" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#FF6C22" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#F77E43" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#F7574E" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#F7441A" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              الغروب
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#8FD3F4" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#A0E7E5" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#B4F8C8" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#5ABFDB" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#71E1B4" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#65CDBF" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#40BAAC" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              المحيط
+            </span>
+            <span class="icon-swatch">
+              <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FFF7EC"/><path fill="#6E6E73" d="M 512 175.5 A 258 258 0 1 0 254.1 622.3 A 258 258 0 0 0 258 624.4 A 254 254 0 0 1 392.1 404.1 A 254 254 0 0 1 515.8 177.9 A 258 258 0 0 0 512 175.5 Z"/><path fill="#A1A1A6" d="M 512 175.5 A 258 258 0 1 1 769.9 622.3 A 258 258 0 0 1 766 624.4 A 254 254 0 0 0 631.9 404.1 A 254 254 0 0 0 508.2 177.9 A 258 258 0 0 1 512 175.5 Z"/><path fill="#C7C7CC" d="M 254.1 622.3 A 258 258 0 1 0 769.9 622.3 A 258 258 0 0 0 769.8 617.8 A 254 254 0 0 1 512 611.8 A 254 254 0 0 1 254.2 617.8 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#45454B" d="M 512 175.5 A 258 258 0 0 1 635.8 406.2 A 254 254 0 0 0 388.2 406.2 A 258 258 0 0 1 512 175.5 Z"/><path fill="#7E7E85" d="M 769.9 622.3 A 258 258 0 0 1 508.2 614.1 A 254 254 0 0 0 632 399.6 A 258 258 0 0 1 769.9 622.3 Z"/><path fill="#56565C" d="M 254.1 622.3 A 258 258 0 0 0 515.8 614.1 A 254 254 0 0 1 392 399.6 A 258 258 0 0 0 254.1 622.3 Z"/><path fill="#36363C" d="M 512 616.5 A 258 258 0 0 0 635.9 401.7 A 258 258 0 0 0 388.1 401.7 A 258 258 0 0 0 512 616.5 Z"/></svg>
+              الجرافيت
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faith Tools -->
+  <section class="faith-section" id="ar-faith">
+    <div class="wrap">
+      <div class="faith-shell">
+        <div class="section-head">
+          <span class="faith-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+            أدوات الإيمان · اختيارية ومجانية
+          </span>
+          <h2>حين يتبع يومك حركة الشمس.</h2>
+          <p>معظم المخططات لا تعرف إلا الساعات الثابتة. <bdi>&#x200E;3 Sisters</bdi> مصمَّم للجميع، ويضمّ مجموعة اختيارية باسم أدوات الإيمان تُجسّد إيقاع اليوم الإسلامي: مواقيت الصلاة، والتقويم الهجري الذي يبدأ يومه عند الغروب، وجدولة المهام وفق حركة الفصول. مُعطَّلة افتراضيًا إلى أن تُفعّلها، ومجانية دائمًا.</p>
+        </div>
+
+        <div class="faith-features">
+          <!-- Feature 1: Seasonal Shift -->
+          <div class="faith-feature">
+            <div class="faith-feature-copy">
+              <span class="faith-tag">تخطيط يرافق الشمس</span>
+              <h3>اضبطها مرة واحدة، ودَع الفصول تحرّكها.</h3>
+              <p>اربط أي مهمة أو حدث بوقتٍ قبل أو عند أو بعد أي صلاة من الصلوات الخمس أو الشروق — مثل ربع ساعة بعد العصر، أو نصف ساعة قبل الفجر. ومع طول النهار وقِصره على مدار العام، يتحرّك موعدك تلقائيًا مع الشمس.</p>
+              <p>لا حاجة لإعادة تعديل مواعيدك كل بضعة أسابيع، ولا للتنقل بين تطبيق مواقيت وتطبيق تقويم منفصل.</p>
+            </div>
+
+            <figure class="season-card">
+              <div class="season-banner">
+                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>الاتصال بأبي · 15د بعد العصر</span>
+                <span class="season-shift-badge">يتأخّر تلقائيًا ساعةً و45 دقيقة مع الصيف</span>
+              </div>
+              <div class="season-cols">
+                <div class="season-col">
+                  <div class="season-col-head">
+                    <h4>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></svg>
+                      الشتاء
+                    </h4>
+                    <span>نهار قصير</span>
+                  </div>
+                  <ol class="ts-rail">
+                    <li class="ts-row"><span>الظهر</span><span class="ts-time">12:05 م</span></li>
+                    <li class="ts-gap">2س 40د</li>
+                    <li class="ts-row is-anchor"><span>العصر</span><span class="ts-time">2:45 م</span></li>
+                    <li class="ts-task">
+                      <div class="ts-task-top"><b>الاتصال بأبي</b><strong>3:00 م</strong></div>
+                      <small>15د بعد العصر</small>
+                    </li>
+                    <li class="ts-row"><span>المغرب</span><span class="ts-time">5:00 م</span></li>
+                    <li class="ts-row"><span>العشاء</span><span class="ts-time">6:25 م</span></li>
+                  </ol>
+                </div>
+
+                <div class="season-col is-summer">
+                  <div class="season-col-head">
+                    <h4>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                      الصيف
+                    </h4>
+                    <span>نهار طويل</span>
+                  </div>
+                  <ol class="ts-rail">
+                    <li class="ts-row"><span>الظهر</span><span class="ts-time">1:05 م</span></li>
+                    <li class="ts-gap is-stretched">3س 25د</li>
+                    <li class="ts-row is-anchor"><span>العصر</span><span class="ts-time">4:30 م</span></li>
+                    <li class="ts-task">
+                      <div class="ts-task-top"><b>الاتصال بأبي</b><strong>4:45 م</strong></div>
+                      <small>15د بعد العصر</small>
+                    </li>
+                    <li class="ts-row"><span>المغرب</span><span class="ts-time">8:05 م</span></li>
+                    <li class="ts-row"><span>العشاء</span><span class="ts-time">9:35 م</span></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption class="season-caption">قاعدة تكرار واحدة تتبع وقت العصر تلقائيًا مع تقدّم الشمس وتأخّرها طوال السنة.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Feature 2: The Maghrib Glow -->
+          <div class="faith-feature is-glow">
+            <div class="faith-feature-copy">
+              <span class="faith-tag">وهج المغرب</span>
+              <h3>يوم هجري جديد، بلون الشفق.</h3>
+              <p>في التقويم الإسلامي يبدأ اليوم الجديد عند غروب الشمس (المغرب) لا عند منتصف الليل؛ وهو ما يخلق تحديًا مألوفًا في التقاويم الرقمية، إذ يتطابق تاريخ الليلة الهجري مع تاريخ نهار الغد حتى منتصف الليل.</p>
+              <p>في لحظة الغروب، يُقدّم <bdi>&#x200E;3 Sisters</bdi> التاريخ الهجري لليوم برفق داخل وهج الشفق — تدرّج هادئ من البنفسجي الليلي إلى الوردي الغروبي والعنبر الدافئ — يعلوه خط أفق مضيء وهلال ذهبي يلازمان تاريخ الليلة حتى منتصف الليل. وضوح عملي يتحول إلى لحظة جمالية يومية.</p>
+            </div>
+
+            <figure class="glow-card">
+              <!-- Daytime state -->
+              <div class="glow-stage">
+                <div class="glow-stage-bar">
+                  <span>نهارًا · قبل الغروب</span>
+                  <span>الخميس، 17 ديسمبر · 8 رجب</span>
+                </div>
+                <div class="cal-strip" aria-label="شريط التقويم قبل الغروب: الأربعاء 16 يوافق 7 رجب، الخميس 17 يوافق 8 رجب، الجمعة 18 يوافق 9 رجب">
+                  <div class="cal-cell">
+                    <span class="cal-wd">أربعاء</span>
+                    <span class="cal-num">16</span>
+                    <span class="cal-hijri">7</span>
+                  </div>
+                  <div class="cal-cell is-today">
+                    <span class="cal-wd">خميس</span>
+                    <span class="cal-num">17</span>
+                    <span class="cal-hijri">8</span>
+                  </div>
+                  <div class="cal-cell">
+                    <span class="cal-wd">جمعة</span>
+                    <span class="cal-num">18</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sunset-bridge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V3M4.93 10.93l1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M16 18a4 4 0 0 0-8 0"/></svg>
+                الغروب · ينتقل التاريخ الهجري عند المغرب
+              </div>
+
+              <!-- Evening Dusk Surface state -->
+              <div class="glow-stage is-maghrib">
+                <div class="dusk-header">
+                  <div class="dusk-header-dates">
+                    <span class="dusk-primary">الخميس، 17 ديسمبر</span>
+                    <span class="dusk-hijri-turned">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+                      9 رجب، 1448 هـ
+                    </span>
+                  </div>
+                  <span class="dusk-badge">المغرب ← منتصف الليل</span>
+                </div>
+                <div class="cal-strip" aria-label="شريط التقويم بعد الغروب: الخميس 17 يرتدي وهج الغسق والهلال مع التاريخ الهجري الجديد 9 رجب تمييزًا له عن نهار الجمعة">
+                  <div class="cal-cell">
+                    <span class="cal-wd">أربعاء</span>
+                    <span class="cal-num">16</span>
+                    <span class="cal-hijri">7</span>
+                  </div>
+                  <div class="cal-cell is-dusk-tile">
+                    <span class="corner-crescent" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+                    </span>
+                    <span class="cal-wd">خميس</span>
+                    <span class="cal-num">17</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                  <div class="cal-cell">
+                    <span class="cal-wd">جمعة</span>
+                    <span class="cal-num">18</span>
+                    <span class="cal-hijri">9</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="season-caption">يميز وهج الغسق والهلال تاريخ الليلة الهجري عن تاريخ نهار الغد بوضوح حتى منتصف الليل.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="faith-pillars">
+          <div class="pillar">
+            <h4>التقويم الهجري أساسيًا</h4>
+            <p>اعرض الهجري بجانب الميلادي، أو اجعله التقويم الأساسي لتتبعه الأشهر وأرقام الأسابيع والتكرار ومنتقي التاريخ — مع تعديل يومين لرؤية الهلال.</p>
+          </div>
+          <div class="pillar">
+            <h4>حساب محلي على جهازك</h4>
+            <p>12 طريقة حساب (مع اختيار تلقائي حسب المنطقة)، وطريقتا العصر (الجمهور والحنفي)، وقواعد خطوط العرض العليا، وتعديل حتى 30 دقيقة، واتجاه القبلة.</p>
+          </div>
+          <div class="pillar">
+            <h4>منبهات الصلاة مجانية</h4>
+            <p>اختر إشعارًا أو منبهًا كاملًا لأي صلاة من الصلوات الخمس، مجانًا دائمًا.</p>
+          </div>
+          <div class="pillar">
+            <h4>هادئة إلى أن تختارها</h4>
+            <p>تبقى أدوات الإيمان خلف مفتاح واحد في الإعداد أو الإعدادات، ليبقى التطبيق بسيطًا ومناسبًا لكل مستخدم.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Pricing -->
+  <section class="trust-section" id="ar-trust">
+    <div class="wrap">
+      <div class="trust-grid">
+        <article class="trust-card">
+          <span class="eyebrow">مصمَّم لحماية خصوصيتك</span>
+          <h2>بياناتك تبقى لك وحدك.</h2>
+          <p>تبقى مهامك وأحداثك وتدويناتك وصورك ومذكراتك الصوتية على جهازك وفي حسابك الخاص على iCloud. <strong>لا حساب تنشئه، ولا إعلانات، ولا تتبّع</strong>. ليست لدينا خوادم لبياناتك، ولا يمكننا قراءتها.</p>
+          <p>لتحسين التطبيق، يرسل <bdi>&#x200E;3 Sisters</bdi> إحصائيات استخدام مجهولة الهوية (مثل الصفحات المستخدَمة، ولا يرسل ما تكتبه أبدًا). ويمكنك إيقافها بمفتاح واحد تراه أثناء الإعداد قبل إرسال أي شيء.</p>
+          <p><a href="privacy/#ar">اقرأ سياسة الخصوصية الكاملة</a></p>
+        </article>
+
+        <article class="trust-card">
+          <span class="eyebrow">مجاني وواضح</span>
+          <h2>مجاني للاستخدام، مع خيار Pro واضح.</h2>
+          <p><strong>مجاني دائمًا وبلا إعلانات:</strong> المهام والتقويم واليوميات ومزامنة iCloud وأدوات الإيمان ومنبهات الصلاة والإحصائيات الأساسية (المهام المكتملة وسلسلة اليوميات) والأدوات.</p>
+          <p><strong>يضيف <bdi>&#x200E;3 Sisters Pro</bdi></strong> منبهات لمهامك وأحداثك (بما فيها تقويماتك الأخرى على الأجهزة المدعومة)، ومزيدًا من الإحصائيات (معدل الإكمال والكلمات المكتوبة وتوزيع التقويمات)، وثلاث أيقونات بديلة بألوانها الخاصة، ومذكرات صوتية حتى 3 ساعات.</p>
+          <div class="price-row" aria-label="أسعار 3 Sisters Pro في الولايات المتحدة">
+            <div class="price-chip"><b><bdi>$1.99</bdi></b><span>شهريًا</span></div>
+            <div class="price-chip"><b><bdi>$14.99</bdi></b><span>سنويًا</span></div>
+            <div class="price-chip"><b><bdi>$39.99</bdi></b><span>مرة واحدة</span></div>
+          </div>
+          <p>الأسعار المعروضة بالدولار في الولايات المتحدة، وتدعم المشاركة العائلية. وإن توقفت عن الاشتراك يومًا، يبقى كل ما أنشأته كما هو.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <span class="brand">
+          <svg viewBox="120 138 784 748" aria-hidden="true">
+            <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+            <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+            <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+            <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+            <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+          </svg>
+          <bdi>&#x200E;3 Sisters</bdi>
+        </span>
+        <nav aria-label="المزيد عن 3 Sisters">
+          <a href="support/#ar">الدعم</a>
+          <a href="privacy/#ar">سياسة الخصوصية</a>
+          <a href="mailto:hello@3sisters.app"><bdi>hello@3sisters.app</bdi></a>
+          <a href="#en" lang="en" hreflang="en">English</a>
+        </nav>
+      </div>
+      <p class="trademarks"><bdi lang="en" style="white-space: normal">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</bdi></p>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>

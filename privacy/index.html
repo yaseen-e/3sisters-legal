@@ -4,112 +4,561 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
 <title>3 Sisters Privacy Policy</title>
+<meta name="description" content="Privacy Policy for 3 Sisters on iPhone. No account, no ads, no tracking — your data stays on your device and in your own iCloud. In English and Arabic.">
+<link rel="canonical" href="https://3sisters.app/privacy/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --text: #1d1d1f;
-    --secondary: #6e6e73;
-    --background: #ffffff;
-    --link: #0066cc;
+    --bg: #faf6f0;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #ffffff;
+    --surface-glass: rgba(255, 252, 247, 0.80);
+    --text: #1c1b19;
+    --secondary: #5c5852;
+    --tertiary: #78726a;
+    --border: rgba(28, 27, 25, 0.08);
+    --border-strong: rgba(28, 27, 25, 0.14);
+    --accent: #4967c4;
+    --shadow-sm: 0 2px 10px rgba(28, 27, 25, 0.04), 0 1px 2px rgba(28, 27, 25, 0.03);
+    --radius-xl: 30px;
+    --radius-pill: 999px;
   }
+
   @media (prefers-color-scheme: dark) {
     :root {
-      --text: #f5f5f7;
-      --secondary: #a1a1a6;
-      --background: #000000;
-      --link: #2997ff;
+      --bg: #0e0d0c;
+      --surface: rgba(28, 26, 24, 0.86);
+      --surface-solid: #1b1917;
+      --surface-glass: rgba(24, 22, 20, 0.80);
+      --text: #f5f2ec;
+      --secondary: #aba59d;
+      --tertiary: #8d877f;
+      --border: rgba(255, 247, 236, 0.09);
+      --border-strong: rgba(255, 247, 236, 0.16);
+      --accent: #99b5fe;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
     }
   }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --border: rgba(28, 27, 25, 0.24);
+      --border-strong: rgba(28, 27, 25, 0.38);
+      --secondary: #3f3c38;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --border: rgba(255, 247, 236, 0.26);
+        --border-strong: rgba(255, 247, 236, 0.42);
+        --secondary: #cec9c1;
+      }
+    }
+  }
+
+  * { box-sizing: border-box; }
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
   body {
-    margin: 0 auto;
-    max-width: 40em;
-    padding: 24px 20px 48px;
-    font-family: -apple-system, system-ui, sans-serif;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
     font-size: 17px;
-    line-height: 1.5;
+    line-height: 1.62;
     color: var(--text);
-    background: var(--background);
+    background: var(--bg);
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
-  h1 {
-    font-size: 1.75em;
-    line-height: 1.2;
-    margin: 0.5em 0 0.25em;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -120px -80px auto;
+    height: 420px;
+    background:
+      radial-gradient(circle at 24% 28%, rgba(255, 185, 150, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 76% 24%, rgba(255, 209, 102, 0.20) 0%, transparent 48%),
+      radial-gradient(circle at 52% 62%, rgba(181, 224, 176, 0.18) 0%, transparent 50%);
+    filter: blur(44px);
+    pointer-events: none;
+    z-index: -1;
   }
-  h2 {
-    font-size: 1.25em;
-    line-height: 1.3;
-    margin: 1.75em 0 0.5em;
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background:
+        radial-gradient(circle at 24% 28%, rgba(255, 185, 150, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 76% 24%, rgba(255, 209, 102, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 52% 62%, rgba(181, 224, 176, 0.08) 0%, transparent 50%);
+    }
   }
-  p {
-    margin: 0 0 1em;
+
+  /* One language at a time: English by default, Arabic at #ar (and stays Arabic on #ar-* anchors). */
+  @supports selector(:has(a)) {
+    #ar { display: none; }
+    body:has(#ar:target, #ar :target) #ar { display: block; }
+    body:has(#ar:target, #ar :target) #en { display: none; }
   }
-  ul {
-    margin: 0 0 1em;
-    padding-inline-start: 1.25em;
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
-  li {
-    margin: 0 0 0.35em;
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
   }
-  h1 + p {
+  bdi { white-space: nowrap; }
+
+  /* Floating Liquid-Glass Top Bar */
+  .topbar-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 40;
+    padding-inline: clamp(14px, 3vw, 24px);
+    pointer-events: none;
+  }
+  .topbar {
+    pointer-events: auto;
+    margin: 0 auto;
+    max-width: 860px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px 7px 16px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+  [dir="rtl"] .topbar {
+    padding: 7px 16px 7px 10px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+    min-height: 44px;
+    flex: none;
+  }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 13px;
+    border-radius: var(--radius-pill);
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .topnav a:hover { color: var(--text); background: var(--border); }
+  .topnav a[aria-current="page"] {
+    color: var(--text);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 15px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    flex: none;
+  }
+  .lang-switch:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .page-wrap {
+    margin: 0 auto;
+    max-width: 860px;
+    padding: clamp(32px, 5vw, 52px) clamp(18px, 4vw, 28px) 64px;
+  }
+
+  h1, h2, p, ul { margin: 0; }
+  h1, h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  [dir="ltr"] h1 { letter-spacing: -0.02em; line-height: 1.12; }
+  [dir="ltr"] h2 { letter-spacing: -0.01em; line-height: 1.3; }
+  [dir="rtl"] h1 { line-height: 1.3; }
+  [dir="rtl"] h2 { line-height: 1.4; }
+
+  h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); }
+  h2 { font-size: 1.25rem; color: var(--text); }
+
+  .page-head {
+    margin-bottom: 24px;
+  }
+  .effective {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .page-head .lead {
+    margin-top: 12px;
+    font-size: 1.0625rem;
     color: var(--secondary);
   }
-  a {
-    color: var(--link);
+
+  .policy-sheet {
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .policy-section {
+    padding: clamp(20px, 3vw, 28px) clamp(22px, 3.6vw, 34px);
+  }
+  .policy-section + .policy-section {
+    border-top: 1px solid var(--border);
+  }
+  .policy-section h2 {
+    margin-bottom: 10px;
+  }
+  .policy-section p {
+    color: var(--secondary);
+    font-size: 0.98rem;
+  }
+  .policy-section p + p,
+  .policy-section ul + p,
+  .policy-section p + ul {
+    margin-top: 12px;
+  }
+  .policy-section ul {
+    padding-inline-start: 1.25em;
+    color: var(--secondary);
+    font-size: 0.97rem;
+  }
+  .policy-section li + li {
+    margin-top: 6px;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-size: 0.92rem;
+    color: var(--secondary);
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .topnav a, .lang-switch { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .topnav { display: none; }
+    .topbar { padding: 6px 8px 6px 12px; }
+    [dir="rtl"] .topbar { padding: 6px 12px 6px 8px; }
   }
 </style>
 </head>
 <body>
-<h1>3 Sisters Privacy Policy</h1>
-<p>Effective December 18, 2026</p>
-<p>3 Sisters is an app by Yaseen Elaraby. This policy explains what happens to your information when you use it. If you have a question, write to <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>.</p>
 
-<h2>What you create stays yours</h2>
-<p>Your tasks, events, entries, photos, voice memos, tags, and settings are stored on your device, protected by iOS Data Protection. While iCloud sync is on, they are also kept in your own private iCloud database, so your devices stay up to date. We run no servers for your data and cannot read it.</p>
+<!-- ====================================================================== -->
+<!-- ENGLISH                                                                -->
+<!-- ====================================================================== -->
+<main id="en" lang="en" dir="ltr">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="Site navigation">
+        <a href="../">Home</a>
+        <a href="../support/">Support</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+      <a class="lang-switch" href="#ar" lang="ar" hreflang="ar">العربية</a>
+    </header>
+  </div>
 
-<h2>Calendars and Reminders</h2>
-<p>3 Sisters reads and changes your other calendars and your Apple Reminders only after you turn their sync on, and only on your device. A task that comes from Apple Reminders becomes a task in 3 Sisters, so while iCloud sync is on, it is also kept in your own private iCloud database.</p>
+  <div class="page-wrap">
+    <div class="page-head">
+      <span class="effective">Effective December 18, 2026</span>
+      <h1>3 Sisters Privacy Policy</h1>
+      <p class="lead">3 Sisters is an app by Yaseen Elaraby. This policy explains what happens to your information when you use it. If you have a question, write to <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>.</p>
+    </div>
 
-<h2>Location</h2>
-<p>If you use Faith Tools, 3 Sisters uses your location on your device to calculate prayer times and the Qibla direction. Its last coordinates travel only through your own iCloud, so your other devices can calculate prayer times too. Each time it stores a new reading, it sends those coordinates to Apple Maps to learn the name of your city and its region — and again each time you return to the app while that name is still missing.</p>
-<p>When you search for a place, the text you type is sent to Apple Maps to find it, and a place you type as coordinates is sent to Apple Maps once to learn its region and time zone. An event's Map button sends the event's location to Apple Maps.</p>
+    <div class="policy-sheet">
+      <section class="policy-section">
+        <h2>What you create stays yours</h2>
+        <p>Your tasks, events, entries, photos, voice memos, tags, and settings are stored on your device, protected by iOS Data Protection. While iCloud sync is on, they are also kept in your own private iCloud database, so your devices stay up to date. We run no servers for your data and cannot read it.</p>
+      </section>
 
-<h2>Microphone, camera, and photos</h2>
-<p>3 Sisters uses the microphone, the camera, and your photo library only to add the voice memos and photos you choose to your entries — and, while Save to Photos is on, to add the photos you take with the camera in an entry to your photo library, which 3 Sisters can't read. Photos you add from your photo library keep the details saved in them, such as where and when they were taken. Photos you take in 3 Sisters are kept without where they were taken.</p>
-<p>If you pick an Apple Journaling Suggestion, iOS hands 3 Sisters only the photos, place, song, or workout of that suggestion, which become part of your entry — and stay on your device and in your own iCloud like everything you create.</p>
+      <section class="policy-section">
+        <h2>Calendars and Reminders</h2>
+        <p>3 Sisters reads and changes your other calendars and your Apple Reminders only after you turn their sync on, and only on your device. A task that comes from Apple Reminders becomes a task in 3 Sisters, so while iCloud sync is on, it is also kept in your own private iCloud database.</p>
+      </section>
 
-<h2>Anonymous usage data</h2>
-<p>To improve the app, 3 Sisters sends anonymous usage signals to TelemetryDeck. They tell us:</p>
-<ul>
-<li>when the app is opened, the first time it is opened on a device, and when it is opened again after five minutes or more away;</li>
-<li>which pages are used, at most once a day for each page on a device;</li>
-<li>the first time on a device that you turn on other calendars or Reminders sync, save an alarm, save a voice memo, or add a task with quick-add;</li>
-<li>each time the screen that offers 3 Sisters Pro opens, and what opened it: a feature, Settings, the onboarding, or the one-time card on the Tasks page that introduces 3 Sisters Pro;</li>
-<li>which of that card's buttons you chose;</li>
-<li>each time you change a setting in Settings → General, Tasks, Calendars, or Journal, which setting it was, but never what you set it to;</li>
-<li>errors: which screen could not load (Tasks, Calendar, Journal, Stats, Search, or another), or that another calendar or Reminders refused a change.</li>
-</ul>
-<p>TelemetryDeck adds technical details to each signal: the app's version and build and whether it came from the App Store or TestFlight, the system and its version, the device model and its processor type, screen size and orientation, language, region and time zone, appearance and accessibility settings, when the signal was sent, how many sessions there have been and how long they lasted, on how many days the app has been used in all and in the last month and when it was first used, a random identifier for each session, and a device identifier that is scrambled (hashed) before it leaves your device and scrambled again by TelemetryDeck.</p>
-<p>These signals never include your tasks, events, entries, tags, or places. Sharing is on unless you turn it off in Settings → Help &amp; About.</p>
-<p>TelemetryDeck turns these signals into the statistics we see. It also uses totals across all its customers' apps, such as how common a device model or system version is, for its own analyses, and may share those totals with partners. It does not use the signals for advertising, tracking, or profiling, does not sell personal data, and never stores IP addresses, so your data is protected there as this policy describes. It hosts them in Europe and has no fixed date for deleting old signals. We cannot tell which signals came from you, so we cannot delete them one by one; turning the switch off stops new signals.</p>
+      <section class="policy-section">
+        <h2>Location</h2>
+        <p>If you use Faith Tools, 3 Sisters uses your location on your device to calculate prayer times and the Qibla direction. Its last coordinates travel only through your own iCloud, so your other devices can calculate prayer times too. Each time it stores a new reading, it sends those coordinates to Apple Maps to learn the name of your city and its region — and again each time you return to the app while that name is still missing.</p>
+        <p>When you search for a place, the text you type is sent to Apple Maps to find it, and a place you type as coordinates is sent to Apple Maps once to learn its region and time zone. An event's Map button sends the event's location to Apple Maps.</p>
+      </section>
 
-<h2>3 Sisters Pro</h2>
-<p>3 Sisters Pro is bought through Apple's in-app purchase. Apple handles the payment and shares no name, email, or card details with us; we receive only Apple's sales totals. Whether your device has 3 Sisters Pro is read from the App Store on that device and kept there, never sent.</p>
+      <section class="policy-section">
+        <h2>Microphone, camera, and photos</h2>
+        <p>3 Sisters uses the microphone, the camera, and your photo library only to add the voice memos and photos you choose to your entries — and, while Save to Photos is on, to add the photos you take with the camera in an entry to your photo library, which 3 Sisters can't read. Photos you add from your photo library keep the details saved in them, such as where and when they were taken. Photos you take in 3 Sisters are kept without where they were taken.</p>
+        <p>If you pick an Apple Journaling Suggestion, iOS hands 3 Sisters only the photos, place, song, or workout of that suggestion, which become part of your entry — and stay on your device and in your own iCloud like everything you create.</p>
+      </section>
 
-<h2>Emails you send us</h2>
-<p>When you choose Make a Suggestion or Report an Issue, or Contact Us when 3 Sisters can't open your data, 3 Sisters prepares an email. It is sent only if you send it, and it holds only what it shows: your words, the app version and build, the system version, the device model, the app's language, whether iCloud, Reminders, and Calendars sync are on, and, after an error, its code.</p>
+      <section class="policy-section">
+        <h2>Anonymous usage data</h2>
+        <p>To improve the app, 3 Sisters sends anonymous usage signals to TelemetryDeck. They tell us:</p>
+        <ul>
+          <li>when the app is opened, the first time it is opened on a device, and when it is opened again after five minutes or more away;</li>
+          <li>which pages are used, at most once a day for each page on a device;</li>
+          <li>the first time on a device that you turn on other calendars or Reminders sync, save an alarm, save a voice memo, or add a task with quick-add;</li>
+          <li>each time the screen that offers 3 Sisters Pro opens, and what opened it: a feature, Settings, the onboarding, or the one-time card on the Tasks page that introduces 3 Sisters Pro;</li>
+          <li>which of that card's buttons you chose;</li>
+          <li>each time you change a setting in Settings → General, Tasks, Calendars, or Journal, which setting it was, but never what you set it to;</li>
+          <li>errors: which screen could not load (Tasks, Calendar, Journal, Stats, Search, or another), or that another calendar or Reminders refused a change.</li>
+        </ul>
+        <p>TelemetryDeck adds technical details to each signal: the app's version and build and whether it came from the App Store or TestFlight, the system and its version, the device model and its processor type, screen size and orientation, language, region and time zone, appearance and accessibility settings, when the signal was sent, how many sessions there have been and how long they lasted, on how many days the app has been used in all and in the last month and when it was first used, a random identifier for each session, and a device identifier that is scrambled (hashed) before it leaves your device and scrambled again by TelemetryDeck.</p>
+        <p>These signals never include your tasks, events, entries, tags, or places. Sharing is on unless you turn it off in Settings → Help &amp; About.</p>
+        <p>TelemetryDeck turns these signals into the statistics we see. It also uses totals across all its customers' apps, such as how common a device model or system version is, for its own analyses, and may share those totals with partners. It does not use the signals for advertising, tracking, or profiling, does not sell personal data, and never stores IP addresses, so your data is protected there as this policy describes. It hosts them in Europe and has no fixed date for deleting old signals. We cannot tell which signals came from you, so we cannot delete them one by one; turning the switch off stops new signals.</p>
+      </section>
 
-<h2>No ads, no tracking</h2>
-<p>3 Sisters shows no ads, now or later, does not track you across other apps and websites, and never sells your data.</p>
+      <section class="policy-section">
+        <h2>3 Sisters Pro</h2>
+        <p>3 Sisters Pro is bought through Apple's in-app purchase. Apple handles the payment and shares no name, email, or card details with us; we receive only Apple's sales totals. Whether your device has 3 Sisters Pro is read from the App Store on that device and kept there, never sent.</p>
+      </section>
 
-<h2>Deleting your data</h2>
-<p>You can delete anything you made right in the app. For a few seconds after you delete something, Undo brings it back; after that it is deleted for good — on the device you deleted it on and, while iCloud sync is on, in iCloud and on your other devices too. To remove the data 3 Sisters keeps in iCloud, use the iCloud storage settings in the Settings app. Deleting the app removes its data from that device.</p>
+      <section class="policy-section">
+        <h2>Emails you send us</h2>
+        <p>When you choose Make a Suggestion or Report an Issue, or Contact Us when 3 Sisters can't open your data, 3 Sisters prepares an email. It is sent only if you send it, and it holds only what it shows: your words, the app version and build, the system version, the device model, the app's language, whether iCloud, Reminders, and Calendars sync are on, and, after an error, its code.</p>
+      </section>
 
-<h2>Changes to this policy</h2>
-<p>When this policy changes, the new version is posted on this page with its new effective date.</p>
+      <section class="policy-section">
+        <h2>No ads, no tracking</h2>
+        <p>3 Sisters shows no ads, now or later, does not track you across other apps and websites, and never sells your data.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>Deleting your data</h2>
+        <p>You can delete anything you made right in the app. For a few seconds after you delete something, Undo brings it back; after that it is deleted for good — on the device you deleted it on and, while iCloud sync is on, in iCloud and on your other devices too. To remove the data 3 Sisters keeps in iCloud, use the iCloud storage settings in the Settings app. Deleting the app removes its data from that device.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>Changes to this policy</h2>
+        <p>When this policy changes, the new version is posted on this page with its new effective date.</p>
+      </section>
+    </div>
+
+    <footer>
+      <a class="brand" href="../">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>3 Sisters</bdi>
+      </a>
+      <nav aria-label="Footer navigation">
+        <a href="../">Back to 3 Sisters</a>
+        <a href="../support/">Support</a>
+        <a href="mailto:hello@3sisters.app">hello@3sisters.app</a>
+        <a href="#ar" lang="ar" hreflang="ar">العربية</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- ARABIC (RTL)                                                           -->
+<!-- ====================================================================== -->
+<main id="ar" lang="ar" dir="rtl">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="../#ar">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>&#x200E;3 Sisters</bdi>
+      </a>
+      <nav class="topnav" aria-label="التنقل في الموقع">
+        <a href="../#ar">الرئيسية</a>
+        <a href="../support/#ar">الدعم</a>
+        <a href="#ar" aria-current="page">الخصوصية</a>
+      </nav>
+      <a class="lang-switch" href="#en" lang="en" hreflang="en">English</a>
+    </header>
+  </div>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <span class="effective">سارية اعتبارًا من 18 ديسمبر 2026</span>
+      <h1>سياسة خصوصية <bdi>&#x200E;3 Sisters</bdi></h1>
+      <p class="lead"><bdi>&#x200E;3 Sisters</bdi> تطبيق من تطوير ياسين العربي (Yaseen Elaraby). توضّح هذه السياسة ما يحدث لمعلوماتك عند استخدامه. إن كان لديك أي سؤال، راسلنا على <a href="mailto:hello@3sisters.app"><bdi>hello@3sisters.app</bdi></a>.</p>
+    </div>
+
+    <div class="policy-sheet">
+      <section class="policy-section">
+        <h2>ما تنشئه يبقى لك وحدك</h2>
+        <p>تُخزَّن مهامك وأحداثك وتدويناتك وصورك ومذكراتك الصوتية ووسومك وإعداداتك على جهازك، محميةً بنظام حماية البيانات في iOS. وما دامت المزامنة مع iCloud مُفعَّلة، تُحفظ أيضًا في قاعدة بيانات iCloud الخاصة بك وحدك لتبقى أجهزتك محدَّثة. ليست لدينا خوادم لبياناتك، ولا يمكننا قراءتها.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>التقويمات والتذكيرات</h2>
+        <p>لا يقرأ <bdi>&#x200E;3 Sisters</bdi> تقويماتك الأخرى أو تذكيرات Apple ولا يعدّلها إلا بعد تفعيل مزامنتها، وعلى جهازك فقط. وتصبح المهمة القادمة من تذكيرات Apple مهمةً داخل <bdi>&#x200E;3 Sisters</bdi>، ولذلك تُحفظ أيضًا في قاعدة بيانات iCloud الخاصة بك ما دامت المزامنة مع iCloud مُفعَّلة.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>الموقع الجغرافي</h2>
+        <p>إذا استخدمت أدوات الإيمان، يستخدم <bdi>&#x200E;3 Sisters</bdi> موقعك على جهازك لحساب مواقيت الصلاة واتجاه القبلة. ولا تنتقل آخر إحداثياتك إلا عبر حسابك الخاص على iCloud لتتمكن أجهزتك الأخرى من حساب المواقيت أيضًا. وفي كل مرة يحفظ فيها التطبيق قراءة جديدة، يرسل تلك الإحداثيات إلى خرائط Apple لمعرفة اسم مدينتك ومنطقتها — ويكرر ذلك عند عودتك للتطبيق ما دام الاسم غير متوفر بعد.</p>
+        <p>وعند البحث عن مكان، يُرسَل النص الذي تكتبه إلى خرائط Apple للعثور عليه، ويُرسَل المكان المكتوب كإحداثيات إلى خرائط Apple مرة واحدة لمعرفة منطقته ومنطقته الزمنية. كما يرسل زر الخريطة في أي حدث موقع ذلك الحدث إلى خرائط Apple.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>الميكروفون والكاميرا والصور</h2>
+        <p>لا يستخدم <bdi>&#x200E;3 Sisters</bdi> الميكروفون أو الكاميرا أو مكتبة الصور إلا لإضافة المذكرات الصوتية والصور التي تختارها إلى تدويناتك — وعند تفعيل «حفظ في الصور»، لإضافة الصور التي تلتقطها بالكاميرا داخل التدوينة إلى مكتبة الصور لديك، والتي لا يستطيع <bdi>&#x200E;3 Sisters</bdi> قراءتها. وتحتفظ الصور التي تضيفها من مكتبة الصور بالتفاصيل المحفوظة فيها كمكان وزمان التقاطها، بينما تُحفظ الصور التي تلتقطها داخل <bdi>&#x200E;3 Sisters</bdi> دون بيانات موقع التقاطها.</p>
+        <p>وإذا اخترت أحد اقتراحات تدوين اليوميات من Apple، فلا يسلّم نظام iOS لتطبيق <bdi>&#x200E;3 Sisters</bdi> سوى الصور أو المكان أو الأغنية أو التمرين الخاص بذلك الاقتراح، فتصبح جزءًا من تدوينتك — وتبقى على جهازك وفي حسابك على iCloud مثل سائر ما تنشئه.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>بيانات الاستخدام مجهولة الهوية</h2>
+        <p>لتحسين التطبيق، يرسل <bdi>&#x200E;3 Sisters</bdi> إشارات استخدام مجهولة الهوية إلى TelemetryDeck، وتخبرنا بما يلي:</p>
+        <ul>
+          <li>متى يُفتح التطبيق، وأول مرة يُفتح فيها على جهاز، ومتى يُعاد فتحه بعد غياب خمس دقائق أو أكثر؛</li>
+          <li>أي الصفحات تُستخدم، بحد أقصى مرة واحدة يوميًا لكل صفحة على الجهاز؛</li>
+          <li>أول مرة تفعّل فيها على جهاز مزامنة التقويمات الأخرى أو التذكيرات، أو تحفظ منبهًا، أو تحفظ مذكرة صوتية، أو تضيف مهمة بالإضافة السريعة؛</li>
+          <li>كل مرة تُفتح فيها شاشة عرض <bdi>&#x200E;3 Sisters Pro</bdi>، وما الذي فتحها: ميزة، أو الإعدادات، أو شاشات الترحيب، أو البطاقة التعريفية التي تظهر مرة واحدة في صفحة المهام؛</li>
+          <li>أي زر اخترته من تلك البطاقة؛</li>
+          <li>كل مرة تغيّر فيها إعدادًا ضمن الإعدادات ← عام، أو المهام، أو التقويمات، أو اليوميات — أي إعداد تغيّر فقط، دون معرفة القيمة التي اخترتها أبدًا؛</li>
+          <li>الأخطاء: أي شاشة تعذّر تحميلها (المهام، أو التقويم، أو اليوميات، أو الإحصائيات، أو البحث، أو غيرها)، أو رفض تقويم آخر أو التذكيرات لتعديل ما.</li>
+        </ul>
+        <p>وتضيف TelemetryDeck تفاصيل تقنية لكل إشارة: إصدار التطبيق ورقم البناء وهل جاء من App Store أم TestFlight، ونظام التشغيل وإصداره، وطراز الجهاز ونوع معالجه، وحجم الشاشة واتجاهها، واللغة والمنطقة والمنطقة الزمنية، وإعدادات المظهر وتسهيلات الاستخدام، ووقت إرسال الإشارة، وعدد الجلسات ومدتها، وعدد الأيام التي استُخدم فيها التطبيق إجمالًا وفي الشهر الأخير وتاريخ أول استخدام، ومعرّف عشوائي لكل جلسة، ومعرّف جهاز يُعمَّى (يُشفَّر تجزئياً) قبل مغادرة جهازك ويُعمَّى مرة أخرى لدى TelemetryDeck.</p>
+        <p>ولا تتضمن هذه الإشارات أبدًا مهامك أو أحداثك أو تدويناتك أو وسومك أو أماكنك. وتكون المشاركة مُفعَّلة افتراضيًا ما لم توقفها من الإعدادات ← المساعدة وحول التطبيق.</p>
+        <p>تحوّل TelemetryDeck هذه الإشارات إلى الإحصائيات التي نراها، كما تستخدم المجاميع العامة عبر جميع تطبيقات عملائها — مثل مدى شيوع طراز جهاز أو إصدار نظام — لتحليلاتها الخاصة وقد تشارك تلك المجاميع مع شركائها. ولا تستخدم الإشارات للإعلان أو التتبع أو التنميط، ولا تبيع البيانات الشخصية، ولا تخزّن عناوين IP أبدًا؛ وبذلك تبقى بياناتك محمية لديها كما تصف هذه السياسة. وتستضيف الإشارات في أوروبا دون تاريخ ثابت لحذف الإشارات القديمة. ونظرًا لأننا لا نستطيع تمييز الإشارات الصادرة من جهازك، لا يمكننا حذفها فرديًا، لكن إيقاف المفتاح يوقف إرسال أي إشارات جديدة.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2><bdi>&#x200E;3 Sisters Pro</bdi></h2>
+        <p>يُشترى <bdi>&#x200E;3 Sisters Pro</bdi> عبر نظام الشراء داخل التطبيق من Apple. تتولى Apple عملية الدفع ولا تشارك معنا أي اسم أو بريد إلكتروني أو بيانات بطاقة؛ ولا نتلقى سوى إجماليات المبيعات من Apple. ويُقرأ وجود اشتراك <bdi>&#x200E;3 Sisters Pro</bdi> من App Store على جهازك مباشرةً ويبقى عليه دون إرساله.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>رسائل البريد التي ترسلها لنا</h2>
+        <p>عندما تختار تقديم اقتراح أو الإبلاغ عن مشكلة، أو الاتصال بنا في حال تعذّر فتح بياناتك، يجهّز <bdi>&#x200E;3 Sisters</bdi> رسالة بريد إلكتروني لا تُرسل إلا إذا أرسلتها بنفسك، ولا تحتوي إلا على ما يظهر أمامك: كلماتك، وإصدار التطبيق ورقم البناء، وإصدار النظام، وطراز الجهاز، ولغة التطبيق، وحالة تفعيل مزامنة iCloud والتذكيرات والتقويمات، ورمز الخطأ إن وقع خطأ.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>بلا إعلانات، بلا تتبّع</h2>
+        <p>لا يعرض <bdi>&#x200E;3 Sisters</bdi> أي إعلانات، لا الآن ولا لاحقًا، ولا يتتبّعك عبر التطبيقات والمواقع الأخرى، ولا يبيع بياناتك أبدًا.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>حذف بياناتك</h2>
+        <p>يمكنك حذف أي شيء أنشأته من داخل التطبيق مباشرةً. ولمدة بضع ثوانٍ بعد الحذف، يعيده زر «تراجع»؛ وبعد ذلك يُحذف نهائيًا — من الجهاز الذي حذفته منه، ومن iCloud وأجهزتك الأخرى أيضًا ما دامت المزامنة مع iCloud مُفعَّلة. ولإزالة البيانات التي يحتفظ بها <bdi>&#x200E;3 Sisters</bdi> في iCloud، استخدم إعدادات مساحة تخزين iCloud في تطبيق الإعدادات. كما يؤدي حذف التطبيق إلى إزالة بياناته من ذلك الجهاز.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>تغييرات هذه السياسة</h2>
+        <p>عند تعديل هذه السياسة، تُنشر النسخة الجديدة على هذه الصفحة مع تاريخ سريانها الجديد.</p>
+      </section>
+    </div>
+
+    <footer>
+      <a class="brand" href="../#ar">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <bdi>&#x200E;3 Sisters</bdi>
+      </a>
+      <nav aria-label="روابط التذييل">
+        <a href="../#ar">العودة إلى <bdi>&#x200E;3 Sisters</bdi></a>
+        <a href="../support/#ar">الدعم</a>
+        <a href="mailto:hello@3sisters.app"><bdi>hello@3sisters.app</bdi></a>
+        <a href="#en" lang="en" hreflang="en">English</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
 </body>
 </html>
