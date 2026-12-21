@@ -6,13 +6,14 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
 <title>3 Sisters — Tasks, Calendar &amp; Journal for iPhone</title>
-<meta name="description" content="Tasks, Calendar, and Journal — three sisters in one calm daily planner for iPhone, with optional Faith Tools that follow the sun. Free to use, with no ads and no account. In English and Arabic.">
+<meta name="apple-itunes-app" content="app-id=6841716799">
+<meta name="description" content="Tasks, Calendar, and Journal — three sisters in one calm daily planner for iPhone, with optional Faith Tools anchored to prayer times. Free to use, with no ads and no account. In English and Arabic.">
 <link rel="canonical" href="https://3sisters.app/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://3sisters.app/">
 <meta property="og:title" content="3 Sisters — Tasks, Calendar &amp; Journal for iPhone">
-<meta property="og:description" content="Tasks, Calendar, and Journal in one calm daily planner for iPhone, with optional Faith Tools that follow the sun. Free to use, with no ads and no account.">
+<meta property="og:description" content="Tasks, Calendar, and Journal in one calm daily planner for iPhone, with optional Faith Tools anchored to prayer times. Free to use, with no ads and no account.">
 <meta property="og:image" content="https://3sisters.app/images/share.png">
 <style>
   :root {
@@ -326,18 +327,24 @@
     line-height: 1.62;
   }
 
-  /* App Store CTA */
+  /* App Store & Play Store CTAs */
   .store-box {
     margin-top: 30px;
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .store-pills {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 20px;
+    gap: 10px 12px;
   }
   .store-pill {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     padding: 13px 22px;
     border-radius: var(--radius-pill);
     background: var(--text);
@@ -346,8 +353,21 @@
     font-size: 1rem;
     box-shadow: var(--shadow-md);
     text-decoration: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
+  .store-pill:hover { transform: translateY(-1px); opacity: 0.94; }
+  .store-pill.is-coming-soon {
+    background: var(--surface);
+    color: var(--secondary);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    font-weight: 580;
+    font-size: 0.96rem;
+    cursor: default;
+  }
+  .store-pill.is-coming-soon:hover { transform: none; opacity: 1; }
   .store-pill svg { width: 19px; height: 19px; flex: none; }
+  .store-pill.is-coming-soon svg { width: 17px; height: 17px; opacity: 0.78; }
   .store-meta {
     font-size: 0.9375rem;
     color: var(--secondary);
@@ -973,9 +993,15 @@
   }
 
   .ts-rail {
+    /* Every dot centers on this axis: the rail line's own center, measured from the rail's inline start. */
+    --ts-axis: 12px;
+    --ts-task-inset: 22px;
+    --ts-task-border: 1.5px;
     position: relative;
     list-style: none;
+    margin: 0;
     padding: 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -984,7 +1010,7 @@
     content: "";
     position: absolute;
     inset-block: 10px;
-    inset-inline-start: 11px;
+    inset-inline-start: calc(var(--ts-axis) - 1px);
     width: 2px;
     background: var(--border-strong);
     border-radius: 2px;
@@ -1004,7 +1030,9 @@
   .ts-row::before {
     content: "";
     position: absolute;
-    inset-inline-start: 7px;
+    inset-inline-start: calc(var(--ts-axis) - 5px);
+    top: 50%;
+    transform: translateY(-50%);
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -1051,11 +1079,12 @@
   .ts-task {
     position: relative;
     margin-block: 2px;
-    margin-inline-start: 22px;
+    margin-inline-start: var(--ts-task-inset);
+    min-width: 0;
     padding: 10px 12px;
     border-radius: 13px;
     background: var(--peach-wash);
-    border: 1.5px dashed var(--peach-ink);
+    border: var(--ts-task-border) dashed var(--peach-ink);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -1064,7 +1093,8 @@
   .ts-task::before {
     content: "";
     position: absolute;
-    inset-inline-start: -16px;
+    /* Measured from the task's padding edge back to the rail axis, less the dot's 6px radius. */
+    inset-inline-start: calc(var(--ts-axis) - var(--ts-task-inset) - var(--ts-task-border) - 6px);
     top: 50%;
     transform: translateY(-50%);
     width: 12px;
@@ -1076,15 +1106,20 @@
   }
   .ts-task-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px;
+    gap: 2px 8px;
+    min-width: 0;
   }
   .ts-task b {
+    min-width: 0;
     font-size: 0.875rem;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
   .ts-task strong {
+    flex: none;
     font-size: 0.84rem;
     color: var(--peach-ink);
     white-space: nowrap;
@@ -1512,11 +1547,17 @@
         <h1>Tasks, calendar, and journal — finally at home together.</h1>
         <p class="hero-lead">Most days get split across three separate apps. <bdi>3 Sisters</bdi> brings them under one calm roof: one page for what you need to do, one for your time, and one for your thoughts — designed to flow into one another.</p>
         <div class="store-box">
-          <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-            Download on the App Store
-          </a>
-          <p class="store-meta"><strong>Free to use</strong>, with no ads and no account.<br>Made for iPhone with iOS 26 or later.</p>
+          <div class="store-pills">
+            <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+              Download on the App Store
+            </a>
+            <span class="store-pill is-coming-soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.55 1.55 0 0 1-.61-1.236V3.05c0-.496.235-.94.61-1.236zm1.584-.664L16.36 7.593l-1.91 1.91L5.194 1.15zM17.34 8.16l3.27 1.887c.94.542.94 1.864 0 2.406l-3.27 1.887-2.158-2.158L17.34 8.16zM5.194 22.85l9.256-8.353 1.91 1.91-11.166 6.443z"/></svg>
+              Coming soon to Google Play
+            </span>
+          </div>
+          <p class="store-meta"><strong>Free to use</strong>, with no ads and no account. Made for iPhone with iOS 26 or later.</p>
         </div>
       </div>
 
@@ -1591,7 +1632,7 @@
             </div>
           </div>
           <div class="sister-visual">
-            <img class="phone-shot" src="images/en-tasks.png" alt="The Tasks page on iPhone showing Inbox, Work, Home, and Errands lists with priorities, due dates, repeats, and scheduled badges." width="780" height="1616">
+            <img class="phone-shot" src="images/en-tasks.png" alt="The Tasks page on iPhone showing Inbox, Study, Work, and Personal lists with priorities, due dates, repeats, and a task scheduled onto Calendar." width="780" height="1616">
           </div>
         </article>
 
@@ -1608,7 +1649,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Your calendars, editable right here:</strong> bring in iCloud, Google, Outlook, and other iPhone calendar accounts.</span>
+                <span><strong>Your calendars, editable right here:</strong> bring in iCloud, Google, Outlook, and other iPhone calendar accounts — search Maps, open in Apple Maps or Google Maps, or tap Join on video calls.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
@@ -1630,11 +1671,11 @@
             <ul class="sister-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Connected to your day:</strong> tap the live day line inside any entry to see that day’s Calendar events and completed Tasks — while writing or revisiting months later.</span>
+                <span><strong>Connected to your day:</strong> tap the live <strong>Day Line</strong> inside any entry to see that day’s Calendar events and completed Tasks — while writing or revisiting months later.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>Text, photos, and voice:</strong> headings, quotes, lists, checklists, photos, and voice memos up to 15 minutes free (3 hours with Pro).</span>
+                <span><strong>Text, photos, links, and voice:</strong> clean headings, quotes, checklists, pasted links that title themselves, photos, and voice memos you can scrub along the waveform.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
@@ -1643,14 +1684,14 @@
             </ul>
             <div class="day-peek">
               <div class="day-peek-head">
-                <div class="day-peek-title">Long day. Grateful for a quiet evening.</div>
-                <div class="day-peek-date">Wed, Dec 16 · 9:30 PM</div>
+                <div class="day-peek-title">Left gaps, got more done</div>
+                <div class="day-peek-date">Wed, Dec 23 · 8:30 PM</div>
               </div>
-              <input class="day-peek-toggle" type="checkbox" id="en-day-peek" checked aria-label="Toggle day context preview">
+              <input class="day-peek-toggle" type="checkbox" id="en-day-peek" checked aria-label="Toggle Day Line preview">
               <label class="day-peek-summary" for="en-day-peek">
                 <span class="day-peek-line">
                   <span class="day-peek-dots" aria-hidden="true"><i class="d-cal"></i><i class="d-task"></i></span>
-                  3 Events · 3 Tasks Completed
+                  4 Events · 3 Tasks Completed
                 </span>
                 <svg class="day-peek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </label>
@@ -1660,24 +1701,25 @@
                     <div class="day-peek-col is-ev">
                       <h4>Calendar</h4>
                       <ul class="day-peek-items">
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Team sync <small>10:00 AM</small></span></li>
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Lunch with Omar <small>12:30 PM</small></span></li>
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Plan team offsite <small>3:00 PM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Product Design Seminar <small>9:30 AM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Coffee with Sam <small>12:30 PM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Finish research presentation <small>3:00 PM</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>Gym workout <small>6:00 PM</small></span></li>
                       </ul>
                     </div>
                     <div class="day-peek-col is-done">
                       <h4>Completed</h4>
                       <ul class="day-peek-items">
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Stretch</span></li>
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Reply to Sara</span></li>
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Water plants</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Morning run</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Review lecture notes</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>Reply to internship coordinator</span></li>
                       </ul>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <p class="day-peek-hint">Interactive preview — click the line above to fold or unfold your day’s context.</p>
+            <p class="day-peek-hint">Interactive Day Line preview — click the bar above to peek at that day’s events and completed tasks.</p>
           </div>
           <div class="sister-visual">
             <img class="phone-shot" src="images/en-journal.png" alt="The Journal page on iPhone showing entries with tags, a voice memo waveform, a checklist, photos, and a bookmark." width="780" height="1616">
@@ -1754,23 +1796,23 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
             Faith Tools · Optional &amp; Free
           </span>
-          <h2>When your day follows the sun.</h2>
-          <p>Most planners only know fixed clock hours. <bdi>3 Sisters</bdi> is built for everyone — and includes an optional Faith Tools suite crafted for Muslim daily rhythms: Islamic prayer times, a sunset-to-sunset Hijri calendar, and schedules that move naturally with the seasons. Off by default until you turn it on, and free forever.</p>
+          <h2>When your day moves with prayer times.</h2>
+          <p>Most planners only know fixed clock hours. <bdi>3 Sisters</bdi> is built for everyone — and includes an optional Faith Tools suite crafted for Muslim daily rhythms: Islamic prayer times, a sunset-to-sunset Hijri calendar, and prayer-anchored schedules that shift naturally with the seasons. Off by default until you turn it on, and free forever.</p>
         </div>
 
         <div class="faith-features">
           <!-- Feature 1: Seasonal Shift -->
           <div class="faith-feature">
             <div class="faith-feature-copy">
-              <span class="faith-tag">Sun-Anchored Planning</span>
+              <span class="faith-tag">Prayer-Anchored Planning</span>
               <h3>Set it once; let the seasons move it.</h3>
-              <p>Anchor a task or event before, at, or after any of the five daily prayers or Sunrise — such as 15 minutes after Asr, or 30 minutes before Fajr. As daylight stretches and shortens across the year, your schedule glides with the sun automatically.</p>
+              <p>Anchor a task or event before, at, or after any of the five daily prayers or Sunrise — such as 15 minutes after Asr, or 30 minutes before Fajr. As prayer times shift across the year, your schedule adjusts automatically.</p>
               <p>No manual rescheduling every few weeks, and no juggling a separate prayer app alongside your calendar.</p>
             </div>
 
             <figure class="season-card">
               <div class="season-banner">
-                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>Call Dad · 15m after Asr</span>
+                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>Evening walk · 15m after Asr</span>
                 <span class="season-shift-badge">Shifts +1h 45m with the seasons</span>
               </div>
               <div class="season-cols">
@@ -1787,7 +1829,7 @@
                     <li class="ts-gap">2h 40m</li>
                     <li class="ts-row is-anchor"><span>Asr</span><span class="ts-time">2:45 PM</span></li>
                     <li class="ts-task">
-                      <div class="ts-task-top"><b>Call Dad</b><strong>3:00 PM</strong></div>
+                      <div class="ts-task-top"><b>Evening walk</b><strong>3:00 PM</strong></div>
                       <small>15m after Asr</small>
                     </li>
                     <li class="ts-row"><span>Maghrib</span><span class="ts-time">5:00 PM</span></li>
@@ -1808,7 +1850,7 @@
                     <li class="ts-gap is-stretched">3h 25m</li>
                     <li class="ts-row is-anchor"><span>Asr</span><span class="ts-time">4:30 PM</span></li>
                     <li class="ts-task">
-                      <div class="ts-task-top"><b>Call Dad</b><strong>4:45 PM</strong></div>
+                      <div class="ts-task-top"><b>Evening walk</b><strong>4:45 PM</strong></div>
                       <small>15m after Asr</small>
                     </li>
                     <li class="ts-row"><span>Maghrib</span><span class="ts-time">8:05 PM</span></li>
@@ -1816,7 +1858,7 @@
                   </ol>
                 </div>
               </div>
-              <figcaption class="season-caption">One repeating rule follows Asr automatically as sunset drifts earlier or later through the year.</figcaption>
+              <figcaption class="season-caption">One repeating rule follows Asr automatically as prayer times shift through the year.</figcaption>
             </figure>
           </div>
 
@@ -1936,7 +1978,7 @@
           <span class="eyebrow">Free &amp; Fair</span>
           <h2>Free to use, with an optional Pro.</h2>
           <p><strong>Free forever, with no ads:</strong> Tasks, Calendar, Journal, iCloud sync, Faith Tools, prayer alarms, core Stats (Tasks Completed and Journal Streak), and widgets.</p>
-          <p><strong><bdi>3 Sisters Pro</bdi></strong> adds alarms for tasks and events (including your other calendars on supported devices), expanded Stats (Completion Rate, Words Written, Calendar Breakdown), three alternate icons with matching color palettes, and voice memos up to 3 hours.</p>
+          <p><strong><bdi>3 Sisters Pro</bdi></strong> adds alarms for tasks and events (including your other calendars), expanded Stats (Completion Rate, Words Written, Calendar Breakdown), and three alternate icons with matching color palettes.</p>
           <div class="price-row" aria-label="US pricing for 3 Sisters Pro">
             <div class="price-chip"><b>$1.99</b><span>per month</span></div>
             <div class="price-chip"><b>$14.99</b><span>per year</span></div>
@@ -1971,7 +2013,7 @@
           <a href="#ar" lang="ar" hreflang="ar">العربية</a>
         </nav>
       </div>
-      <p class="trademarks">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+      <p class="trademarks">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </div>
   </footer>
 </main>
@@ -2015,11 +2057,17 @@
         <h1>المهام والتقويم واليوميات — أخيرًا معًا في بيت واحد.</h1>
         <p class="hero-lead">غالبًا ما يتوزّع يومك بين ثلاثة تطبيقات متفرّقة. يجمع <bdi>&#x200E;3 Sisters</bdi> الأخوات الثلاث في مخطط يومي هادئ واحد لجهاز iPhone: صفحة لما عليك فعله، وصفحة لوقتك، وصفحة لأفكارك — تعمل معًا بانسجام طبيعي.</p>
         <div class="store-box">
-          <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-            حمّله من App Store
-          </a>
-          <p class="store-meta"><strong>مجاني للاستخدام</strong>، بلا إعلانات ولا حساب.<br>لأجهزة iPhone بنظام iOS 26 أو أحدث.</p>
+          <div class="store-pills">
+            <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+              حمّله من App Store
+            </a>
+            <span class="store-pill is-coming-soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.55 1.55 0 0 1-.61-1.236V3.05c0-.496.235-.94.61-1.236zm1.584-.664L16.36 7.593l-1.91 1.91L5.194 1.15zM17.34 8.16l3.27 1.887c.94.542.94 1.864 0 2.406l-3.27 1.887-2.158-2.158L17.34 8.16zM5.194 22.85l9.256-8.353 1.91 1.91-11.166 6.443z"/></svg>
+              قريبًا على Google Play
+            </span>
+          </div>
+          <p class="store-meta"><strong>مجاني للاستخدام</strong>، بلا إعلانات ولا حساب. لأجهزة iPhone بنظام iOS 26 أو أحدث.</p>
         </div>
       </div>
 
@@ -2082,13 +2130,19 @@
                 <span><strong>المزامنة مع تذكيرات Apple:</strong> اختيارية بالكامل — فعّلها إن أردت، أو أبقِ مهامك داخل <bdi>&#x200E;3 Sisters</bdi>.</span>
               </li>
             </ul>
-            <div class="mini-demo">
-              <div class="mini-demo-label">ملاحظة عن الإضافة السريعة</div>
-              <p class="mini-note">تدعم الإضافة السريعة في الواجهة العربية التواريخ الكاملة (<bdi>2026-12-25</bdi>) والأولوية (<bdi>p1</bdi>–<bdi>p3</bdi>) واسم القائمة (<bdi>#العمل</bdi>)، بينما تتوفر صيغ الكتابة الطبيعية مثل <bdi>every mon 7am</bdi> باللغة الإنجليزية فقط حاليًا.</p>
+            <div class="mini-demo" aria-label="مثال على الإضافة السريعة بالاختصارات">
+              <div class="mini-demo-label">إضافة سريعة بالاختصارات</div>
+              <div class="quickadd-line">
+                <span>تسليم واجب تحليل البيانات</span>
+                <span class="qa-chip"><bdi>2026-12-25</bdi></span>
+                <span class="qa-chip"><bdi>p1</bdi></span>
+                <span class="qa-chip">#الجامعة</span>
+              </div>
+              <p class="mini-note">اكتب التاريخ والأولوية واسم القائمة في سطر واحد لتُضبط تلقائيًا.</p>
             </div>
           </div>
           <div class="sister-visual">
-            <img class="phone-shot" src="images/ar-tasks.png" alt="صفحة المهام على iPhone: قوائم الوارد والعمل والمنزل ومشاوير مع الأولويات وتواريخ الاستحقاق والتكرار." width="780" height="1616">
+            <img class="phone-shot" src="images/ar-tasks.png" alt="صفحة المهام على iPhone: قوائم الوارد والجامعة والعمل وشخصي مع الأولويات وتواريخ الاستحقاق ومهمة مجدولة على التقويم." width="780" height="1616">
           </div>
         </article>
 
@@ -2105,7 +2159,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>تقويماتك الحالية في مكانها:</strong> اعرض وعدّل تقويمات iCloud وGoogle وOutlook وغيرها من داخل التطبيق مباشرةً.</span>
+                <span><strong>تقويماتك الحالية في مكانها:</strong> اعرض وعدّل تقويمات iCloud وGoogle وOutlook وغيرها، وابحث عن المواقع في الخرائط أو انضم لمكالمات الفيديو بلمسة.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
@@ -2127,11 +2181,11 @@
             <ul class="sister-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>مرتبطة بيومك:</strong> اضغط على سطر اليوم داخل أي تدوينة لعرض أحداث التقويم والمهام المكتملة في ذلك اليوم — أثناء الكتابة أو عند الرجوع إليها لاحقًا.</span>
+                <span><strong>مرتبطة بيومك:</strong> اضغط على <strong>سطر اليوم</strong> داخل أي تدوينة لعرض أحداث التقويم والمهام المكتملة في ذلك اليوم — أثناء الكتابة أو عند الرجوع إليها لاحقًا.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>نصوص وصور وصوت:</strong> عناوين واقتباسات وقوائم وصور، ومذكرات صوتية حتى 15 دقيقة مجانًا (وحتى 3 ساعات مع Pro).</span>
+                <span><strong>نصوص وروابط وصور وصوت:</strong> عناوين واقتباسات وقوائم وروابط تجلب عناوينها تلقائيًا، مع الصور والمذكرات الصوتية والتحكم بموجة الصوت بالسحب.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
@@ -2140,14 +2194,14 @@
             </ul>
             <div class="day-peek">
               <div class="day-peek-head">
-                <div class="day-peek-title">يوم طويل. ممتن لأمسية هادئة.</div>
-                <div class="day-peek-date">الأربعاء، 16 ديسمبر، 9:30 م</div>
+                <div class="day-peek-title">يوم هادئ وإنجاز واضح</div>
+                <div class="day-peek-date">الأربعاء، 23 ديسمبر، 8:30 م</div>
               </div>
-              <input class="day-peek-toggle" type="checkbox" id="ar-day-peek" checked aria-label="عرض أو إخفاء تفاصيل اليوم">
+              <input class="day-peek-toggle" type="checkbox" id="ar-day-peek" checked aria-label="عرض أو إخفاء سطر اليوم">
               <label class="day-peek-summary" for="ar-day-peek">
                 <span class="day-peek-line">
                   <span class="day-peek-dots" aria-hidden="true"><i class="d-cal"></i><i class="d-task"></i></span>
-                  3 أحداث، 3 مهام مكتملة
+                  4 أحداث، 3 مهام مكتملة
                 </span>
                 <svg class="day-peek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </label>
@@ -2157,24 +2211,25 @@
                     <div class="day-peek-col is-ev">
                       <h4>التقويم</h4>
                       <ul class="day-peek-items">
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>اجتماع الفريق <small>10:00 ص</small></span></li>
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>غداء مع عمر <small>12:30 م</small></span></li>
-                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>التخطيط لرحلة الفريق <small>3:00 م</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>محاضرة تصميم الأنظمة <small>9:30 ص</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>قهوة مع طارق <small>12:30 م</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>تجهيز عرض مشروع التخرّج <small>3:00 م</small></span></li>
+                        <li><span class="day-peek-bar" aria-hidden="true"></span><span>تمرين النادي <small>6:00 م</small></span></li>
                       </ul>
                     </div>
                     <div class="day-peek-col is-done">
                       <h4>المكتملة</h4>
                       <ul class="day-peek-items">
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>تمارين الإطالة</span></li>
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>الرد على سارة</span></li>
-                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>سقي النباتات</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>المشي الصباحي</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>مراجعة محاضرة الصباح</span></li>
+                        <li><svg class="day-peek-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>تأكيد موعد المقابلة التدريبية</span></li>
                       </ul>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <p class="day-peek-hint">معاينة تفاعلية — اضغط على السطر أعلاه لطيّ تفاصيل اليوم أو فتحها.</p>
+            <p class="day-peek-hint">معاينة تفاعلية لسطر اليوم — اضغط على الشريط أعلاه لعرض أحداث اليوم ومهامه المكتملة.</p>
           </div>
           <div class="sister-visual">
             <img class="phone-shot" src="images/ar-journal.png" alt="صفحة اليوميات على iPhone: تدوينات بوسوم، ومذكرة صوتية، وقائمة اختيار، وصور، وإشارة مرجعية." width="780" height="1616">
@@ -2251,23 +2306,23 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
             أدوات الإيمان · اختيارية ومجانية
           </span>
-          <h2>حين يتبع يومك حركة الشمس.</h2>
-          <p>معظم المخططات لا تعرف إلا الساعات الثابتة. <bdi>&#x200E;3 Sisters</bdi> مصمَّم للجميع، ويضمّ مجموعة اختيارية باسم أدوات الإيمان تُجسّد إيقاع اليوم الإسلامي: مواقيت الصلاة، والتقويم الهجري الذي يبدأ يومه عند الغروب، وجدولة المهام وفق حركة الفصول. مُعطَّلة افتراضيًا إلى أن تُفعّلها، ومجانية دائمًا.</p>
+          <h2>حين يتحرّك يومك مع مواقيت الصلاة.</h2>
+          <p>معظم المخططات لا تعرف إلا الساعات الثابتة. <bdi>&#x200E;3 Sisters</bdi> مصمَّم للجميع، ويضمّ مجموعة اختيارية باسم أدوات الإيمان تُجسّد إيقاع اليوم الإسلامي: مواقيت الصلاة، والتقويم الهجري الذي يبدأ يومه عند الغروب، وجدولة مرتبطة بالصلاة تتكيّف تلقائيًا مع الفصول. مُعطَّلة افتراضيًا إلى أن تُفعّلها، ومجانية دائمًا.</p>
         </div>
 
         <div class="faith-features">
           <!-- Feature 1: Seasonal Shift -->
           <div class="faith-feature">
             <div class="faith-feature-copy">
-              <span class="faith-tag">تخطيط يرافق الشمس</span>
+              <span class="faith-tag">تخطيط مرتبط بالصلاة</span>
               <h3>اضبطها مرة واحدة، ودَع الفصول تحرّكها.</h3>
-              <p>اربط أي مهمة أو حدث بوقتٍ قبل أو عند أو بعد أي صلاة من الصلوات الخمس أو الشروق — مثل ربع ساعة بعد العصر، أو نصف ساعة قبل الفجر. ومع طول النهار وقِصره على مدار العام، يتحرّك موعدك تلقائيًا مع الشمس.</p>
+              <p>اربط أي مهمة أو حدث بوقتٍ قبل أو عند أو بعد أي صلاة من الصلوات الخمس أو الشروق — مثل ربع ساعة بعد العصر، أو نصف ساعة قبل الفجر. ومع تغيّر مواقيت الصلاة على مدار العام، يتحرّك موعدك تلقائيًا.</p>
               <p>لا حاجة لإعادة تعديل مواعيدك كل بضعة أسابيع، ولا للتنقل بين تطبيق مواقيت وتطبيق تقويم منفصل.</p>
             </div>
 
             <figure class="season-card">
               <div class="season-banner">
-                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>الاتصال بأبي · 15د بعد العصر</span>
+                <span class="season-rule"><span class="season-rule-dot" aria-hidden="true"></span>مشي خفيف · 15د بعد العصر</span>
                 <span class="season-shift-badge">يتأخّر تلقائيًا ساعةً و45 دقيقة مع الصيف</span>
               </div>
               <div class="season-cols">
@@ -2284,7 +2339,7 @@
                     <li class="ts-gap">2س 40د</li>
                     <li class="ts-row is-anchor"><span>العصر</span><span class="ts-time">2:45 م</span></li>
                     <li class="ts-task">
-                      <div class="ts-task-top"><b>الاتصال بأبي</b><strong>3:00 م</strong></div>
+                      <div class="ts-task-top"><b>مشي خفيف</b><strong>3:00 م</strong></div>
                       <small>15د بعد العصر</small>
                     </li>
                     <li class="ts-row"><span>المغرب</span><span class="ts-time">5:00 م</span></li>
@@ -2305,7 +2360,7 @@
                     <li class="ts-gap is-stretched">3س 25د</li>
                     <li class="ts-row is-anchor"><span>العصر</span><span class="ts-time">4:30 م</span></li>
                     <li class="ts-task">
-                      <div class="ts-task-top"><b>الاتصال بأبي</b><strong>4:45 م</strong></div>
+                      <div class="ts-task-top"><b>مشي خفيف</b><strong>4:45 م</strong></div>
                       <small>15د بعد العصر</small>
                     </li>
                     <li class="ts-row"><span>المغرب</span><span class="ts-time">8:05 م</span></li>
@@ -2313,7 +2368,7 @@
                   </ol>
                 </div>
               </div>
-              <figcaption class="season-caption">قاعدة تكرار واحدة تتبع وقت العصر تلقائيًا مع تقدّم الشمس وتأخّرها طوال السنة.</figcaption>
+              <figcaption class="season-caption">قاعدة تكرار واحدة تتبع وقت العصر تلقائيًا مع تغيّر مواقيت الصلاة طوال السنة.</figcaption>
             </figure>
           </div>
 
@@ -2433,7 +2488,7 @@
           <span class="eyebrow">مجاني وواضح</span>
           <h2>مجاني للاستخدام، مع خيار Pro واضح.</h2>
           <p><strong>مجاني دائمًا وبلا إعلانات:</strong> المهام والتقويم واليوميات ومزامنة iCloud وأدوات الإيمان ومنبهات الصلاة والإحصائيات الأساسية (المهام المكتملة وسلسلة اليوميات) والأدوات.</p>
-          <p><strong>يضيف <bdi>&#x200E;3 Sisters Pro</bdi></strong> منبهات لمهامك وأحداثك (بما فيها تقويماتك الأخرى على الأجهزة المدعومة)، ومزيدًا من الإحصائيات (معدل الإكمال والكلمات المكتوبة وتوزيع التقويمات)، وثلاث أيقونات بديلة بألوانها الخاصة، ومذكرات صوتية حتى 3 ساعات.</p>
+          <p><strong>يضيف <bdi>&#x200E;3 Sisters Pro</bdi></strong> منبهات لمهامك وأحداثك (بما فيها تقويماتك الأخرى)، ومزيدًا من الإحصائيات (معدل الإكمال والكلمات المكتوبة وتوزيع التقويمات)، وثلاث أيقونات بديلة بألوانها الخاصة.</p>
           <div class="price-row" aria-label="أسعار 3 Sisters Pro في الولايات المتحدة">
             <div class="price-chip"><b><bdi>$1.99</bdi></b><span>شهريًا</span></div>
             <div class="price-chip"><b><bdi>$14.99</bdi></b><span>سنويًا</span></div>
@@ -2468,7 +2523,7 @@
           <a href="#en" lang="en" hreflang="en">English</a>
         </nav>
       </div>
-      <p class="trademarks"><bdi lang="en" style="white-space: normal">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</bdi></p>
+      <p class="trademarks"><bdi lang="en" style="white-space: normal">Apple, the Apple logo, iPhone, iCloud, and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</bdi></p>
     </div>
   </footer>
 </main>
