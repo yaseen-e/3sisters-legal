@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>3 Sisters — Tasks, Calendar &amp; Journal for iPhone</title>
 <meta name="apple-itunes-app" content="app-id=6841716799">
 <meta name="description" content="Tasks, Calendar, and Journal — three sisters in one calm daily planner for iPhone, with optional Faith Tools anchored to prayer times. Free to use, with no ads and no account. In English and Arabic.">
@@ -441,12 +441,84 @@
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-phone);
   }
-  .video-frame video {
+  .video-frame video,
+  .video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    background: #141312;
+  }
+  .yt-facade {
+    position: relative;
+  }
+  .yt-poster-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: #ffffff;
+  }
+  .yt-poster-link img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    background: #141312;
+    transition: transform 0.3s ease;
+  }
+  .yt-poster-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 13, 12, 0.08) 0%, rgba(14, 13, 12, 0.14) 50%, rgba(14, 13, 12, 0.42) 100%);
+    pointer-events: none;
+  }
+  .yt-poster-link:hover img {
+    transform: scale(1.02);
+  }
+  .yt-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(20, 19, 18, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .yt-play-btn svg {
+    width: 28px;
+    height: 28px;
+    margin-inline-start: 3px;
+  }
+  .yt-poster-link:hover .yt-play-btn {
+    transform: translate(-50%, -50%) scale(1.07);
+    background: rgba(20, 19, 18, 0.92);
+  }
+  .yt-duration {
+    position: absolute;
+    bottom: 14px;
+    inset-inline-end: 14px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 13, 12, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
   }
   .video-copy h2 {
     margin-top: 14px;
@@ -1662,7 +1734,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .glow-stage.is-maghrib::before { animation: none; }
-    .lang-switch, .venn-label, .topnav a, .chapter-btn, .day-peek-summary, .day-peek-chev, .day-peek-drawer, .day-peek-body { transition: none; }
+    .lang-switch, .venn-label, .topnav a, .chapter-btn, .yt-poster-link img, .yt-play-btn, .day-peek-summary, .day-peek-chev, .day-peek-drawer, .day-peek-body { transition: none; }
   }
 
   /* Responsive */
@@ -2201,13 +2273,17 @@
             <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="161"><span class="chapter-time">2:41</span><span>Faith Tools &amp; Hijri Calendar</span></button></li>
             <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="171"><span class="chapter-time">2:51</span><span>Feedback &amp; Where to Get It</span></button></li>
           </ul>
-          <p class="video-footnote">Recorded on <bdi>3 Sisters 1.0.1</bdi> · Captions (CC) available · <a href="https://youtu.be/nfWSPQbvLL4" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+          <p class="video-footnote">Recorded on <bdi>3 Sisters 1.0.1</bdi> · Plays via YouTube (privacy-enhanced) · Captions (CC) available · <a href="https://youtu.be/nfWSPQbvLL4" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
         </div>
         <div class="video-stage">
-          <div class="video-frame">
-            <video id="en-tour-video" src="videos/en-walkthrough.mp4" poster="videos/en-walkthrough-poster.jpg" controls playsinline preload="none" aria-label="3-minute guided walkthrough of 3 Sisters by Yaseen">
-              <track kind="captions" srclang="en" label="English" src="videos/en-walkthrough.vtt">
-            </video>
+          <div class="video-frame yt-facade" id="en-tour-video" data-yt-id="nfWSPQbvLL4" data-yt-title="3 Sisters — 3-minute guided tour by Yaseen">
+            <a class="yt-poster-link" href="https://youtu.be/nfWSPQbvLL4" target="_blank" rel="noopener" aria-label="Play 3-minute guided walkthrough of 3 Sisters by Yaseen">
+              <img src="videos/en-walkthrough-poster.jpg" alt="Yaseen introducing 3 Sisters: Why is your day split across 3 apps?" width="720" height="1280" loading="lazy">
+              <span class="yt-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+              </span>
+              <span class="yt-duration">3:20</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2793,13 +2869,17 @@
             <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="192"><span class="chapter-time">3:12</span><span>أدوات الإيمان والتقويم الهجري</span></button></li>
             <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="205"><span class="chapter-time">3:25</span><span>الخلاصة والتواصل</span></button></li>
           </ul>
-          <p class="video-footnote">سُجِّلت على الإصدار <bdi>1.0.1</bdi> من <bdi>&#x200E;3 Sisters</bdi> · تتوفر الترجمة النصية (CC) · <a href="https://youtu.be/-TrgNuUdaB4" target="_blank" rel="noopener">شاهد على YouTube ↗</a></p>
+          <p class="video-footnote">سُجِّلت على الإصدار <bdi>1.0.1</bdi> من <bdi>&#x200E;3 Sisters</bdi> · يعمل عبر YouTube بوضع الخصوصية المحسّنة · تتوفر الترجمة النصية (CC) · <a href="https://youtu.be/-TrgNuUdaB4" target="_blank" rel="noopener">افتح على YouTube ↗</a></p>
         </div>
         <div class="video-stage">
-          <div class="video-frame">
-            <video id="ar-tour-video" src="videos/ar-walkthrough.mp4" poster="videos/ar-walkthrough-poster.jpg" controls playsinline preload="none" aria-label="جولة سريعة في تطبيق 3 Sisters مع ياسين">
-              <track kind="captions" srclang="ar" label="العربية" src="videos/ar-walkthrough.vtt">
-            </video>
+          <div class="video-frame yt-facade" id="ar-tour-video" data-yt-id="-TrgNuUdaB4" data-yt-title="جولة سريعة في تطبيق 3 Sisters مع ياسين">
+            <a class="yt-poster-link" href="https://youtu.be/-TrgNuUdaB4" target="_blank" rel="noopener" aria-label="تشغيل جولة سريعة في تطبيق 3 Sisters مع ياسين">
+              <img src="videos/ar-walkthrough-poster.jpg" alt="ياسين يقدّم تطبيق 3 Sisters: ليه يومك متقسم على 3 تطبيقات؟" width="720" height="1280" loading="lazy">
+              <span class="yt-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+              </span>
+              <span class="yt-duration">4:09</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2924,30 +3004,48 @@
     previews.forEach((video) => io.observe(video));
   }
 
+  const ytOriginals = new WeakMap();
+  document.querySelectorAll('.yt-facade').forEach((el) => {
+    ytOriginals.set(el, el.innerHTML);
+  });
+
+  function loadYouTube(container, seconds) {
+    const id = container && container.dataset.ytId;
+    if (!id) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?start=${Math.max(0, Math.floor(seconds || 0))}&autoplay=1&rel=0`;
+    iframe.title = container.dataset.ytTitle || '3 Sisters Walkthrough';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    container.replaceChildren(iframe);
+  }
+
   window.addEventListener('hashchange', () => {
     document.querySelectorAll('video').forEach((v) => {
       if (v.offsetParent === null && !v.paused) v.pause();
+    });
+    document.querySelectorAll('.yt-facade').forEach((el) => {
+      if (el.offsetParent === null && el.querySelector('iframe') && ytOriginals.has(el)) {
+        el.innerHTML = ytOriginals.get(el);
+      }
     });
     requestAnimationFrame(syncPreviews);
   });
 
   document.addEventListener('click', (event) => {
+    const posterLink = event.target.closest('.yt-facade .yt-poster-link');
+    if (posterLink) {
+      event.preventDefault();
+      loadYouTube(posterLink.closest('.yt-facade'), 0);
+      return;
+    }
     const btn = event.target.closest('button[data-seek-target]');
     if (!btn) return;
-    const video = document.getElementById(btn.dataset.seekTarget);
-    if (!video) return;
-    const seconds = Number(btn.dataset.seek || 0);
-    const jump = () => {
-      video.currentTime = seconds;
-      video.play().catch(() => {});
-    };
-    if (video.readyState >= 1) {
-      jump();
-    } else {
-      video.addEventListener('loadedmetadata', jump, { once: true });
-      video.load();
-    }
-    video.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    const target = document.getElementById(btn.dataset.seekTarget);
+    if (!target) return;
+    loadYouTube(target, Number(btn.dataset.seek || 0));
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
 })();
 </script>
