@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>3 Sisters — Tasks, Calendar &amp; Journal for iPhone</title>
 <meta name="apple-itunes-app" content="app-id=6841716799">
 <meta name="description" content="Tasks, Calendar, and Journal — three sisters in one calm daily planner for iPhone, with optional Faith Tools anchored to prayer times. Free to use, with no ads and no account. In English and Arabic.">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://3sisters.app/">
 <meta property="og:title" content="3 Sisters — Tasks, Calendar &amp; Journal for iPhone">
 <meta property="og:description" content="Tasks, Calendar, and Journal in one calm daily planner for iPhone, with optional Faith Tools anchored to prayer times. Free to use, with no ads and no account.">
-<meta property="og:image" content="https://3sisters.app/images/share.png">
+<meta property="og:image" content="https://3sisters.app/images/share.png?v=2">
 <style>
   :root {
     --bg: #faf6f0;
@@ -225,6 +225,24 @@
     color: var(--text);
     background: var(--border);
   }
+  .topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mobile-support {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: var(--radius-pill);
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+  .mobile-support:hover { color: var(--text); }
   .lang-switch {
     display: inline-flex;
     align-items: center;
@@ -327,7 +345,7 @@
     line-height: 1.62;
   }
 
-  /* App Store & Play Store CTAs */
+  /* The stores' buttons */
   .store-box {
     margin-top: 30px;
     display: flex;
@@ -377,6 +395,129 @@
     color: var(--text);
     font-weight: 600;
   }
+  .hero-tour-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: -6px;
+  }
+  .hero-tour-link:hover { text-decoration: underline; }
+
+  /* Preview & Guided Tour Video Sections */
+  .video-section {
+    padding: clamp(16px, 3vw, 32px) 0 clamp(28px, 4.5vw, 52px);
+  }
+  .video-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+    padding: clamp(26px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .video-card.is-tour {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+  .video-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .video-frame {
+    width: 100%;
+    max-width: 292px;
+    aspect-ratio: 9 / 16;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #141312;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-phone);
+  }
+  .video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #141312;
+  }
+  .video-copy h2 {
+    margin-top: 14px;
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.45rem);
+  }
+  .video-copy > p {
+    margin-top: 14px;
+    color: var(--secondary);
+    font-size: 1.03rem;
+    max-width: 36em;
+    line-height: 1.62;
+  }
+  .chapter-list {
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+  .chapter-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 550;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+  .chapter-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .chapter-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .chapter-time {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .video-footnote {
+    margin-top: 18px;
+    font-size: 0.875rem;
+    color: var(--tertiary);
+    line-height: 1.5;
+  }
+  .video-footnote a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .video-footnote a:hover { text-decoration: underline; }
 
   /* Hero Venn Concept Sculpture */
   .venn-stage {
@@ -1430,6 +1571,57 @@
     font-size: 0.8rem;
     color: var(--secondary);
   }
+  .price-chip small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Closing Download CTA */
+  .closing-section {
+    padding: 0 0 clamp(44px, 6vw, 72px);
+  }
+  .closing-card {
+    padding: clamp(28px, 4.5vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 18% 20%, rgba(255, 185, 150, 0.24) 0%, transparent 50%),
+      radial-gradient(circle at 82% 24%, rgba(255, 209, 102, 0.22) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(181, 224, 176, 0.22) 0%, transparent 52%),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .closing-card {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 185, 150, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 82% 24%, rgba(255, 209, 102, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(181, 224, 176, 0.10) 0%, transparent 52%),
+        var(--surface);
+    }
+  }
+  .closing-card > svg { width: 48px; height: 48px; }
+  .closing-card h2 {
+    font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.3rem);
+    max-width: 22em;
+  }
+  .closing-card p {
+    color: var(--secondary);
+    font-size: 1rem;
+    max-width: 34em;
+  }
+  .closing-card .store-pills {
+    margin-top: 6px;
+    justify-content: center;
+  }
 
   /* Footer */
   footer {
@@ -1470,12 +1662,14 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .glow-stage.is-maghrib::before { animation: none; }
-    .lang-switch, .venn-label, .topnav a, .day-peek-summary, .day-peek-chev, .day-peek-drawer, .day-peek-body { transition: none; }
+    .lang-switch, .venn-label, .topnav a, .chapter-btn, .day-peek-summary, .day-peek-chev, .day-peek-drawer, .day-peek-body { transition: none; }
   }
 
   /* Responsive */
   @media (max-width: 920px) {
     .hero-grid,
+    .video-card,
+    .video-card.is-tour,
     .sister-card,
     .faith-feature,
     .faith-feature.is-glow,
@@ -1486,19 +1680,24 @@
     .faith-feature.is-glow .faith-feature-copy { order: 0; }
     .faith-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .phone-shot { max-width: 248px; }
+    .video-frame { max-width: 268px; }
     .venn-stage { max-width: 440px; width: 100%; margin-inline: auto; }
   }
 
   @media (max-width: 720px) {
     .topnav { display: none; }
+    .mobile-support { display: inline-flex; }
   }
   @media (max-width: 660px) {
     .bento-grid,
     .season-cols,
     .faith-pillars,
+    .chapter-list,
     .day-peek-body {
       grid-template-columns: minmax(0, 1fr);
     }
+    .closing-card { padding: 26px 16px; }
+    .closing-card .store-pill { padding: 12px 18px; font-size: 0.95rem; }
     .price-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .price-chip b { font-size: 1rem; }
     .topbar { padding: 6px 8px 6px 14px; }
@@ -1529,10 +1728,14 @@
       <nav class="topnav" aria-label="Sections">
         <a href="#en-sisters">Three Sisters</a>
         <a href="#en-faith">Faith Tools</a>
+        <a href="#en-tour">Walkthrough</a>
         <a href="#en-trust">Pricing</a>
         <a href="support/">Support</a>
       </nav>
-      <a class="lang-switch" href="#ar" lang="ar" hreflang="ar">العربية</a>
+      <div class="topbar-actions">
+        <a class="mobile-support" href="support/">Support</a>
+        <a class="lang-switch" href="#ar" lang="ar" hreflang="ar">العربية</a>
+      </div>
     </header>
   </div>
 
@@ -1544,7 +1747,7 @@
           <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           iPhone · English &amp; Arabic
         </span>
-        <h1>Tasks, calendar, and journal — finally at home together.</h1>
+        <h1>Tasks, Calendar, and Journal — finally talking to each other.</h1>
         <p class="hero-lead">Most days get split across three separate apps. <bdi>3 Sisters</bdi> brings them under one calm roof: one page for what you need to do, one for your time, and one for your thoughts — designed to flow into one another.</p>
         <div class="store-box">
           <div class="store-pills">
@@ -1558,6 +1761,7 @@
             </span>
           </div>
           <p class="store-meta"><strong>Free to use</strong>, with no ads and no account. Made for iPhone with iOS 26 or later.</p>
+          <a class="hero-tour-link" href="#en-tour">Watch the 3-minute tour ↓</a>
         </div>
       </div>
 
@@ -1587,6 +1791,25 @@
         </div>
         <figcaption class="venn-caption">Three overlapping circles, like inks on warm paper — separate enough to stay uncluttered, close enough to work as one.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- 30-Second Preview -->
+  <section class="video-section" id="en-preview">
+    <div class="wrap">
+      <div class="video-card">
+        <div class="video-stage">
+          <div class="video-frame">
+            <video data-preview-video src="videos/en-preview.mp4" poster="videos/en-preview-poster.jpg" muted loop playsinline controls preload="none" aria-label="30-second silent preview of 3 Sisters on iPhone showing Tasks, Calendar Timestream, Journal Day Line, seasonal prayer-anchored planning, and Maghrib Glow"></video>
+          </div>
+        </div>
+        <div class="video-copy">
+          <span class="eyebrow">30-Second Preview</span>
+          <h2>See <bdi>3 Sisters</bdi> in 30 seconds.</h2>
+          <p>Watch a task set itself with quick-add, tap an open gap in Timestream to fill free time, unfold your whole day inside Journal, and see optional Faith Tools shift with the seasons and light up at sunset.</p>
+          <p class="video-footnote">Recorded on <bdi>3 Sisters 1.0.1</bdi> · Silent preview · <a href="https://youtube.com/shorts/RiMfTnydUTk" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1794,7 +2017,7 @@
         <div class="section-head">
           <span class="faith-pill">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-            Faith Tools · Optional &amp; Free
+            Faith Tools · Optional
           </span>
           <h2>When your day moves with prayer times.</h2>
           <p>Most planners only know fixed clock hours. <bdi>3 Sisters</bdi> is built for everyone — and includes an optional Faith Tools suite crafted for Muslim daily rhythms: Islamic prayer times, a sunset-to-sunset Hijri calendar, and prayer-anchored schedules that shift naturally with the seasons. Off by default until you turn it on, and free forever.</p>
@@ -1950,12 +2173,41 @@
             <p>12 calculation methods (plus automatic regional selection), Earlier &amp; Hanafi Asr rules, high-latitude rules, ±30 min adjustments, and Qibla bearing.</p>
           </div>
           <div class="pillar">
-            <h4>Free prayer alarms</h4>
-            <p>Choose a notification or a full system alarm for any of the five prayers, at no cost.</p>
+            <h4>Prayer alarms</h4>
+            <p>Choose a notification or a full system alarm for any of the five prayers.</p>
           </div>
           <div class="pillar">
             <h4>Quiet until you want it</h4>
             <p>Everything in Faith Tools stays strictly behind one toggle in Setup or Settings, keeping the app focused for every kind of planner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guided Tour -->
+  <section class="video-section" id="en-tour">
+    <div class="wrap">
+      <div class="video-card is-tour">
+        <div class="video-copy">
+          <span class="eyebrow">Guided Tour</span>
+          <h2>Walk through a day with Yaseen.</h2>
+          <p>A 3-minute tour from the developer behind <bdi>3 Sisters</bdi>—how Tasks, Calendar &amp; Timestream, Journal’s Day Line, and optional Faith Tools work together in real life. Jump straight to any part below:</p>
+          <ul class="chapter-list" aria-label="Walkthrough chapters">
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="0"><span class="chapter-time">0:00</span><span>Intro</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="34"><span class="chapter-time">0:34</span><span>Tasks</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="76"><span class="chapter-time">1:16</span><span>Calendar &amp; Timestream</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="139"><span class="chapter-time">2:19</span><span>Journal &amp; Day Line</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="161"><span class="chapter-time">2:41</span><span>Faith Tools &amp; Hijri Calendar</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="en-tour-video" data-seek="171"><span class="chapter-time">2:51</span><span>Feedback &amp; Where to Get It</span></button></li>
+          </ul>
+          <p class="video-footnote">Recorded on <bdi>3 Sisters 1.0.1</bdi> · Captions (CC) available · <a href="https://youtu.be/nfWSPQbvLL4" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="video-stage">
+          <div class="video-frame">
+            <video id="en-tour-video" src="videos/en-walkthrough.mp4" poster="videos/en-walkthrough-poster.jpg" controls playsinline preload="none" aria-label="3-minute guided walkthrough of 3 Sisters by Yaseen">
+              <track kind="captions" srclang="en" label="English" src="videos/en-walkthrough.vtt">
+            </video>
           </div>
         </div>
       </div>
@@ -1970,7 +2222,7 @@
           <span class="eyebrow">Private by Design</span>
           <h2>Your life stays yours.</h2>
           <p>Your tasks, events, journal entries, photos, and voice memos stay on your iPhone and in your own private iCloud. There is <strong>no account to make, no ads, and no tracking</strong>. We run no servers for your data and cannot read it.</p>
-          <p>To help improve the app, <bdi>3 Sisters</bdi> sends anonymous usage statistics (such as which pages are opened — never what you write). One switch turns that off, and you see it during setup before anything is sent.</p>
+          <p>To help improve the app, <bdi>3 Sisters</bdi> sends anonymous usage data (such as which pages are opened — never what you write). One switch turns that off in Setup or Settings → Help &amp; About, before anything is sent.</p>
           <p class="trust-link"><a href="privacy/">Read the full Privacy Policy</a></p>
         </article>
 
@@ -1980,13 +2232,42 @@
           <p><strong>Free forever, with no ads:</strong> Tasks, Calendar, Journal, iCloud sync, Faith Tools, prayer alarms, core Stats (Tasks Completed and Journal Streak), and widgets.</p>
           <p><strong><bdi>3 Sisters Pro</bdi></strong> adds alarms for tasks and events (including your other calendars), expanded Stats (Completion Rate, Words Written, Calendar Breakdown), and three alternate icons with matching color palettes.</p>
           <div class="price-row" aria-label="US pricing for 3 Sisters Pro">
-            <div class="price-chip"><b>$1.99</b><span>per month</span></div>
-            <div class="price-chip"><b>$14.99</b><span>per year</span></div>
-            <div class="price-chip"><b>$39.99</b><span>once · lifetime</span></div>
+            <div class="price-chip"><b>$1.99</b><span>per month</span><small>7-day free trial</small></div>
+            <div class="price-chip"><b>$14.99</b><span>per year</span><small>14-day free trial</small></div>
+            <div class="price-chip"><b>$39.99</b><span>once · lifetime</span><small>yours forever</small></div>
           </div>
           <p>US prices shown; includes Family Sharing. If you ever stop paying, everything you created stays right where it is.</p>
           <p class="trust-link"><a href="support/">Questions? Visit Support</a></p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="closing-section">
+    <div class="wrap">
+      <div class="closing-card">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <h2>Start your day under one calm roof.</h2>
+        <p>Free to download and use, with no ads and no account.</p>
+        <div class="store-pills">
+          <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            Download on the App Store
+          </a>
+          <span class="store-pill is-coming-soon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.55 1.55 0 0 1-.61-1.236V3.05c0-.496.235-.94.61-1.236zm1.584-.664L16.36 7.593l-1.91 1.91L5.194 1.15zM17.34 8.16l3.27 1.887c.94.542.94 1.864 0 2.406l-3.27 1.887-2.158-2.158L17.34 8.16zM5.194 22.85l9.256-8.353 1.91 1.91-11.166 6.443z"/></svg>
+            Coming soon to Google Play
+          </span>
+        </div>
       </div>
     </div>
   </section>
@@ -2039,10 +2320,14 @@
       <nav class="topnav" aria-label="الأقسام">
         <a href="#ar-sisters">الأخوات الثلاث</a>
         <a href="#ar-faith">أدوات الإيمان</a>
+        <a href="#ar-tour">جولة سريعة</a>
         <a href="#ar-trust">الأسعار</a>
         <a href="support/#ar">الدعم</a>
       </nav>
-      <a class="lang-switch" href="#en" lang="en" hreflang="en">English</a>
+      <div class="topbar-actions">
+        <a class="mobile-support" href="support/#ar">الدعم</a>
+        <a class="lang-switch" href="#en" lang="en" hreflang="en">English</a>
+      </div>
     </header>
   </div>
 
@@ -2068,6 +2353,7 @@
             </span>
           </div>
           <p class="store-meta"><strong>مجاني للاستخدام</strong>، بلا إعلانات ولا حساب. لأجهزة iPhone بنظام iOS 26 أو أحدث.</p>
+          <a class="hero-tour-link" href="#ar-tour">شاهد الجولة السريعة (4 دقائق) ↓</a>
         </div>
       </div>
 
@@ -2100,6 +2386,25 @@
     </div>
   </section>
 
+  <!-- 30-Second Preview -->
+  <section class="video-section" id="ar-preview">
+    <div class="wrap">
+      <div class="video-card">
+        <div class="video-stage">
+          <div class="video-frame">
+            <video data-preview-video src="videos/ar-preview.mp4" poster="videos/ar-preview-poster.jpg" muted loop playsinline controls preload="none" aria-label="معاينة صامتة لمدة 30 ثانية لتطبيق 3 Sisters على iPhone تعرض المهام وتدفق الوقت وسطْر اليوم وأدوات الإيمان ووهج المغرب"></video>
+          </div>
+        </div>
+        <div class="video-copy">
+          <span class="eyebrow">معاينة في 30 ثانية</span>
+          <h2>شاهد <bdi>&#x200E;3 Sisters</bdi> في 30 ثانية.</h2>
+          <p>أضف مهمة بسرعة، والمس أي فجوة فارغة في تدفق الوقت لتملأها، وافتح تفاصيل يومك داخل اليوميات، وشاهد أدوات الإيمان الاختيارية تتحرك مع الفصول وتضيء بوهج المغرب عند الغروب.</p>
+          <p class="video-footnote">سُجِّلت على الإصدار <bdi>1.0.1</bdi> من <bdi>&#x200E;3 Sisters</bdi> · معاينة صامتة · <a href="https://youtube.com/shorts/QXFO1Rp3g-w" target="_blank" rel="noopener">شاهد على YouTube ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Three Sisters -->
   <section class="sisters-section" id="ar-sisters">
     <div class="wrap">
@@ -2127,14 +2432,14 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><strong>المزامنة مع تذكيرات Apple:</strong> اختيارية بالكامل — فعّلها إن أردت، أو أبقِ مهامك داخل <bdi>&#x200E;3 Sisters</bdi>.</span>
+                <span><strong>المزامنة مع تذكيرات Apple:</strong> مزامنة اختيارية في الاتجاهين — فعّلها إن أردت، أو أبقِ مهامك داخل <bdi>&#x200E;3 Sisters</bdi>.</span>
               </li>
             </ul>
             <div class="mini-demo" aria-label="مثال على الإضافة السريعة بالاختصارات">
               <div class="mini-demo-label">إضافة سريعة بالاختصارات</div>
               <div class="quickadd-line">
                 <span>تسليم واجب تحليل البيانات</span>
-                <span class="qa-chip"><bdi>2026-12-25</bdi></span>
+                <span class="qa-chip"><bdi>2027-12-25</bdi></span>
                 <span class="qa-chip"><bdi>p1</bdi></span>
                 <span class="qa-chip">#الجامعة</span>
               </div>
@@ -2304,7 +2609,7 @@
         <div class="section-head">
           <span class="faith-pill">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-            أدوات الإيمان · اختيارية ومجانية
+            أدوات الإيمان · اختيارية
           </span>
           <h2>حين يتحرّك يومك مع مواقيت الصلاة.</h2>
           <p>معظم المخططات لا تعرف إلا الساعات الثابتة. <bdi>&#x200E;3 Sisters</bdi> مصمَّم للجميع، ويضمّ مجموعة اختيارية باسم أدوات الإيمان تُجسّد إيقاع اليوم الإسلامي: مواقيت الصلاة، والتقويم الهجري الذي يبدأ يومه عند الغروب، وجدولة مرتبطة بالصلاة تتكيّف تلقائيًا مع الفصول. مُعطَّلة افتراضيًا إلى أن تُفعّلها، ومجانية دائمًا.</p>
@@ -2460,12 +2765,41 @@
             <p>12 طريقة حساب (مع اختيار تلقائي حسب المنطقة)، وطريقتا العصر (الجمهور والحنفي)، وقواعد خطوط العرض العليا، وتعديل حتى 30 دقيقة، واتجاه القبلة.</p>
           </div>
           <div class="pillar">
-            <h4>منبهات الصلاة مجانية</h4>
-            <p>اختر إشعارًا أو منبهًا كاملًا لأي صلاة من الصلوات الخمس، مجانًا دائمًا.</p>
+            <h4>منبهات الصلاة</h4>
+            <p>اختر إشعارًا أو منبهًا كاملًا لأي صلاة من الصلوات الخمس.</p>
           </div>
           <div class="pillar">
             <h4>هادئة إلى أن تختارها</h4>
             <p>تبقى أدوات الإيمان خلف مفتاح واحد في الإعداد أو الإعدادات، ليبقى التطبيق بسيطًا ومناسبًا لكل مستخدم.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guided Tour -->
+  <section class="video-section" id="ar-tour">
+    <div class="wrap">
+      <div class="video-card is-tour">
+        <div class="video-copy">
+          <span class="eyebrow">جولة سريعة</span>
+          <h2>جولة عملية مع ياسين.</h2>
+          <p>جولة في 4 دقائق مع مطوّر <bdi>&#x200E;3 Sisters</bdi> يستعرض فيها كيف تعمل المهام والتقويم وتدفق الوقت وسطْر اليوم في اليوميات وأدوات الإيمان معًا في يوم واحد. انتقل مباشرةً إلى أي جزء:</p>
+          <ul class="chapter-list" aria-label="فصول الجولة">
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="0"><span class="chapter-time">0:00</span><span>مقدمة</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="37"><span class="chapter-time">0:37</span><span>المهام</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="119"><span class="chapter-time">1:59</span><span>التقويم وتدفق الوقت</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="169"><span class="chapter-time">2:49</span><span>اليوميات وسطر اليوم</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="192"><span class="chapter-time">3:12</span><span>أدوات الإيمان والتقويم الهجري</span></button></li>
+            <li><button class="chapter-btn" type="button" data-seek-target="ar-tour-video" data-seek="205"><span class="chapter-time">3:25</span><span>الخلاصة والتواصل</span></button></li>
+          </ul>
+          <p class="video-footnote">سُجِّلت على الإصدار <bdi>1.0.1</bdi> من <bdi>&#x200E;3 Sisters</bdi> · تتوفر الترجمة النصية (CC) · <a href="https://youtu.be/-TrgNuUdaB4" target="_blank" rel="noopener">شاهد على YouTube ↗</a></p>
+        </div>
+        <div class="video-stage">
+          <div class="video-frame">
+            <video id="ar-tour-video" src="videos/ar-walkthrough.mp4" poster="videos/ar-walkthrough-poster.jpg" controls playsinline preload="none" aria-label="جولة سريعة في تطبيق 3 Sisters مع ياسين">
+              <track kind="captions" srclang="ar" label="العربية" src="videos/ar-walkthrough.vtt">
+            </video>
           </div>
         </div>
       </div>
@@ -2480,7 +2814,7 @@
           <span class="eyebrow">مصمَّم لحماية خصوصيتك</span>
           <h2>بياناتك تبقى لك وحدك.</h2>
           <p>تبقى مهامك وأحداثك وتدويناتك وصورك ومذكراتك الصوتية على جهازك وفي حسابك الخاص على iCloud. <strong>لا حساب تنشئه، ولا إعلانات، ولا تتبّع</strong>. ليست لدينا خوادم لبياناتك، ولا يمكننا قراءتها.</p>
-          <p>لتحسين التطبيق، يرسل <bdi>&#x200E;3 Sisters</bdi> إحصائيات استخدام مجهولة الهوية (مثل الصفحات المستخدَمة، ولا يرسل ما تكتبه أبدًا). ويمكنك إيقافها بمفتاح واحد تراه أثناء الإعداد قبل إرسال أي شيء.</p>
+          <p>لتحسين التطبيق، يرسل <bdi>&#x200E;3 Sisters</bdi> بيانات الاستخدام مجهولة الهوية (مثل الصفحات المستخدَمة، ولا يرسل ما تكتبه أبدًا). ويمكنك إيقافها بمفتاح واحد أثناء الإعداد أو من الإعدادات ← المساعدة وحول التطبيق، قبل إرسال أي شيء.</p>
           <p class="trust-link"><a href="privacy/#ar">اقرأ سياسة الخصوصية الكاملة</a></p>
         </article>
 
@@ -2490,13 +2824,42 @@
           <p><strong>مجاني دائمًا وبلا إعلانات:</strong> المهام والتقويم واليوميات ومزامنة iCloud وأدوات الإيمان ومنبهات الصلاة والإحصائيات الأساسية (المهام المكتملة وسلسلة اليوميات) والأدوات.</p>
           <p><strong>يضيف <bdi>&#x200E;3 Sisters Pro</bdi></strong> منبهات لمهامك وأحداثك (بما فيها تقويماتك الأخرى)، ومزيدًا من الإحصائيات (معدل الإكمال والكلمات المكتوبة وتوزيع التقويمات)، وثلاث أيقونات بديلة بألوانها الخاصة.</p>
           <div class="price-row" aria-label="أسعار 3 Sisters Pro في الولايات المتحدة">
-            <div class="price-chip"><b><bdi>$1.99</bdi></b><span>شهريًا</span></div>
-            <div class="price-chip"><b><bdi>$14.99</bdi></b><span>سنويًا</span></div>
-            <div class="price-chip"><b><bdi>$39.99</bdi></b><span>مرة واحدة</span></div>
+            <div class="price-chip"><b><bdi>$1.99</bdi></b><span>شهريًا</span><small>تجربة 7 أيام مجانًا</small></div>
+            <div class="price-chip"><b><bdi>$14.99</bdi></b><span>سنويًا</span><small>تجربة 14 يومًا مجانًا</small></div>
+            <div class="price-chip"><b><bdi>$39.99</bdi></b><span>مرة واحدة</span><small>بلا اشتراك</small></div>
           </div>
           <p>الأسعار المعروضة بالدولار في الولايات المتحدة، وتدعم المشاركة العائلية. وإن توقفت عن الاشتراك يومًا، يبقى كل ما أنشأته كما هو.</p>
           <p class="trust-link"><a href="support/#ar">لديك سؤال؟ تصفّح صفحة الدعم</a></p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="closing-section">
+    <div class="wrap">
+      <div class="closing-card">
+        <svg viewBox="120 138 784 748" aria-hidden="true">
+          <path fill="#FFB996" d="M 512.000 175.528 A 258 258 0 1 0 254.063 622.282 A 258 258 0 0 0 258.025 624.408 A 254 254 0 0 1 392.128 404.065 A 254 254 0 0 1 515.821 177.896 A 258 258 0 0 0 512.000 175.528 Z"/>
+          <path fill="#FFD166" d="M 512.000 175.528 A 258 258 0 1 1 769.937 622.282 A 258 258 0 0 1 765.975 624.408 A 254 254 0 0 0 631.872 404.065 A 254 254 0 0 0 508.179 177.896 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5E0B0" d="M 254.063 622.282 A 258 258 0 1 0 769.937 622.282 A 258 258 0 0 0 769.798 617.788 A 254 254 0 0 1 512.000 611.778 A 254 254 0 0 1 254.202 617.788 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#FF983C" d="M 512.000 175.528 A 258 258 0 0 1 635.798 406.212 A 254 254 0 0 0 388.202 406.212 A 258 258 0 0 1 512.000 175.528 Z"/>
+          <path fill="#B5B846" d="M 769.937 622.282 A 258 258 0 0 1 508.179 614.104 A 254 254 0 0 0 631.975 399.592 A 258 258 0 0 1 769.937 622.282 Z"/>
+          <path fill="#B5A368" d="M 254.063 622.282 A 258 258 0 0 0 515.821 614.104 A 254 254 0 0 1 392.025 399.592 A 258 258 0 0 0 254.063 622.282 Z"/>
+          <path fill="#B58629" d="M 512.000 616.472 A 258 258 0 0 0 635.937 401.718 A 258 258 0 0 0 388.063 401.718 A 258 258 0 0 0 512.000 616.472 Z"/>
+        </svg>
+        <h2>ابدأ يومك في بيت واحد هادئ.</h2>
+        <p>مجاني للتنزيل والاستخدام، بلا إعلانات ولا حساب.</p>
+        <div class="store-pills">
+          <a class="store-pill" href="https://apps.apple.com/app/3-sisters-daily-planner/id6841716799">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            حمّله من App Store
+          </a>
+          <span class="store-pill is-coming-soon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.55 1.55 0 0 1-.61-1.236V3.05c0-.496.235-.94.61-1.236zm1.584-.664L16.36 7.593l-1.91 1.91L5.194 1.15zM17.34 8.16l3.27 1.887c.94.542.94 1.864 0 2.406l-3.27 1.887-2.158-2.158L17.34 8.16zM5.194 22.85l9.256-8.353 1.91 1.91-11.166 6.443z"/></svg>
+            قريبًا على Google Play
+          </span>
+        </div>
       </div>
     </div>
   </section>
@@ -2527,6 +2890,67 @@
     </div>
   </footer>
 </main>
+
+<script>
+(() => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const previews = Array.from(document.querySelectorAll('video[data-preview-video]'));
+  const userPaused = new WeakSet();
+  const visible = new WeakMap();
+
+  previews.forEach((video) => {
+    video.addEventListener('pause', () => {
+      if (visible.get(video) && video.offsetParent !== null) userPaused.add(video);
+    });
+    video.addEventListener('play', () => userPaused.delete(video));
+  });
+
+  function syncPreviews() {
+    previews.forEach((video) => {
+      const shown = video.offsetParent !== null;
+      if (!shown || !visible.get(video) || reduced || userPaused.has(video)) {
+        if (!video.paused) video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+      syncPreviews();
+    }, { threshold: 0.35 });
+    previews.forEach((video) => io.observe(video));
+  }
+
+  window.addEventListener('hashchange', () => {
+    document.querySelectorAll('video').forEach((v) => {
+      if (v.offsetParent === null && !v.paused) v.pause();
+    });
+    requestAnimationFrame(syncPreviews);
+  });
+
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-seek-target]');
+    if (!btn) return;
+    const video = document.getElementById(btn.dataset.seekTarget);
+    if (!video) return;
+    const seconds = Number(btn.dataset.seek || 0);
+    const jump = () => {
+      video.currentTime = seconds;
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) {
+      jump();
+    } else {
+      video.addEventListener('loadedmetadata', jump, { once: true });
+      video.load();
+    }
+    video.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
+</script>
 
 </body>
 </html>

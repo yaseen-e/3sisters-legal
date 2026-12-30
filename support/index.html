@@ -283,6 +283,11 @@
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
+  .qa-head {
+    margin: 28px 0 12px;
+    padding-inline: 6px;
+    scroll-margin-top: 88px;
+  }
   .qa-item {
     padding: clamp(18px, 2.8vw, 24px) clamp(20px, 3.2vw, 30px);
   }
@@ -441,7 +446,7 @@
         </div>
         <div class="qa-item">
           <p class="qa-q">I don't see my Google or Outlook calendar.</p>
-          <p class="qa-a">Add the account in the Settings app → Apps → Calendar → Calendar Accounts, then turn on Other Calendars in 3 Sisters: Settings → Calendars.</p>
+          <p class="qa-a">Add the account in the Settings app → Apps → Calendar → Calendar Accounts, then turn on Other Calendars in 3 Sisters: Settings → Calendars. To see older events too, choose how far back they sync in the Settings app → Apps → Calendar → Sync.</p>
         </div>
         <div class="qa-item">
           <p class="qa-q">Why do today and tomorrow show the same Hijri date after sunset?</p>
@@ -519,7 +524,7 @@
             <li>Institute of Geophysics, University of Tehran: Fajr at 17.7°, Isha at 14°, and Maghrib when the sun is 4.5° below the horizon.</li>
             <li>Diyanet (Turkey): an approximation of the method Turkey's Diyanet uses, less accurate outside Turkey.</li>
           </ul>
-          <p>Automatic, in Settings → Faith Tools → Calculation Method, uses the method for the region of the place in use, or the phone's region while that place has none: Moonsighting Committee Worldwide for the United States, Canada, and the United Kingdom; Egyptian General Authority of Survey for Egypt, Morocco, Tunisia, Libya, and Sudan; Umm al-Qura University, Makkah for Saudi Arabia, Bahrain, and Oman; Dubai (UAE) for the United Arab Emirates; Kuwait for Kuwait; Qatar for Qatar; University of Islamic Sciences, Karachi for Pakistan, Afghanistan, India, and Bangladesh; Diyanet (Turkey) for Turkey; Singapore for Singapore, Malaysia, Indonesia, and Brunei; Institute of Geophysics, University of Tehran for Iran; and Muslim World League anywhere else, Algeria included. So Automatic can change when you travel, while a method you choose stays the same everywhere. Source: adhan-swift's calculation guide.</p>
+          <p>Automatic, in Settings → Faith Tools → Calculation Method, uses the method for the region of the place in use, or the phone's region while that place has none: Moonsighting Committee Worldwide for the United States, Canada, and the United Kingdom; Egyptian General Authority of Survey for Egypt, Morocco, Libya, and Sudan; Umm al-Qura University, Makkah for Saudi Arabia and Bahrain; Dubai (UAE) for the United Arab Emirates; Kuwait for Kuwait; Qatar for Qatar; University of Islamic Sciences, Karachi for Pakistan, Afghanistan, India, and Bangladesh, and for Oman, Malaysia, and Tunisia, whose own official timetables use its angles, 18° for both Fajr and Isha; Diyanet (Turkey) for Turkey; Singapore for Singapore, Indonesia, and Brunei; Institute of Geophysics, University of Tehran for Iran; and Muslim World League anywhere else, Algeria included. So Automatic can change when you travel, while a method you choose stays the same everywhere. Source: adhan-swift's calculation guide.</p>
           <p>Asr has two rules for when it begins: Earlier (Shafi'i, Maliki, Hanbali) and Later (Hanafi). Automatic, in Settings → Faith Tools → Asr Method, follows the region Calculation Method's Automatic follows, the place in use, or the phone's region while that place has none: Later for Pakistan, Afghanistan, India, and Bangladesh, and Earlier everywhere else. Source: adhan-swift's calculation guide.</p>
           <p>Far from the equator, twilight can last all night in summer, so a rule stands in for Fajr and Isha: Settings → Faith Tools → High-latitude Rule, below Asr Method.</p>
           <ul>
@@ -537,7 +542,7 @@
         <article class="guide-card">
           <h3>Qibla by the Sun</h3>
           <p>Twice a year the sun passes straight over the Kaaba: on May 27 or 28 at 12:18 PM Makkah time (09:18 UTC), and on July 15 or 16 at 12:27 PM Makkah time (09:27 UTC). Wherever the sun is up at that moment, across most of Africa, Europe, and Asia but not in most of the Americas, the shadow of anything upright points straight away from the Qibla, so the Qibla lies from the shadow's tip toward its base. The shadow is good within about 5 minutes and a day or two either side.</p>
-          <p>Twice a year the sun is opposite the Kaaba, on the far side of the Earth: on November 28 or 29 at 21:09 UTC, and on January 12 to 14 at about 21:30 UTC. Then shadows point toward the Qibla, which serves the places where the first two moments fall at night. On any other day, a shadow at your own noon, just before Dhuhr, runs only north and south: it points north where the sun is to the south, as in Europe, and south where the sun is to the north, as in New Zealand. The Prayer Times sheet gives the Qibla's bearing, such as "Qibla 119° from north". Sources: Wikipedia's article on Qibla observation by shadows and Robert van Gent's Qibla pages at Utrecht University.</p>
+          <p>Twice a year the sun is opposite the Kaaba, on the far side of the Earth: on November 28 or 29 at 21:09 UTC, and on January 12 to 14 at about 21:30 UTC. Then shadows point toward the Qibla, which serves the places where the first two moments fall at night. On any other day, a shadow at your own noon, just before Dhuhr, runs only north and south: it points north where the sun is to the south, as in Europe, and south where the sun is to the north, as in New Zealand. The Prayer Times sheet gives the Qibla's bearing, such as "Qibla 119° from true north". A compass that points to magnetic north can be off by several degrees, so use true north if your compass app offers it. Sources: Wikipedia's article on Qibla observation by shadows and Robert van Gent's Qibla pages at Utrecht University.</p>
         </article>
       </div>
     </section>
@@ -629,7 +634,7 @@
         </div>
         <div class="qa-item">
           <p class="qa-q">لا أرى تقويم Google أو Outlook الخاص بي.</p>
-          <p class="qa-a">أضف الحساب من تطبيق الإعدادات ← التطبيقات ← التقويم ← حسابات التقويم، ثم فعّل التقويمات الأخرى في <bdi>&#x200E;3 Sisters</bdi> من الإعدادات ← التقويمات.</p>
+          <p class="qa-a">أضف الحساب من تطبيق الإعدادات ← التطبيقات ← التقويم ← حسابات التقويم، ثم فعّل التقويمات الأخرى في <bdi>&#x200E;3 Sisters</bdi> من الإعدادات ← التقويمات. ولعرض الأحداث الأقدم أيضًا، اختر المدة التي تُزامَن من تطبيق الإعدادات ← التطبيقات ← التقويم ← المزامنة.</p>
         </div>
         <div class="qa-item">
           <p class="qa-q">لماذا يظهر اليوم والغد بالتاريخ الهجري نفسه بعد الغروب؟</p>
@@ -707,7 +712,7 @@
             <li>معهد الجيوفيزياء، جامعة طهران: الفجر عند 17.7°، والعشاء عند 14°، والمغرب عند 4.5° تحت الأفق.</li>
             <li>رئاسة الشؤون الدينية (تركيا): تقريب للطريقة المستخدمة في تركيا، وهو أقل دقة خارج تركيا.</li>
           </ul>
-          <p>يختار الوضع التلقائي في الإعدادات ← أدوات الإيمان ← طريقة الحساب الطريقة المناسبة لمنطقة الموقع المستخدَم (أو منطقة الجهاز إن لم تتوفر): لجنة رؤية الهلال العالمية للولايات المتحدة وكندا والمملكة المتحدة؛ والهيئة المصرية العامة للمساحة لمصر والمغرب وتونس وليبيا والسودان؛ وجامعة أم القرى، مكة المكرمة للسعودية والبحرين وعُمان؛ ودبي (الإمارات) للإمارات؛ والكويت للكويت؛ وقطر لقطر؛ وجامعة العلوم الإسلامية، كراتشي لباكستان وأفغانستان والهند وبنغلاديش؛ ورئاسة الشؤون الدينية (تركيا) لتركيا؛ وسنغافورة لسنغافورة وماليزيا وإندونيسيا وبروناي؛ ومعهد الجيوفيزياء، جامعة طهران لإيران؛ ورابطة العالم الإسلامي في بقية الدول بما فيها الجزائر. وبذلك قد يتغير الوضع التلقائي عند السفر، بينما تبقى الطريقة التي تختارها بنفسك ثابتة في كل مكان. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
+          <p>يختار الوضع التلقائي في الإعدادات ← أدوات الإيمان ← طريقة الحساب الطريقة المناسبة لمنطقة الموقع المستخدَم (أو منطقة الجهاز إن لم تتوفر): لجنة رؤية الهلال العالمية للولايات المتحدة وكندا والمملكة المتحدة؛ والهيئة المصرية العامة للمساحة لمصر والمغرب وليبيا والسودان؛ وجامعة أم القرى، مكة المكرمة للسعودية والبحرين؛ ودبي (الإمارات) للإمارات؛ والكويت للكويت؛ وقطر لقطر؛ وجامعة العلوم الإسلامية، كراتشي لباكستان وأفغانستان والهند وبنغلاديش، ولعُمان وماليزيا وتونس التي تعتمد تقاويمها الرسمية زاويتها نفسها، 18° للفجر والعشاء؛ ورئاسة الشؤون الدينية (تركيا) لتركيا؛ وسنغافورة لسنغافورة وإندونيسيا وبروناي؛ ومعهد الجيوفيزياء، جامعة طهران لإيران؛ ورابطة العالم الإسلامي في بقية الدول بما فيها الجزائر. وبذلك قد يتغير الوضع التلقائي عند السفر، بينما تبقى الطريقة التي تختارها بنفسك ثابتة في كل مكان. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
           <p>وللعصر قاعدتان: مبكّر (الشافعي، المالكي، الحنبلي) ومتأخّر (الحنفي). ويتبع الوضع التلقائي في الإعدادات ← أدوات الإيمان ← طريقة حساب العصر المنطقة نفسها: متأخّر في باكستان وأفغانستان والهند وبنغلاديش، ومبكّر في سائر البلدان. المصدر: دليل الحساب في <bdi>adhan-swift</bdi>.</p>
           <p>وبعيدًا عن خط الاستواء، قد يستمر الشفق طوال الليل صيفًا، فتُطبَّق قاعدة لتقدير الفجر والعشاء في الإعدادات ← أدوات الإيمان ← قاعدة خطوط العرض العليا، أسفل طريقة حساب العصر:</p>
           <ul>
@@ -725,7 +730,7 @@
         <article class="guide-card">
           <h3>تحديد القبلة بالشمس</h3>
           <p>تتعامد الشمس على الكعبة مرتين في السنة: في 27 أو 28 مايو الساعة 12:18 ظهرًا بتوقيت مكة (09:18 بتوقيت غرينتش)، وفي 15 أو 16 يوليو الساعة 12:27 ظهرًا بتوقيت مكة (09:27 بتوقيت غرينتش). وحيثما كانت الشمس طالعةً في تلك اللحظة — في معظم أفريقيا وأوروبا وآسيا دون أغلب الأمريكتين — يشير ظل أي جسم قائم بعكس اتجاه القبلة تمامًا، فتكون القبلة من طرف الظل نحو قاعدته؛ وتبقى هذه الإشارة دقيقة خلال نحو 5 دقائق وفي اليومين المحيطين بالموعد.</p>
-          <p>وتكون الشمس في المقابل تمامًا على الجانب الآخر من الأرض مرتين في السنة: في 28 أو 29 نوفمبر الساعة 21:09 بتوقيت غرينتش، ومن 12 إلى 14 يناير قرابة 21:30 بتوقيت غرينتش؛ وعندها تشير الظلال نحو القبلة مباشرةً، مما يخدم المناطق التي يقع فيها التعامد الأول ليلًا. وفي أي يوم آخر، يتجه الظل عند زوال الشمس قبيل الظهر شمالًا وجنوبًا فقط: شمالًا حيث تكون الشمس جنوبًا (كأوروبا)، وجنوبًا حيث تكون الشمس شمالًا (كنيوزيلندا). وتعرض شاشة مواقيت الصلاة زاوية القبلة، مثل «القبلة 119° من الشمال». المصادر: مقالة ويكيبيديا حول تحديد القبلة بالظلال وصفحات روبرت فان خنت في جامعة أوتريخت.</p>
+          <p>وتكون الشمس في المقابل تمامًا على الجانب الآخر من الأرض مرتين في السنة: في 28 أو 29 نوفمبر الساعة 21:09 بتوقيت غرينتش، ومن 12 إلى 14 يناير قرابة 21:30 بتوقيت غرينتش؛ وعندها تشير الظلال نحو القبلة مباشرةً، مما يخدم المناطق التي يقع فيها التعامد الأول ليلًا. وفي أي يوم آخر، يتجه الظل عند زوال الشمس قبيل الظهر شمالًا وجنوبًا فقط: شمالًا حيث تكون الشمس جنوبًا (كأوروبا)، وجنوبًا حيث تكون الشمس شمالًا (كنيوزيلندا). وتعرض شاشة مواقيت الصلاة زاوية القبلة، مثل «القبلة 119° من الشمال الحقيقي». وقد تختلف البوصلة التي تشير إلى الشمال المغناطيسي بعدة درجات، فاستخدم الشمال الحقيقي إن أتاحه تطبيق البوصلة لديك. المصادر: مقالة ويكيبيديا حول تحديد القبلة بالظلال وصفحات روبرت فان خنت في جامعة أوتريخت.</p>
         </article>
       </div>
     </section>
